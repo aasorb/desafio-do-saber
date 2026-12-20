@@ -3,34 +3,232 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Cor da barra do navegador no Android -->
+
     <meta name="theme-color" content="#101a30" />
-    <title>Tabuleiro - Desafio do Saber</title>
+    <meta
+      name="description"
+      content="Desafio do Saber: teste seus conhecimentos, aposte seus pontos e conquiste a vitória!"
+    />
+
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- Fonte carregada pelo HTML (mais rápido que @import no CSS) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
     <link rel="stylesheet" href="style.css" />
+
+    <title>Desafio do Saber - Conhecimento que diverte!</title>
   </head>
 
   <body>
-    <header>
-      <h2>DESAFIO <span>DO SABER</span></h2>
+    <!-- CABEÇALHO -->
+    <header class="header">
+      <a href="index.html" class="logo">
+        <div class="logo-text">DESAFIO <span>DO SABER</span></div>
+      </a>
+
+      <nav class="header-actions" aria-label="Menu principal">
+        <a href="#ranking" class="nav-link"><span aria-hidden="true">🏆</span> Ranking</a>
+
+        <a href="cartoes.html" class="nav-link"><span aria-hidden="true">🃏</span> Meus cartões</a>
+
+        <a href="#perfil" class="profile-button"><span aria-hidden="true">👤</span> Meu Perfil</a>
+      </nav>
     </header>
 
     <main>
+      <!-- APRESENTAÇÃO PRINCIPAL -->
       <section class="hero">
-        <p class="subtitle">CONHECIMENTO • ESTRATÉGIA • DESAFIO</p>
+        <div class="hero-content">
+          <span class="subtitle">
+            <span aria-hidden="true">🧠</span> CONHECIMENTO • ESTRATÉGIA • COMPETIÇÃO
+          </span>
 
-        <h1>
-          Teste seu conhecimento.
-          <span>Conquiste a vitória.</span>
-        </h1>
+          <h1>
+            Seu conhecimento
+            <span>vale a vitória!</span>
+          </h1>
 
-        <p class="description">
-          Responda perguntas, faça suas apostas e avance pelo tabuleiro.
-        </p>
+          <p class="description">
+            Responda perguntas, aposte seus pontos, desafie seus amigos e
+            conquiste o tabuleiro.
+          </p>
 
-        <button id="playButton">COMEÇAR A JOGAR</button>
+          <!-- Links (e não botões) porque servem para navegar entre páginas -->
+          <a href="jogo.html" id="playButton" class="play-button">
+            <span aria-hidden="true">🎲</span> JOGAR AGORA
+          </a>
+          <a href="cartoes.html" id="cardsButton" class="play-button secondary">
+            <span aria-hidden="true">🃏</span> CARTÕES PERSONALIZADOS
+          </a>
+
+          <div class="hero-info">
+            <span><span aria-hidden="true">👥</span> 2 a 6 jogadores</span>
+            <span><span aria-hidden="true">🏆</span> Compita e vença</span>
+            <span><span aria-hidden="true">🎓</span> Aprenda se divertindo</span>
+          </div>
+        </div>
+
+        <div class="hero-decoration">
+          <!-- Troque pela logo ilustrada do jogo quando ela estiver pronta -->
+          <img
+            src="assets/favicon.png"
+            alt="Desafio do Saber"
+            class="hero-logo"
+          />
+        </div>
+      </section>
+
+      <!-- MODALIDADES -->
+      <section class="modes">
+        <div class="section-heading">
+          <div>
+            <span class="section-label">EXPLORE SEUS CONHECIMENTOS</span>
+            <h2>Escolha seu desafio</h2>
+            <p>Existem vários caminhos para chegar à vitória!</p>
+          </div>
+        </div>
+
+        <div class="modes-grid">
+          <a href="jogo.html?modo=fundamental" class="mode-card fundamental">
+            <span class="mode-icon" aria-hidden="true">🎒</span>
+            <h3>Fundamental</h3>
+            <p>Do 1º ao 9º ano.</p>
+            <span class="mode-action">Jogar agora →</span>
+          </a>
+
+          <a href="jogo.html?modo=medio" class="mode-card medio">
+            <span class="mode-icon" aria-hidden="true">📚</span>
+            <h3>Ensino Médio</h3>
+            <p>Conhecimentos escolares.</p>
+            <span class="mode-action">Jogar agora →</span>
+          </a>
+
+          <a href="jogo.html?modo=concursos" class="mode-card concursos">
+            <span class="mode-icon" aria-hidden="true">🏆</span>
+            <h3>Concursos</h3>
+            <p>Desafios por área profissional.</p>
+            <span class="mode-action">Jogar agora →</span>
+          </a>
+
+          <a href="jogo.html?modo=faculdade" class="mode-card faculdade">
+            <span class="mode-icon" aria-hidden="true">🎓</span>
+            <h3>Faculdade</h3>
+            <p>Conhecimento universitário.</p>
+            <span class="mode-action">Jogar agora →</span>
+          </a>
+
+          <a href="jogo.html?modo=entretenimento" class="mode-card entretenimento">
+            <span class="mode-icon" aria-hidden="true">🎬</span>
+            <h3>Entretenimento</h3>
+            <p>Filmes, séries, músicas e games.</p>
+            <span class="mode-action">Jogar agora →</span>
+          </a>
+
+          <a href="jogo.html?modo=gerais" class="mode-card gerais">
+            <span class="mode-icon" aria-hidden="true">🌎</span>
+            <h3>Assuntos Gerais</h3>
+            <p>Curiosidades e conhecimentos do mundo.</p>
+            <span class="mode-action">Jogar agora →</span>
+          </a>
+
+          <a href="jogo.html?modo=atualidades" class="mode-card atualidades">
+            <span class="mode-icon" aria-hidden="true">📰</span>
+            <h3>Atualidades</h3>
+            <p>Fique por dentro do mundo.</p>
+            <span class="mode-action">Jogar agora →</span>
+          </a>
+
+          <a href="jogo.html?modo=aleatorio" class="mode-card aleatorio">
+            <span class="mode-icon" aria-hidden="true">🎲</span>
+            <h3>Aleatório Total</h3>
+            <p>Uma mistura de todos os conhecimentos!</p>
+            <span class="mode-action">Surpreenda-me →</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- PERFIL DO JOGADOR -->
+      <section class="dashboard">
+        <div class="profile-card" id="perfil">
+          <span class="section-label">SEU DESEMPENHO</span>
+
+          <h2><span aria-hidden="true">👤</span> Meu Perfil</h2>
+
+          <div class="profile-info">
+            <div class="avatar" aria-hidden="true">👨‍🎓</div>
+
+            <div>
+              <h3>Jogador</h3>
+              <p>Prepare-se para novos desafios!</p>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat-item">
+              <strong>0</strong>
+              <span>Vitórias</span>
+            </div>
+
+            <div class="stat-item">
+              <strong>0</strong>
+              <span>Partidas</span>
+            </div>
+
+            <div class="stat-item">
+              <strong>0</strong>
+              <span>Pontos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RANKING -->
+        <div class="ranking-card" id="ranking">
+          <span class="section-label">OS MELHORES JOGADORES</span>
+
+          <h2><span aria-hidden="true">🏆</span> Ranking</h2>
+
+          <div class="ranking-list">
+            <div class="ranking-item">
+              <span aria-hidden="true">🥇</span>
+              <strong>Aguardando jogadores</strong>
+            </div>
+
+            <div class="ranking-item">
+              <span aria-hidden="true">🥈</span>
+              <span>Em breve</span>
+            </div>
+
+            <div class="ranking-item">
+              <span aria-hidden="true">🥉</span>
+              <span>Em breve</span>
+            </div>
+          </div>
+
+          <a href="#" class="ranking-link">Ver classificação completa →</a>
+        </div>
       </section>
     </main>
 
+    <!-- RODAPÉ -->
+    <footer class="footer">
+      <div class="footer-title">DESAFIO <span>DO SABER</span></div>
+
+      <p>Conhecimento que diverte!</p>
+
+      <p class="footer-note">
+        Os pontos do jogo são fictícios e não têm valor em dinheiro.
+      </p>
+
+      <small>© 2026 Desafio do Saber. Todos os direitos reservados.</small>
+    </footer>
+
+    <!-- O jogo.js deve ser carregado só em jogo.html -->
     <script src="script.js"></script>
   </body>
 </html>

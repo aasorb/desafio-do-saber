@@ -3,152 +3,308 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Cor da barra do navegador no Android -->
+
     <meta name="theme-color" content="#101a30" />
-    <title>Tabuleiro - Desafio do Saber</title>
-    <link rel="stylesheet" href="style.css" />
+    <meta
+      name="description"
+      content="Desafio do Saber: teste seus conhecimentos, acumule pontos e conquiste a vitória!"
+    />
+
+    <title>Desafio do Saber</title>
+
+    <link rel="stylesheet" href="jogo.css" />
   </head>
 
   <body>
+    <!-- CABEÇALHO -->
     <header>
-      <h2>DESAFIO <span>DO SABER</span></h2>
+      <h2>🎓 Desafio <span>do Saber</span></h2>
 
       <div class="header-buttons">
-        <button id="voltarButton">VOLTAR</button>
-        <button id="customCardsButton">MEUS CARTÕES</button>
-        <button id="menuButton">☰ MENU</button>
+        <button id="backHomeButton" type="button">
+          🏠 Voltar ao início
+        </button>
+
+        <button
+          id="menuButton"
+          type="button"
+          aria-label="Abrir menu"
+        >
+          ☰ Menu
+        </button>
       </div>
     </header>
 
-    <main>
-      <div id="gameLayout">
-        <aside id="sidebar">
-          <button id="closeMenuButton">✕ FECHAR</button>
+    <!-- ESTRUTURA PRINCIPAL -->
+    <main id="gameLayout">
 
-          <section class="side-panel">
-            <h3>PLACAR</h3>
-            <p class="side-note" id="finalRuleNote"></p>
-            <div id="scoreboard"></div>
-          </section>
+      <!-- MENU LATERAL -->
+      <aside id="sidebar">
+        <button id="closeMenuButton" type="button">
+          ✕ Fechar
+        </button>
 
-          <section class="side-panel">
-            <h3>TEMAS</h3>
-            <div id="legend"></div>
-          </section>
-        </aside>
+        <section class="side-panel">
+          <h3>🏆 PLACAR</h3>
+          <div id="scoreboard"></div>
+        </section>
 
-        <div id="boardArea">
-          <div id="board">
-            <div class="board-center">
-              <div class="center-top">
-                <strong class="center-title">DESAFIO <span>DO SABER</span></strong>
-                <div class="deck">
-                  <span>CARTAS DE PERGUNTA</span>
-                  <div id="deckIcons"></div>
-                </div>
-              </div>
+        <section class="side-panel">
+          <h3>📋 CATEGORIAS</h3>
 
-              <div id="diceZone">
-                <div id="diceScene">
-                  <div id="cube"></div>
-                </div>
+          <p class="side-note">
+            Cada casa representa uma categoria de conhecimento.
+          </p>
 
-                <div id="virtualDice">
-                  <button id="rollButton">ROLAR DADO</button>
-                </div>
+          <div id="legend"></div>
+        </section>
 
-                <div id="manualDice" class="hidden">
-                  <input
-                    type="number"
-                    id="manualInput"
-                    name="manualValue"
-                    min="1"
-                    max="6"
-                    placeholder="1 a 6"
-                  />
-                  <button id="manualButton">MOVER</button>
-                </div>
+        <section class="side-panel">
+          <h3>📌 REGRAS</h3>
 
-                <div class="dice-mode">
-                  <label>
-                    <input type="radio" name="diceMode" value="virtual" checked />
-                    Virtual
-                  </label>
-                  <label>
-                    <input type="radio" name="diceMode" value="manual" />
-                    Manual
-                  </label>
-                </div>
-              </div>
+          <p class="side-note" id="finalRuleNote">
+            Responda às perguntas e acumule pontos para vencer!
+          </p>
+        </section>
+      </aside>
 
-              <div class="center-bottom">
-                <p id="turnText">Aguardando jogadores...</p>
-                <p id="messageText"></p>
-              </div>
+      <div id="sidebarBackdrop"></div>
 
-              <div id="questionCard" class="hidden">
-                <div class="question-box">
-                  <p id="cardPlayer"></p>
-                  <p id="cardTheme"></p>
-                  <h3 id="cardQuestion"></h3>
+      <!-- ÁREA DO TABULEIRO -->
+      <section id="boardArea">
 
-                  <div id="cardOptions"></div>
+        <div id="board">
 
-                  <div id="cardAnswerBox" class="hidden">
-                    <p id="cardResult"></p>
-                    <p id="cardAnswer"></p>
-                    <p id="cardExplanation"></p>
+          <!-- CENTRO DO TABULEIRO -->
+          <div class="board-center">
+
+            <strong class="center-title">
+              DESAFIO <span>DO SABER</span>
+            </strong>
+
+            <div class="deck">
+              🃏 CARTAS DE PERGUNTAS
+            </div>
+
+            <div id="deckIcons"></div>
+
+            <p id="turnText">
+              Aguardando jogadores...
+            </p>
+
+            <p id="messageText">
+              Prepare-se para jogar!
+            </p>
+
+            <!-- INICIAR PARTIDA -->
+            <button id="openSetupButton" type="button">
+              🎮 Iniciar nova partida
+            </button>
+
+            <!-- DADO -->
+            <div id="diceZone">
+
+              <div id="diceScene">
+                <div id="cube">
+
+                  <div class="face face-1">
+                    <i class="pip"></i>
                   </div>
 
-                  <button id="continueButton" class="hidden">CONTINUAR</button>
+                  <div class="face face-2">
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                  </div>
+
+                  <div class="face face-3">
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                  </div>
+
+                  <div class="face face-4">
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                  </div>
+
+                  <div class="face face-5">
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                  </div>
+
+                  <div class="face face-6">
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                    <i class="pip"></i>
+                  </div>
+
                 </div>
               </div>
+
+              <button id="rollButton" type="button">
+                🎲 Jogar dado
+              </button>
+
+              <div class="dice-mode">
+
+                <label for="manualInput">
+                  Número manual:
+                </label>
+
+                <input
+                  type="number"
+                  id="manualInput"
+                  min="1"
+                  max="6"
+                  placeholder="1 a 6"
+                />
+
+                <button id="manualButton" type="button">
+                  Confirmar
+                </button>
+
+              </div>
+
+              <div id="virtualDice"></div>
+              <div id="manualDice"></div>
+
             </div>
           </div>
+
+          <!-- CASAS GERADAS PELO JAVASCRIPT -->
+
         </div>
-      </div>
+
+        <!-- CARTA DE PERGUNTA -->
+        <section
+          id="questionCard"
+          class="hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cardQuestion"
+        >
+          <div class="question-box">
+
+            <p id="cardPlayer"></p>
+            <p id="cardTheme"></p>
+
+            <h2 id="cardQuestion"></h2>
+
+            <div id="cardOptions"></div>
+
+            <div id="cardAnswerBox" class="hidden">
+
+              <p id="cardResult"></p>
+              <p id="cardAnswer"></p>
+              <p id="cardExplanation"></p>
+
+              <button id="continueButton" type="button">
+                Continuar
+              </button>
+
+            </div>
+
+          </div>
+        </section>
+
+      </section>
     </main>
 
-    <div id="sidebarBackdrop"></div>
+    <!-- CONFIGURAÇÃO DOS JOGADORES -->
+    <section id="setupCard" class="hidden">
 
-    <div id="setupCard">
       <div class="card-box">
-        <h3>NOVA PARTIDA</h3>
 
-        <label for="playerCount">Quantos jogadores?</label>
-        <select id="playerCount" name="playerCount">
-          <option value="2">2</option>
-          <option value="3">3</option>
-          <option value="4">4</option>
-          <option value="5">5</option>
-          <option value="6">6</option>
+        <h3>🎓 DESAFIO DO SABER</h3>
+
+        <p>
+          Prepare-se para testar seus conhecimentos!
+        </p>
+
+        <h4>🎮 NOVA PARTIDA</h4>
+
+        <label for="playerCount">
+          Quantos jogadores participarão?
+        </label>
+
+        <select id="playerCount">
+
+          <option value="2">2 jogadores</option>
+          <option value="3">3 jogadores</option>
+          <option value="4">4 jogadores</option>
+          <option value="5">5 jogadores</option>
+          <option value="6">6 jogadores</option>
+
         </select>
 
+        <!-- NOMES DOS JOGADORES -->
         <div id="nameInputs"></div>
 
-        <button id="startGameButton">COMEÇAR PARTIDA</button>
-      </div>
-    </div>
+        <!-- COMEÇAR -->
+        <button id="startGameButton" type="button">
+          🎲 Começar partida
+        </button>
 
-    <div id="themeChoiceCard" class="hidden">
+      </div>
+    </section>
+
+    <!-- ESCOLHA DA CATEGORIA FINAL -->
+    <section id="themeChoiceCard" class="hidden">
+
       <div class="card-box">
+
+        <h3>🎯 DESAFIO FINAL</h3>
+
         <p id="themeChoicePlayer"></p>
-        <h3>PERGUNTA FINAL!</h3>
-        <p>Os adversários escolhem o tema:</p>
+
+        <p>
+          Escolha a categoria da pergunta final:
+        </p>
+
         <div id="themeChoiceButtons"></div>
-      </div>
-    </div>
 
-    <div id="winnerCard" class="hidden">
+      </div>
+    </section>
+
+    <!-- TELA DO VENCEDOR -->
+    <section id="winnerCard" class="hidden">
+
       <div class="card-box">
-        <p class="winner-trophy">🏆</p>
-        <h3 id="winnerName"></h3>
-        <div id="winnerRanking"></div>
-        <button id="newGameButton">NOVA PARTIDA</button>
-      </div>
-    </div>
 
+        <div class="winner-trophy">
+          🏆
+        </div>
+
+        <h2>PARABÉNS!</h2>
+
+        <h3 id="winnerName"></h3>
+
+        <h3>CLASSIFICAÇÃO FINAL</h3>
+
+        <div id="winnerRanking"></div>
+
+        <button id="newGameButton" type="button">
+          🔄 Nova partida
+        </button>
+
+        <button id="winnerHomeButton" type="button">
+          🏠 Voltar ao início
+        </button>
+
+      </div>
+    </section>
+
+    <!-- SCRIPTS -->
     <script src="questions.js"></script>
-    <script src="script.js"></script>
+    <script src="jogo.js"></script>
+
   </body>
 </html>

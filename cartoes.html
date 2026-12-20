@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101a30" />
+    <meta
+      name="description"
+      content="Crie, personalize e organize os cartões de perguntas do Desafio do Saber."
+    />
+    <meta name="author" content="Desafio do Saber" />
+
+    <title>Cartões personalizados | Desafio do Saber</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- style.css: base do site | cartoes.css: só desta página -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="cartoes.css" />
+  </head>
+
+  <body class="cards-page">
+    <header class="cards-header">
+      <a
+        class="cards-brand"
+        href="index.html"
+        aria-label="Desafio do Saber - página inicial"
+      >
+        DESAFIO <span>DO SABER</span>
+      </a>
+      <nav class="cards-header-actions" aria-label="Navegação da página">
+        <a class="cards-header-link" href="index.html">INÍCIO</a>
+        <a class="cards-header-link" href="jogo.html">VOLTAR AO JOGO</a>
+      </nav>
+    </header>
+
+    <main class="cards-container">
+      <section class="cards-intro" aria-labelledby="pageTitle">
+        <p class="cards-eyebrow">ESTUDE E PERSONALIZE DO SEU JEITO</p>
+        <h1 id="pageTitle">Cartões personalizados</h1>
+        <p>
+          Crie perguntas para o Desafio do Saber, organize cada conteúdo por
+          categoria, área e assunto e personalize a aparência dos seus cartões.
+        </p>
+        <div class="cards-summary" aria-label="Resumo da organização">
+          <span class="summary-chip"
+            ><span aria-hidden="true">🃏</span>
+            <strong id="cardCounter">0</strong> cartões cadastrados</span
+          >
+          <span class="summary-chip"
+            ><span aria-hidden="true">📚</span> 6 categorias principais</span
+          >
+          <span class="summary-chip"
+            ><span aria-hidden="true">🎯</span> 3 níveis de dificuldade</span
+          >
+        </div>
+        <noscript>
+          <p class="noscript-warning">
+            Ative o JavaScript do navegador para criar e salvar cartões.
+          </p>
+        </noscript>
+      </section>
+
+      <div class="cards-layout">
+        <!-- ================= FORMULÁRIO ================= -->
+        <section class="cards-panel" aria-labelledby="formTitle">
+          <div class="panel-heading">
+            <div>
+              <h2 id="formTitle">Criar novo cartão</h2>
+              <p>Preencha os dados da pergunta e confira a prévia ao lado.</p>
+            </div>
+            <span class="panel-step">EDITOR DE CARTÕES</span>
+          </div>
+
+          <form id="cardForm">
+            <input type="hidden" id="editId" name="editId" />
+
+            <!-- 1. Classificação -->
+            <section class="form-section" aria-labelledby="classificationTitle">
+              <h3 class="form-section-title" id="classificationTitle">
+                <span aria-hidden="true">🗂️</span> Classificação da pergunta
+              </h3>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="category">Categoria principal *</label>
+                  <select id="category" name="category" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="educacao">Educação</option>
+                    <option value="concursos">Concursos</option>
+                    <option value="faculdade">Faculdade</option>
+                    <option value="entretenimento">Entretenimento</option>
+                    <option value="assuntos-gerais">Assuntos Gerais</option>
+                    <option value="atualidades">Atualidades</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="knowledgeArea">Área de conhecimento *</label>
+                  <select
+                    id="knowledgeArea"
+                    name="knowledgeArea"
+                    required
+                    disabled
+                  >
+                    <option value="">Escolha primeiro a categoria</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="specificSubject">Assunto específico *</label>
+                  <input
+                    id="specificSubject"
+                    name="specificSubject"
+                    maxlength="100"
+                    placeholder="Ex.: Independência do Brasil"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="difficulty">Dificuldade *</label>
+                  <select id="difficulty" name="difficulty" required>
+                    <option value="facil">Fácil</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="dificil">Difícil</option>
+                  </select>
+                  <small
+                    >Classifique pelo nível real de exigência da
+                    pergunta.</small
+                  >
+                </div>
+
+                <!-- Aparece só na categoria Educação (o JavaScript preenche os anos) -->
+                <div class="field" id="schoolYearField" hidden>
+                  <label for="schoolYear">Ano escolar *</label>
+                  <select id="schoolYear" name="schoolYear">
+                    <option value="">Escolha primeiro a área</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="contentOrigin">Origem do conteúdo</label>
+                  <input
+                    id="contentOrigin"
+                    name="contentOrigin"
+                    maxlength="120"
+                    placeholder="Ex.: Livro didático, edital, disciplina..."
+                  />
+                </div>
+              </div>
+            </section>
+
+            <!-- 2. Pergunta e alternativas -->
+            <section class="form-section" aria-labelledby="questionTitle">
+              <h3 class="form-section-title" id="questionTitle">
+                <span aria-hidden="true">📝</span> Pergunta e alternativas
+              </h3>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="question">Enunciado da pergunta *</label>
+                  <textarea
+                    id="question"
+                    name="question"
+                    rows="3"
+                    maxlength="600"
+                    placeholder="Digite a pergunta que será apresentada ao jogador..."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+
+              <fieldset class="choices">
+                <legend class="field-label">Quatro alternativas *</legend>
+                <p class="field-help">
+                  Informe uma resposta em cada campo, todas diferentes. A ordem
+                  poderá ser embaralhada pelo jogo.
+                </p>
+                <div class="choice-grid">
+                  <div class="choice-field">
+                    <span class="choice-letter" aria-hidden="true">A</span>
+                    <input
+                      type="text"
+                      id="optionA"
+                      name="optionA"
+                      maxlength="220"
+                      placeholder="Alternativa A"
+                      aria-label="Alternativa A"
+                      required
+                    />
+                  </div>
+                  <div class="choice-field">
+                    <span class="choice-letter" aria-hidden="true">B</span>
+                    <input
+                      type="text"
+                      id="optionB"
+                      name="optionB"
+                      maxlength="220"
+                      placeholder="Alternativa B"
+                      aria-label="Alternativa B"
+                      required
+                    />
+                  </div>
+                  <div class="choice-field">
+                    <span class="choice-letter" aria-hidden="true">C</span>
+                    <input
+                      type="text"
+                      id="optionC"
+                      name="optionC"
+                      maxlength="220"
+                      placeholder="Alternativa C"
+                      aria-label="Alternativa C"
+                      required
+                    />
+                  </div>
+                  <div class="choice-field">
+                    <span class="choice-letter" aria-hidden="true">D</span>
+                    <input
+                      type="text"
+                      id="optionD"
+                      name="optionD"
+                      maxlength="220"
+                      placeholder="Alternativa D"
+                      aria-label="Alternativa D"
+                      required
+                    />
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="correct-option">
+                <label for="correctAnswer">Resposta correta *</label>
+                <select id="correctAnswer" name="correctAnswer" required>
+                  <option value="">Selecione a alternativa correta</option>
+                  <option value="A">Alternativa A</option>
+                  <option value="B">Alternativa B</option>
+                  <option value="C">Alternativa C</option>
+                  <option value="D">Alternativa D</option>
+                </select>
+              </div>
+
+              <div class="field field-spaced">
+                <label for="explanation">Explicação da resposta *</label>
+                <textarea
+                  id="explanation"
+                  name="explanation"
+                  rows="4"
+                  maxlength="1000"
+                  placeholder="Explique a regra, não só o gabarito. Essa explicação será mostrada após a resposta no jogo."
+                  required
+                ></textarea>
+              </div>
+            </section>
+
+            <!-- 3. Referência -->
+            <section class="form-section" aria-labelledby="referenceTitle">
+              <h3 class="form-section-title" id="referenceTitle">
+                <span aria-hidden="true">🔎</span> Referência e atualização
+              </h3>
+              <div class="form-grid">
+                <div class="field full">
+                  <label for="referenceSource">Fonte de referência</label>
+                  <input
+                    id="referenceSource"
+                    name="referenceSource"
+                    maxlength="300"
+                    placeholder="Cole um link ou informe livro, autor, site ou documento."
+                  />
+                </div>
+                <!-- Aparece só em Atualidades -->
+                <div class="field" id="referenceDateField" hidden>
+                  <label for="referenceDate">Data de referência *</label>
+                  <input type="date" id="referenceDate" name="referenceDate" />
+                  <small>Obrigatória nas questões de Atualidades.</small>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. Personalização -->
+            <section
+              class="form-section"
+              aria-labelledby="personalizationTitle"
+            >
+              <h3 class="form-section-title" id="personalizationTitle">
+                <span aria-hidden="true">🎨</span> Personalização do cartão
+              </h3>
+              <div class="customization-grid">
+                <div class="field">
+                  <label for="cardTitle">Nome do cartão (opcional)</label>
+                  <input
+                    id="cardTitle"
+                    name="cardTitle"
+                    maxlength="70"
+                    placeholder="Ex.: Desafio de História"
+                  />
+                </div>
+                <div class="field">
+                  <label for="collection">Nome da coleção</label>
+                  <input
+                    id="collection"
+                    name="collection"
+                    maxlength="60"
+                    placeholder="Ex.: História do Brasil"
+                  />
+                </div>
+                <div class="field">
+                  <label for="cardColor">Cor do cartão</label>
+                  <div class="color-control">
+                    <input
+                      type="color"
+                      id="cardColor"
+                      name="cardColor"
+                      value="#173b65"
+                    />
+                    <span>Escolha a cor principal da carta.</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="hint">Dica para responder</label>
+                  <textarea
+                    id="hint"
+                    name="hint"
+                    rows="2"
+                    maxlength="250"
+                    placeholder="Escreva uma pista opcional para o jogador."
+                  ></textarea>
+                </div>
+                <div class="field full">
+                  <label for="cardImage">Imagem do cartão (opcional)</label>
+                  <input
+                    class="file-control"
+                    type="file"
+                    id="cardImage"
+                    name="cardImage"
+                    accept="image/png,image/jpeg,image/webp"
+                  />
+                  <small
+                    >Formatos aceitos: PNG, JPG e WebP, até 500 KB por
+                    imagem.</small
+                  >
+                </div>
+                <div class="field full">
+                  <label class="checkbox-line" for="favorite">
+                    <input type="checkbox" id="favorite" name="favorite" />
+                    <span
+                      ><span aria-hidden="true">⭐</span> Adicionar este cartão
+                      aos favoritos</span
+                    >
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="saveButton">
+                SALVAR CARTÃO
+              </button>
+              <button
+                class="btn btn-secondary is-hidden"
+                type="button"
+                id="cancelEdit"
+              >
+                CANCELAR EDIÇÃO
+              </button>
+              <button class="btn btn-secondary" type="reset" id="resetForm">
+                LIMPAR FORMULÁRIO
+              </button>
+            </div>
+            <p
+              class="form-status"
+              id="formNotice"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </section>
+
+        <!-- ================= LADO DIREITO ================= -->
+        <aside class="side-column" aria-label="Pré-visualização e coleção">
+          <section class="preview-card" aria-labelledby="previewHeading">
+            <div class="preview-top" id="previewHeading">
+              Pré-visualização do cartão
+            </div>
+            <div class="preview-inner" id="cardPreview">
+              <div class="preview-meta">
+                <span id="previewCategory">Categoria</span>
+                <span id="previewDifficulty">Normal</span>
+              </div>
+              <h3 class="preview-title" id="previewQuestion">
+                Sua pergunta aparecerá aqui.
+              </h3>
+              <p class="preview-placeholder" id="previewSubject">
+                Área e assunto específico serão exibidos na identificação do
+                cartão.
+              </p>
+              <div class="preview-options">
+                <div class="preview-option" id="previewA">
+                  A · Alternativa A
+                </div>
+                <div class="preview-option" id="previewB">
+                  B · Alternativa B
+                </div>
+                <div class="preview-option" id="previewC">
+                  C · Alternativa C
+                </div>
+                <div class="preview-option" id="previewD">
+                  D · Alternativa D
+                </div>
+              </div>
+            </div>
+            <p class="preview-note">
+              Prévia visual de edição. A aparência final durante a partida será
+              definida pela interface do jogo.
+            </p>
+          </section>
+
+          <section
+            class="cards-panel library-panel"
+            aria-labelledby="libraryTitle"
+          >
+            <h2 id="libraryTitle">
+              <span aria-hidden="true">🃏</span> Meus cartões
+            </h2>
+            <p class="field-help library-hint">
+              Os cartões ficam salvos neste navegador.
+            </p>
+            <div class="library-tools">
+              <input
+                type="search"
+                id="searchCards"
+                placeholder="Buscar cartão..."
+                aria-label="Buscar cartões"
+              />
+              <select id="filterCategory" aria-label="Filtrar por categoria">
+                <option value="">Todas as categorias</option>
+                <option value="educacao">Educação</option>
+                <option value="concursos">Concursos</option>
+                <option value="faculdade">Faculdade</option>
+                <option value="entretenimento">Entretenimento</option>
+                <option value="assuntos-gerais">Assuntos Gerais</option>
+                <option value="atualidades">Atualidades</option>
+              </select>
+            </div>
+            <div id="cardsList" class="library-list"></div>
+            <p id="emptyState" class="library-empty">
+              Nenhum cartão cadastrado ainda. Preencha o formulário e clique em
+              Salvar cartão.
+            </p>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="cards-footer">
+      <strong>DESAFIO <span>DO SABER</span></strong>
+      <p>Conhecimento que diverte!</p>
+      <p class="footer-note">
+        Os pontos do jogo são fictícios e não têm valor em dinheiro.
+      </p>
+      <small>&copy; 2026 Desafio do Saber. Todos os direitos reservados.</small>
+    </footer>
+
+    <script src="cartoes.js" defer></script>
+  </body>
+</html>

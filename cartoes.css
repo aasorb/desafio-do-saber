@@ -1,0 +1,837 @@
+/* =========================================
+   DESAFIO DO SABER - PÁGINA "CARTÕES PERSONALIZADOS"
+   (estilos só desta página; a base está em style.css)
+========================================= */
+
+:root {
+  color-scheme: dark;
+  --cards-bg: #0b1428;
+  --cards-surface: #101e38;
+  --cards-panel: #152542;
+  --cards-border: rgba(255, 255, 255, 0.1);
+  --cards-text: #f7f9fc;
+  --cards-muted: #aebdd3;
+  --cards-yellow: #ffc928;
+  --cards-blue: #168cff;
+  --cards-radius: 18px;
+}
+
+/* Sem isso, "display:flex" das classes vence o atributo hidden
+   e os campos que deveriam sumir continuam aparecendo. */
+[hidden] {
+  display: none !important;
+}
+
+body.cards-page {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at 85% 8%,
+      rgba(22, 140, 255, 0.12),
+      transparent 28rem
+    ),
+    var(--cards-bg);
+  color: var(--cards-text);
+  font-family: Nunito, Arial, sans-serif;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cards-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 76px;
+  padding: 14px clamp(18px, 5vw, 72px);
+  background: rgba(11, 20, 40, 0.94);
+  border-bottom: 1px solid var(--cards-border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.cards-brand {
+  color: var(--cards-text);
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.cards-brand span {
+  color: var(--cards-yellow);
+}
+
+.cards-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cards-header-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid var(--cards-border);
+  border-radius: 11px;
+  background: var(--cards-panel);
+  color: var(--cards-text);
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.cards-header-link:hover {
+  border-color: rgba(255, 201, 40, 0.55);
+}
+
+/* =========================================
+   CONTEÚDO E INTRODUÇÃO
+========================================= */
+
+.cards-container {
+  width: min(1200px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 42px 0 70px;
+}
+
+.cards-intro {
+  margin-bottom: 28px;
+}
+
+.cards-eyebrow {
+  margin: 0 0 9px;
+  color: var(--cards-yellow);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+}
+
+.cards-intro h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  line-height: 1.12;
+  font-weight: 900;
+}
+
+.cards-intro p {
+  max-width: 760px;
+  margin: 12px 0 0;
+  color: var(--cards-muted);
+  line-height: 1.7;
+}
+
+.cards-intro .cards-eyebrow {
+  margin: 0 0 9px;
+  color: var(--cards-yellow);
+}
+
+.noscript-warning {
+  color: #ffaaaa;
+  font-weight: 800;
+}
+
+.cards-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid var(--cards-border);
+  border-radius: 999px;
+  background: rgba(21, 37, 66, 0.78);
+  color: var(--cards-muted);
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.summary-chip strong {
+  color: var(--cards-text);
+}
+
+/* =========================================
+   LAYOUT E PAINÉIS
+========================================= */
+
+.cards-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.75fr);
+  align-items: start;
+  gap: 22px;
+}
+
+.cards-panel {
+  min-width: 0;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--cards-border);
+  border-radius: var(--cards-radius);
+  background: linear-gradient(
+    160deg,
+    rgba(21, 37, 66, 0.98),
+    rgba(16, 30, 56, 0.98)
+  );
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.17);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+.panel-heading p {
+  margin: 6px 0 0;
+  color: var(--cards-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.panel-step {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 201, 40, 0.12);
+  color: var(--cards-yellow);
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.form-section {
+  margin-top: 25px;
+  padding-top: 22px;
+  border-top: 1px solid var(--cards-border);
+}
+
+.form-section:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 16px;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.form-section-title span {
+  font-size: 1.1rem;
+}
+
+.form-grid,
+.customization-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.field-spaced {
+  margin-top: 15px;
+}
+
+.field label,
+.field-label {
+  color: var(--cards-text);
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.field small,
+.field-help {
+  color: var(--cards-muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.field input:not([type="checkbox"]):not([type="color"]):not([type="file"]),
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 45px;
+  padding: 11px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 10px;
+  background: #0d1930;
+  color: var(--cards-text);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--cards-blue);
+  box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.25);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8394ae;
+}
+
+.field select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Alternativas */
+
+.choices {
+  margin: 15px 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choices legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.choices .field-help {
+  margin-bottom: 10px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.choice-field {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--cards-border);
+  border-radius: 12px;
+  background: rgba(9, 20, 39, 0.55);
+}
+
+.choice-letter {
+  display: grid;
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(22, 140, 255, 0.16);
+  color: #8bc5ff;
+  font-size: 0.85rem;
+  font-weight: 900;
+}
+
+.choice-field input[type="text"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 8px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  background: #0d1930;
+  color: var(--cards-text);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.choice-field input[type="text"]:focus {
+  outline: none;
+  border-color: var(--cards-blue);
+  box-shadow: 0 0 0 3px rgba(22, 140, 255, 0.25);
+}
+
+.correct-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid rgba(38, 174, 105, 0.35);
+  border-radius: 10px;
+  background: rgba(38, 174, 105, 0.08);
+}
+
+.correct-option label {
+  color: var(--cards-text);
+  font-size: 0.88rem;
+  font-weight: 900;
+}
+
+.correct-option select {
+  margin-left: auto;
+  width: min(220px, 52%);
+  min-height: 40px;
+  padding: 7px 9px;
+  border: 1px solid var(--cards-border);
+  border-radius: 8px;
+  background: #0d1930;
+  color: var(--cards-text);
+  font: inherit;
+}
+
+/* Personalização */
+
+.color-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 45px;
+  padding: 7px 10px;
+  border: 1px solid var(--cards-border);
+  border-radius: 10px;
+  background: #0d1930;
+}
+
+.color-control input {
+  width: 44px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.color-control span {
+  color: var(--cards-muted);
+  font-size: 0.85rem;
+}
+
+.file-control {
+  width: 100%;
+  padding: 10px;
+  border: 1px dashed rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: #0d1930;
+  color: var(--cards-muted);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--cards-text);
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.checkbox-line input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--cards-yellow);
+}
+
+/* Botões */
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 11px;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ffdc57, #ffb900);
+  color: #17233b;
+  box-shadow: 0 4px 0 #a87300;
+}
+
+.btn-secondary {
+  border: 1px solid var(--cards-border);
+  background: transparent;
+  color: var(--cards-text);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(255, 201, 40, 0.55);
+}
+
+.btn-danger {
+  border: 1px solid rgba(255, 99, 99, 0.4);
+  background: rgba(255, 99, 99, 0.1);
+  color: #ffb3b3;
+}
+
+.btn-small {
+  min-height: 40px;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+}
+
+.btn[aria-pressed="true"] {
+  border-color: var(--cards-yellow);
+  color: var(--cards-yellow);
+}
+
+.btn:focus-visible,
+.cards-header-link:focus-visible {
+  outline: 3px solid var(--cards-yellow);
+  outline-offset: 2px;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.form-status {
+  min-height: 22px;
+  margin: 12px 0 0;
+  color: var(--cards-muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.form-status.is-success {
+  color: #7ee0a8;
+}
+
+.form-status.is-error {
+  color: #ffb3b3;
+}
+
+/* =========================================
+   PRÉ-VISUALIZAÇÃO
+========================================= */
+
+.side-column {
+  display: grid;
+  gap: 22px;
+}
+
+.preview-card {
+  overflow: hidden;
+  border: 1px solid var(--cards-border);
+  border-radius: var(--cards-radius);
+  background: var(--cards-panel);
+}
+
+.preview-top {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--cards-border);
+  color: var(--cards-muted);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* O JavaScript troca --preview-bg e --preview-text para
+   o texto sempre ficar legível na cor escolhida. */
+.preview-inner {
+  --preview-bg: #173b65;
+  --preview-text: #ffffff;
+  min-height: 270px;
+  margin: 18px;
+  padding: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid color-mix(in srgb, var(--preview-text) 28%, transparent);
+  border-radius: 15px;
+  background: var(--preview-bg);
+  color: var(--preview-text);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.preview-title {
+  margin: 25px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.preview-placeholder {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.preview-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.preview-option {
+  padding: 9px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid color-mix(in srgb, var(--preview-text) 30%, transparent);
+  border-radius: 9px;
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+
+.preview-option.is-correct {
+  border-color: var(--preview-text);
+  border-width: 2px;
+  font-weight: 900;
+}
+
+.preview-note {
+  margin: 0 18px 18px;
+  color: var(--cards-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+/* =========================================
+   MEUS CARTÕES (LISTA)
+========================================= */
+
+.library-panel h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.library-hint {
+  margin-top: 6px;
+}
+
+.library-tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.library-tools input,
+.library-tools select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px;
+  border: 1px solid var(--cards-border);
+  border-radius: 9px;
+  background: #0d1930;
+  color: var(--cards-text);
+  font: inherit;
+  font-size: 0.85rem;
+}
+
+.library-empty {
+  margin: 16px 0 0;
+  padding: 18px 12px;
+  border: 1px dashed var(--cards-border);
+  border-radius: 12px;
+  color: var(--cards-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.library-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.library-card {
+  padding: 13px;
+  border: 1px solid var(--cards-border);
+  border-left: 6px solid var(--card-color, #173b65);
+  border-radius: 11px;
+  background: rgba(9, 20, 39, 0.5);
+}
+
+.library-card strong {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.library-card p {
+  margin: 0 0 3px;
+  color: var(--cards-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.cards-footer {
+  padding: 28px 18px;
+  border-top: 1px solid var(--cards-border);
+  background: #080f1e;
+  text-align: center;
+}
+
+.cards-footer strong {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.cards-footer strong span {
+  color: var(--cards-yellow);
+}
+
+.cards-footer p {
+  margin: 7px 0 0;
+  color: var(--cards-muted);
+  font-size: 0.85rem;
+}
+
+.cards-footer small {
+  display: block;
+  margin-top: 13px;
+  color: #71809a;
+  font-size: 0.75rem;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+  .cards-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .cards-header {
+    align-items: flex-start;
+    padding: 13px 16px;
+  }
+
+  .cards-brand {
+    padding-top: 9px;
+    font-size: 0.95rem;
+  }
+
+  .cards-header-actions {
+    gap: 7px;
+  }
+
+  .cards-header-link {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .cards-container {
+    width: min(100% - 24px, 680px);
+    padding-top: 30px;
+  }
+
+  .form-grid,
+  .choice-grid,
+  .customization-grid,
+  .side-column,
+  .library-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+  }
+
+  .correct-option {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .correct-option select {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+}
