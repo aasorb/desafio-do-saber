@@ -27,7 +27,7 @@ html {
 }
 
 body {
-    font-family: 'Nunito', sans-serif;
+    font-family: var(--letra, 'Nunito', sans-serif);
     background: var(--background);
     color: var(--white);
     min-height: 100vh;
@@ -67,7 +67,7 @@ button:focus-visible {
 }
 
 .logo-text {
-    font-size: 23px;
+    font-size: calc(23px * var(--fonte, 1));
     font-weight: 900;
     letter-spacing: 1px;
 }
@@ -157,14 +157,14 @@ button:focus-visible {
 .subtitle {
     display: inline-block;
     color: var(--primary);
-    font-size: 13px;
+    font-size: calc(13px * var(--fonte, 1));
     font-weight: 900;
     letter-spacing: 2px;
     margin-bottom: 25px;
 }
 
 .hero h1 {
-    font-size: clamp(38px, 5vw, 65px);
+    font-size: calc(clamp(38px, 5vw, 65px) * var(--fonte, 1));
     line-height: 1.12;
     font-weight: 900;
     margin-bottom: 22px;
@@ -179,7 +179,7 @@ button:focus-visible {
 .description {
     max-width: 520px;
     color: var(--text-light);
-    font-size: 17px;
+    font-size: calc(17px * var(--fonte, 1));
     line-height: 1.8;
     margin-bottom: 32px;
 }
@@ -195,7 +195,7 @@ button:focus-visible {
     background: linear-gradient(180deg, #ffdf57, #ffb900);
     color: #18233a;
     font-family: inherit;
-    font-size: 17px;
+    font-size: calc(17px * var(--fonte, 1));
     font-weight: 900;
     cursor: pointer;
 
@@ -224,7 +224,7 @@ button:focus-visible {
     gap: 20px;
     margin-top: 35px;
     color: var(--text-light);
-    font-size: 13px;
+    font-size: calc(13px * var(--fonte, 1));
     font-weight: 800;
 }
 
@@ -273,7 +273,7 @@ button:focus-visible {
 .section-label {
     display: block;
     color: var(--primary);
-    font-size: 12px;
+    font-size: calc(12px * var(--fonte, 1));
     font-weight: 900;
     letter-spacing: 2px;
     margin-bottom: 10px;
@@ -281,14 +281,14 @@ button:focus-visible {
 
 .section-heading h2,
 .dashboard h2 {
-    font-size: 30px;
+    font-size: calc(30px * var(--fonte, 1));
     font-weight: 900;
     margin-bottom: 8px;
 }
 
 .section-heading p {
     color: var(--text-light);
-    font-size: 15px;
+    font-size: calc(15px * var(--fonte, 1));
 }
 
 /* =========================================
@@ -342,14 +342,14 @@ button:focus-visible {
 }
 
 .mode-icon {
-    font-size: 38px;
+    font-size: calc(38px * var(--fonte, 1));
     margin-bottom: 17px;
     position: relative;
     z-index: 1;
 }
 
 .mode-card h3 {
-    font-size: 19px;
+    font-size: calc(19px * var(--fonte, 1));
     font-weight: 900;
     margin-bottom: 7px;
     position: relative;
@@ -358,7 +358,7 @@ button:focus-visible {
 
 .mode-card p {
     color: rgba(255,255,255,0.92);
-    font-size: 14px;
+    font-size: calc(14px * var(--fonte, 1));
     line-height: 1.5;
     position: relative;
     z-index: 1;
@@ -367,7 +367,7 @@ button:focus-visible {
 .mode-action {
     margin-top: auto;
     padding-top: 18px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fonte, 1));
     font-weight: 900;
     position: relative;
     z-index: 1;
@@ -444,17 +444,17 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 33px;
+    font-size: calc(33px * var(--fonte, 1));
 }
 
 .profile-info h3 {
-    font-size: 18px;
+    font-size: calc(18px * var(--fonte, 1));
     font-weight: 900;
 }
 
 .profile-info p {
     color: var(--text-light);
-    font-size: 13px;
+    font-size: calc(13px * var(--fonte, 1));
 }
 
 .stats {
@@ -474,13 +474,13 @@ button:focus-visible {
 .stat-item strong {
     display: block;
     color: var(--primary);
-    font-size: 25px;
+    font-size: calc(25px * var(--fonte, 1));
     font-weight: 900;
 }
 
 .stat-item span {
     color: var(--text-light);
-    font-size: 13px;
+    font-size: calc(13px * var(--fonte, 1));
 }
 
 /* =========================================
@@ -499,19 +499,24 @@ button:focus-visible {
     margin-bottom: 10px;
     border-radius: 12px;
     background: var(--card);
-    font-size: 14px;
+    font-size: calc(14px * var(--fonte, 1));
 }
 
 .ranking-item span:first-child {
-    font-size: 22px;
+    font-size: calc(22px * var(--fonte, 1));
 }
 
 .ranking-link {
+    padding: 0;
+    border: none;
+    background: none;
+    font-family: inherit;
+    cursor: pointer;
     display: inline-block;
     margin-top: 15px;
     color: var(--primary);
     text-decoration: none;
-    font-size: 14px;
+    font-size: calc(14px * var(--fonte, 1));
     font-weight: 900;
 }
 
@@ -531,7 +536,7 @@ button:focus-visible {
 }
 
 .footer-title {
-    font-size: 20px;
+    font-size: calc(20px * var(--fonte, 1));
     font-weight: 900;
     margin-bottom: 8px;
 }
@@ -539,17 +544,17 @@ button:focus-visible {
 .footer p {
     color: var(--text-light);
     margin-bottom: 18px;
-    font-size: 14px;
+    font-size: calc(14px * var(--fonte, 1));
 }
 
 .footer .footer-note {
-    font-size: 13px;
+    font-size: calc(13px * var(--fonte, 1));
     margin-bottom: 14px;
 }
 
 .footer small {
     color: #71809a;
-    font-size: 12px;
+    font-size: calc(12px * var(--fonte, 1));
 }
 
 /* =========================================
@@ -603,7 +608,7 @@ button:focus-visible {
     }
 
     .logo-text {
-        font-size: 17px;
+        font-size: calc(17px * var(--fonte, 1));
     }
 
     .header-actions {
@@ -612,12 +617,12 @@ button:focus-visible {
     }
 
     .nav-link {
-        font-size: 13px;
+        font-size: calc(13px * var(--fonte, 1));
     }
 
     .profile-button {
         padding: 9px 12px;
-        font-size: 13px;
+        font-size: calc(13px * var(--fonte, 1));
     }
 
     .hero {
@@ -628,17 +633,17 @@ button:focus-visible {
     }
 
     .hero h1 {
-        font-size: 39px;
+        font-size: calc(39px * var(--fonte, 1));
     }
 
     .description {
-        font-size: 15px;
+        font-size: calc(15px * var(--fonte, 1));
     }
 
     .hero-info {
         justify-content: center;
         gap: 12px;
-        font-size: 13px;
+        font-size: calc(13px * var(--fonte, 1));
     }
 
     .hero-logo {
@@ -655,7 +660,7 @@ button:focus-visible {
     }
 
     .section-heading h2 {
-        font-size: 25px;
+        font-size: calc(25px * var(--fonte, 1));
     }
 
     .modes-grid {
@@ -669,19 +674,19 @@ button:focus-visible {
     }
 
     .mode-icon {
-        font-size: 30px;
+        font-size: calc(30px * var(--fonte, 1));
     }
 
     .mode-card h3 {
-        font-size: 16px;
+        font-size: calc(16px * var(--fonte, 1));
     }
 
     .mode-card p {
-        font-size: 13px;
+        font-size: calc(13px * var(--fonte, 1));
     }
 
     .mode-action {
-        font-size: 13px;
+        font-size: calc(13px * var(--fonte, 1));
     }
 
     .dashboard {
@@ -709,7 +714,7 @@ button:focus-visible {
     }
 
     .hero h1 {
-        font-size: 32px;
+        font-size: calc(32px * var(--fonte, 1));
     }
 
 }
@@ -745,4 +750,75 @@ button:focus-visible {
         margin: 0 auto 12px;
     }
 
+}
+
+/* Ranking preenchido pelo histórico do navegador */
+.ranking-link[hidden] {
+    display: none;
+}
+
+.ranking-item .ranking-nome {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ranking-item .ranking-dados {
+    color: var(--text-light);
+    font-size: calc(13px * var(--fonte, 1));
+}
+
+/* Botão de acessibilidade no menu, com a mesma aparência dos links */
+.botao-nav {
+    border: none;
+    background: none;
+    font-family: inherit;
+    font-size: calc(16px * var(--fonte, 1));
+    cursor: pointer;
+}
+
+.leitura.inicio {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 650px) {
+    .leitura.inicio {
+        justify-content: center;
+    }
+}
+
+/* Letra ampliada e telas estreitas: os blocos quebram em vez de estourar */
+.profile-card,
+.ranking-card,
+.mode-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(84px * var(--fonte, 1))), 1fr));
+}
+
+.stat-item span {
+    overflow-wrap: normal;
+    font-size: calc(12px * var(--fonte, 1));
+}
+
+.header,
+.header-actions,
+.ranking-item {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 650px) {
+    .botao-nav {
+        font-size: calc(13px * var(--fonte, 1));
+    }
+
+    .hero h1 {
+        font-size: min(calc(39px * var(--fonte, 1)), 11.5vw);
+    }
 }

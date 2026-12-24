@@ -17,6 +17,7 @@ const CATEGORIAS_ANTIGAS = {
   artes: "assuntos-gerais",
   ciencia: "assuntos-gerais",
   entretenimento: "entretenimento",
+  gerais: "assuntos-gerais",
   esportes: "assuntos-gerais",
   geohist: "assuntos-gerais",
   concursos: "concursos",
@@ -35,22 +36,6 @@ function possuiPersonalizacaoVisual(card) {
   );
 }
 
-const perguntasOficiais =
-  typeof questions !== "undefined"
-    ? questions.map(function (q) {
-        const theme =
-          CATEGORIAS_ANTIGAS[q.theme] || q.theme || "assuntos-gerais";
-
-        return {
-          ...q,
-          theme,
-          originalTheme: q.theme,
-          category: theme,
-          source: "oficial",
-          hasCustomDesign: possuiPersonalizacaoVisual(q),
-        };
-      })
-    : [];
 
 function carregarPerguntasPersonalizadas() {
   try {
@@ -66,7 +51,7 @@ function carregarPerguntasPersonalizadas() {
     ];
 
     return cartoes
-      .map(function (card) {
+      .map(function (card, indice) {
         if (!card || typeof card !== "object") return null;
 
         // FORMATO ANTIGO
@@ -81,6 +66,7 @@ function carregarPerguntasPersonalizadas() {
 
           return {
             ...card,
+            id: card.id || "antigo-" + indice,
             theme,
             category: theme,
             level: Number(card.level) || 1,
@@ -127,7 +113,7 @@ function carregarPerguntasPersonalizadas() {
 
           return {
             ...card,
-            id: card.id,
+            id: card.id || "meu-" + indice,
             theme,
             category: theme,
             level:
@@ -145,6 +131,9 @@ function carregarPerguntasPersonalizadas() {
             cardColor: card.cardColor || "",
             hint: card.hint || "",
             image: card.image || "",
+            porQueErrada: ["A", "B", "C", "D"]
+              .filter((letra) => letra !== card.correctAnswer)
+              .map((letra) => (card.optionNotes && card.optionNotes[letra]) || ""),
             favorite: Boolean(card.favorite),
             hasCustomDesign: possuiPersonalizacaoVisual(card),
             source: "personalizado",
@@ -162,59 +151,21 @@ function carregarPerguntasPersonalizadas() {
 
 const perguntasPersonalizadas = carregarPerguntasPersonalizadas();
 
-if (typeof questions !== "undefined") {
-  questions.length = 0;
-  questions.push(...perguntasOficiais, ...perguntasPersonalizadas);
-} else {
-  console.error("O arquivo questions.js não foi carregado.");
-}
-
-console.log("Perguntas oficiais:", perguntasOficiais.length);
-console.log("Cartões personalizados:", perguntasPersonalizadas.length);
-console.log(
-  "Total de perguntas:",
-  perguntasOficiais.length + perguntasPersonalizadas.length,
-);
+const questions = BANCO_PERGUNTAS.map(function (q) {
+  return { ...q, source: "oficial", hasCustomDesign: possuiPersonalizacaoVisual(q) };
+}).concat(perguntasPersonalizadas);
 
 /* =========================================================
    BOTÕES DE NAVEGAÇÃO
 ========================================================= */
 
 function voltarParaInicio() {
+  // A partida fica salva a cada jogada; dá para continuar depois.
   window.location.href = "index.html";
 }
 
-const voltarButton = document.getElementById("voltarButton");
-const backHomeButton = document.getElementById("backHomeButton");
-const winnerHomeButton = document.getElementById("winnerHomeButton");
-
-if (voltarButton) {
-  voltarButton.addEventListener("click", voltarParaInicio);
-}
-
-if (backHomeButton) {
-  backHomeButton.addEventListener("click", voltarParaInicio);
-}
-
-if (winnerHomeButton) {
-  winnerHomeButton.addEventListener("click", voltarParaInicio);
-}
-
-const customCardsButton = document.getElementById("customCardsButton");
-
-if (customCardsButton) {
-  customCardsButton.addEventListener("click", function () {
-    window.location.href = "meus-cartoes.html";
-  });
-}
-
-const playButton = document.getElementById("playButton");
-
-if (playButton) {
-  playButton.addEventListener("click", function () {
-    window.location.href = "jogo.html";
-  });
-}
+document.getElementById("backHomeButton").addEventListener("click", voltarParaInicio);
+document.getElementById("winnerHomeButton").addEventListener("click", voltarParaInicio);
 
 /* =========================================================
    CONFIGURAÇÕES DO JOGO
@@ -262,7 +213,12 @@ const levelPoints = {
   3: 30,
 };
 
-const pieces = ["🚗", "🎩", "🐶", "🚀", "👑", "🐱"];
+const pieces = [
+  "🚗", "🎩", "🐶", "🚀", "👑", "🐱",
+  "🦁", "🐼", "🦊", "🐸", "🦄", "🐙",
+  "🦖", "🐝", "🦉", "🤖", "👽", "👻",
+  "⚽", "🎸", "🎮", "🍕", "🌻", "⚡",
+];
 
 const playerColors = [
   "#e74c3c",
@@ -274,20 +230,65 @@ const playerColors = [
 ];
 
 /* =========================================================
+   MODALIDADES
+========================================================= */
+
+// "aleatorio" usa as 6 categorias no tabuleiro.
+// Nas outras, as casas mostram o nível da pergunta (fácil, normal, difícil).
+
+const MODOS = {
+  aleatorio: { nome: "Aleatório Total", icone: "🎲", filtro: () => true },
+  fundamental: { nome: "Ensino Fundamental", icone: "🎒", filtro: (q) => ehEscolar(q, "fundamental") },
+  medio: { nome: "Ensino Médio", icone: "📚", filtro: (q) => ehEscolar(q, "medio") },
+  concursos: { nome: "Concursos", icone: "🏆", filtro: (q) => q.theme === "concursos" },
+  faculdade: { nome: "Faculdade", icone: "🎓", filtro: (q) => q.theme === "faculdade" },
+  entretenimento: { nome: "Entretenimento", icone: "🎬", filtro: (q) => q.theme === "entretenimento" },
+  gerais: { nome: "Assuntos Gerais", icone: "🌎", filtro: (q) => q.theme === "assuntos-gerais" },
+  atualidades: { nome: "Atualidades", icone: "📰", filtro: (q) => q.theme === "atualidades" },
+};
+
+function ehEscolar(q, etapa) {
+  const area = etapa === "medio" ? "Ensino Médio" : "Ensino Fundamental";
+
+  return q.banco === etapa || (q.theme === "educacao" && q.knowledgeArea === area);
+}
+
+const NIVEIS = {
+  1: { nome: "FÁCIL", icone: "🟢" },
+  2: { nome: "NORMAL", icone: "🟡" },
+  3: { nome: "DIFÍCIL", icone: "🔴" },
+};
+
+/* =========================================================
    CONFIGURAÇÃO DO TABULEIRO
 ========================================================= */
 
 const TOTAL_CELLS = 40;
-const COLS = 11;
-const ROWS = 11;
 const LAST_CELL = TOTAL_CELLS - 1;
 
-const CORNER_BL = 10;
-const CORNER_TL = 20;
-const CORNER_TR = 30;
+// O anel de 40 casas muda de formato conforme a tela, para as casas ficarem
+// do maior tamanho possível. Em todos: (colunas + linhas) x 2 - 4 = 40.
+const GRADES = {
+  deitada: { cols: 14, rows: 8 },
+  quadrada: { cols: 11, rows: 11 },
+  emPe: { cols: 8, rows: 14 },
+};
+
+let grade = GRADES.quadrada;
+
+// Casas com roleta. O número é o que aparece na casa (a largada é a posição 0,
+// então a posição no código é igual ao número visto no tabuleiro).
+const CASAS_ROLETA = [5, 15, 25, 35];
 
 const TOTAL_LAPS = 3;
 const MIN_POINTS_TO_WIN = 200;
+
+// Aposta: antes de ver a pergunta. Acertou, ganha o valor; errou, perde.
+const APOSTAS = [10, 20, 30];
+
+// Efeitos da roleta em pontos
+const ROLETA_PONTOS = { bonus10: 10, premio20: 20, perda10: -10 };
+const RECOMPENSA_DIFICIL = 10; // somada aos pontos da pergunta difícil
 
 const pipPositions = {
   1: [4],
@@ -336,8 +337,22 @@ let gameOver = false;
 let gameStarted = false;
 
 let diceSpins = 0;
+let modoAtual = "aleatorio";
+let dadoAtual = "virtual";
+let casas = [];
 
-const usedQuestions = [];
+let apostaAtual = 0;
+let recompensaExtra = 0; // desafio difícil da roleta
+let perguntaAberta = false; // evita pontuar a mesma resposta duas vezes
+
+let usedQuestions = [];
+
+// Pergunta errada volta para o monte depois de duas rodadas
+const RODADAS_ATE_VOLTAR = 2;
+
+let jogadas = 0; // quantas vezes o dado já passou de mão nesta partida
+let perguntasErradas = {}; // id -> jogada a partir da qual a pergunta pode voltar
+let revisao = {}; // id -> { acertada, erros: [{ nome, resposta }] }
 
 /* =========================================================
    FUNÇÕES GERAIS
@@ -386,48 +401,95 @@ function setTurnBusy(value) {
   if (manualButton) manualButton.disabled = disabled;
 }
 
+function podeDisputarFinal(player) {
+  return (
+    player.position === 0 &&
+    player.laps >= TOTAL_LAPS &&
+    player.score >= MIN_POINTS_TO_WIN
+  );
+}
+
+function nomeDaCasa(position) {
+  return position === 0 ? "de largada" : String(position);
+}
+
+function descricaoDaCasa(position) {
+  const casa = casas[position];
+
+  if (!casa || position === 0) return "largada";
+  if (casa.roleta) return "roleta";
+
+  return casa.level
+    ? "nível " + NIVEIS[casa.level].nome.toLowerCase()
+    : themeNames[casa.theme].toLowerCase();
+}
+
+// Cantos do anel, contando a partir da largada (embaixo, à direita)
+function cantos() {
+  const bl = grade.cols - 1;
+  const tl = bl + grade.rows - 1;
+
+  return { bl, tl, tr: tl + grade.cols - 1 };
+}
+
 function getCellPosition(i) {
-  if (i <= CORNER_BL) return [ROWS, COLS - i];
+  const c = cantos();
 
-  if (i <= CORNER_TL) {
-    return [ROWS - (i - CORNER_BL), 1];
-  }
+  if (i <= c.bl) return [grade.rows, grade.cols - i];
+  if (i <= c.tl) return [grade.rows - (i - c.bl), 1];
+  if (i <= c.tr) return [1, 1 + (i - c.tl)];
 
-  if (i <= CORNER_TR) {
-    return [1, 1 + (i - CORNER_TL)];
-  }
-
-  return [1 + (i - CORNER_TR), COLS];
+  return [1 + (i - c.tr), grade.cols];
 }
 
 /* =========================================================
    JOGADORES E PLACAR
 ========================================================= */
 
+// As peças ficam em uma camada sobre as casas: por isso podem ser grandes
+// e deslizar de uma casa para a outra.
 function drawPlayers() {
-  document.querySelectorAll(".token").forEach(function (token) {
-    token.remove();
+  const cells = document.querySelectorAll(".cell");
+  const camada = document.getElementById("pecas");
+  const atual = getCurrentPlayer();
+
+  cells.forEach(function (cell, i) {
+    cell.classList.toggle("casa-atual", Boolean(atual) && atual.position === i);
+    cell.classList.toggle("ocupada", players.some((p) => p.position === i));
   });
 
-  const cells = document.querySelectorAll(".cell");
+  while (camada.children.length > players.length) camada.lastChild.remove();
 
-  players.forEach(function (player) {
+  players.forEach(function (player, indice) {
     const cell = cells[player.position];
 
     if (!cell) return;
 
-    const area = cell.querySelector(".token-area");
+    let token = camada.children[indice];
 
-    if (!area) return;
+    if (!token) {
+      token = document.createElement("div");
+      token.className = "token";
+      camada.appendChild(token);
+    }
 
-    const token = document.createElement("div");
+    // Quem divide a casa fica lado a lado, em peças menores
+    const juntos = players.filter((p) => p.position === player.position);
+    const lugar = juntos.indexOf(player);
+    const larg = cell.offsetWidth;
+    const alt = cell.offsetHeight;
+    const porLinha = juntos.length === 1 ? 1 : juntos.length <= 4 && larg < alt * 1.4 ? 2 : Math.min(3, juntos.length);
+    const linhas = Math.ceil(juntos.length / porLinha);
+    const tamanho = Math.min((larg * 0.94) / porLinha, (alt * 0.94) / linhas, 84) * (juntos.length === 1 ? 0.84 : 1);
+    const x = cell.offsetLeft + (larg * ((lugar % porLinha) + 0.5)) / porLinha;
+    const y = cell.offsetTop + (alt * (Math.floor(lugar / porLinha) + 0.5)) / linhas;
 
-    token.classList.add("token");
     token.textContent = player.piece;
-    token.style.borderColor = player.color;
     token.title = player.name;
-
-    area.appendChild(token);
+    token.style.borderColor = player.color;
+    token.style.setProperty("--peca", tamanho.toFixed(1) + "px");
+    token.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+    token.classList.toggle("vez", player === atual);
   });
 
   updateScoreboard();
@@ -461,6 +523,7 @@ function fillRanking(container) {
 
     name.classList.add("score-name");
     name.textContent = index + 1 + "º " + player.name;
+    name.title = player.name;
 
     const points = document.createElement("span");
 
@@ -480,6 +543,7 @@ function updateScoreboard() {
 
   if (scoreboard) {
     fillRanking(scoreboard);
+    fillRanking(document.getElementById("placarMini"));
   }
 }
 
@@ -497,52 +561,61 @@ function updateTurnText(message) {
     " " +
     player.name +
     " (casa " +
-    (player.position === 0 ? "40 / 0" : player.position) +
+    nomeDaCasa(player.position) +
     ") • Voltas: " +
-    player.laps +
+    Math.min(player.laps, TOTAL_LAPS) +
     "/" +
     TOTAL_LAPS;
 
   if (messageText) {
     messageText.textContent = message;
   }
+
+  verificarEncaixe();
 }
 
 /* =========================================================
    SORTEIO DE PERGUNTAS
 ========================================================= */
 
-function pickFromTheme(theme) {
-  const themeQuestions = questions.filter(function (q) {
-    return q.theme === theme;
+// Sorteia sem repetir. Quando as perguntas daquele tipo acabam,
+// elas voltam para o monte, e a partida nunca trava.
+function sortearPergunta(criterio) {
+  const doModo = questions.filter(MODOS[modoAtual].filtro);
+  const doTipo = doModo.filter(criterio);
+  const monte = doTipo.length > 0 ? doTipo : doModo;
+
+  if (monte.length === 0) return null;
+
+  let livres = monte.filter(function (q) {
+    return !usedQuestions.includes(q.id) || perguntasErradas[q.id] <= jogadas;
   });
 
-  const availableTheme = themeQuestions.filter(function (q) {
-    return !usedQuestions.includes(q);
-  });
+  if (livres.length === 0) {
+    const ultima = usedQuestions[usedQuestions.length - 1];
+    const ids = monte.map((q) => q.id);
 
-  const availableAll = questions.filter(function (q) {
-    return !usedQuestions.includes(q);
-  });
-
-  const questionPool =
-    availableTheme.length > 0 ? availableTheme : availableAll;
-
-  if (questionPool.length === 0) {
-    console.warn("Todas as perguntas já foram utilizadas nesta partida.");
-
-    alert(
-      "As perguntas disponíveis acabaram! Cadastre novas perguntas para continuar.",
-    );
-
-    return null;
+    usedQuestions = usedQuestions.filter((id) => !ids.includes(id));
+    ids.forEach((id) => delete perguntasErradas[id]);
+    livres = monte.length > 1 ? monte.filter((q) => q.id !== ultima) : monte;
   }
 
-  const chosen = questionPool[Math.floor(Math.random() * questionPool.length)];
+  const chosen = livres[Math.floor(Math.random() * livres.length)];
 
-  usedQuestions.push(chosen);
+  delete perguntasErradas[chosen.id];
+  usedQuestions = usedQuestions.filter((id) => id !== chosen.id);
+  usedQuestions.push(chosen.id);
 
   return chosen;
+}
+
+function sortearDaCasa(casa, nivel) {
+  return sortearPergunta(function (q) {
+    const temaCerto = !casa.theme || q.theme === casa.theme;
+    const nivelCerto = nivel || casa.level;
+
+    return temaCerto && (!nivelCerto || Number(q.level) === nivelCerto);
+  });
 }
 
 /* =========================================================
@@ -574,7 +647,6 @@ function showQuestionCard(themeText) {
   // Limpa os estilos do cartão anterior.
   questionBox.classList.remove("custom-question-box", "standard-question-box");
 
-  questionBox.style.removeProperty("--custom-card-color");
   questionBox.style.removeProperty("--custom-card-color");
 
   const isCustom = Boolean(
@@ -697,19 +769,20 @@ function showQuestionCard(themeText) {
 
   visual.appendChild(difficulty);
 
-  questionBox.insertBefore(visual, questionBox.firstChild);
+  const frente = document.getElementById("cardFrente");
+
+  frente.insertBefore(visual, frente.firstChild);
 
   document.getElementById("cardPlayer").textContent =
     "Vez de: " + player.piece + " " + player.name;
 
   document.getElementById("cardTheme").textContent = themeText;
+  mostrarValorDaPergunta();
 
   document.getElementById("cardQuestion").textContent =
     currentQuestion.question;
 
-  const options = shuffle(
-    [currentQuestion.answer].concat(currentQuestion.wrong),
-  );
+  const options = shuffle([currentQuestion.answer].concat(currentQuestion.wrong));
 
   const letters = ["A", "B", "C", "D"];
 
@@ -720,7 +793,18 @@ function showQuestionCard(themeText) {
 
     button.classList.add("option-button");
     button.dataset.option = option;
-    button.textContent = letters[index] + ") " + option;
+    button.type = "button";
+    button.dataset.fala = "Alternativa " + letters[index] + ": " + option + ".";
+
+    const letra = document.createElement("span");
+    const texto = document.createElement("span");
+
+    letra.className = "option-letter";
+    letra.textContent = letters[index];
+    texto.className = "option-text";
+    texto.textContent = option;
+
+    button.append(letra, texto);
 
     button.addEventListener("click", function () {
       answerQuestion(option, button);
@@ -740,7 +824,7 @@ function showQuestionCard(themeText) {
 
     hintButton.type = "button";
     hintButton.className = "hint-toggle";
-    hintButton.textContent = "💡";
+    hintButton.textContent = "💡 Dica";
     hintButton.title = "Mostrar dica";
     hintButton.setAttribute("aria-label", "Mostrar dica");
     hintButton.setAttribute("aria-expanded", "false");
@@ -778,14 +862,117 @@ function showQuestionCard(themeText) {
     optionsBox.parentNode.insertBefore(hintControl, optionsBox);
   }
 
+  // O cartão sempre começa pela frente
+  viradaAtual++;
+  questionBox.classList.remove("virando", "no-verso");
+  document.getElementById("cardFrente").classList.remove("hidden");
   document.getElementById("cardAnswerBox").classList.add("hidden");
-
-  document.getElementById("continueButton").classList.add("hidden");
+  document.getElementById("verVersoButton").classList.add("hidden");
 
   document.getElementById("questionCard").classList.remove("hidden");
+  questionBox.scrollTop = 0;
+  perguntaAberta = true;
+}
+
+function mostrarValorDaPergunta() {
+  if (finalQuestion || !currentQuestion) return;
+
+  let texto =
+    (themeNames[currentQuestion.theme] || "ASSUNTOS GERAIS") +
+    " • vale " +
+    calculatePoints(currentQuestion) +
+    " pts";
+
+  if (recompensaExtra) texto += " + " + recompensaExtra + " do desafio";
+  if (apostaAtual) texto += " • aposta: " + apostaAtual + " pts";
+
+  document.getElementById("cardTheme").textContent = texto;
+}
+
+/* ---------- CARTÃO DE DUAS FACES ---------- */
+
+const TEMPO_VIRADA = 260; // metade do giro, em milissegundos (igual ao CSS)
+
+let viradaAtual = 0; // cancela uma virada antiga se o cartão já mudou
+
+// O cartão gira até ficar de lado, troca a face e termina o giro
+async function virarCartao(paraVerso) {
+  const caixa = document.querySelector(".question-box");
+  const minha = ++viradaAtual;
+
+  A11y.pararLeitura();
+
+  if (!A11y.movimentoReduzido()) {
+    caixa.classList.add("virando");
+    await wait(TEMPO_VIRADA);
+    if (minha !== viradaAtual) return;
+  }
+
+  document.getElementById("cardFrente").classList.toggle("hidden", paraVerso);
+  document.getElementById("cardAnswerBox").classList.toggle("hidden", !paraVerso);
+  caixa.classList.toggle("no-verso", paraVerso);
+  questionCard.scrollTop = 0;
+  caixa.classList.remove("virando");
+
+  document
+    .getElementById(paraVerso ? "continueButton" : "verVersoButton")
+    .focus({ preventScroll: true });
+}
+
+/* Imagem do verso. No erro, só o ícone da categoria, para não dar pista.
+   No acerto, nesta ordem:
+   1. "image" da pergunta: foto dos cartões personalizados ou um arquivo
+      do projeto, como image: "assets/fotos/torre-eiffel.jpg";
+   2. "figura" da pergunta (ilustração);
+   3. ícone da categoria. */
+function montarImagemDoVerso(pergunta, acertou) {
+  const area = document.getElementById("versoImagem");
+  const cor = /^#[0-9a-fA-F]{6}$/.test(pergunta.cardColor || "") ? pergunta.cardColor : "#173b65";
+  const foto = acertou ? pergunta.image || "" : "";
+  const fotoValida =
+    /^data:image\/(png|jpeg|webp);base64,/i.test(foto) ||
+    /^assets\/[\w\-/]+\.(jpe?g|png|webp)$/i.test(foto);
+
+  function ilustrar() {
+    const figura = document.createElement("span");
+
+    figura.className = "verso-figura";
+    figura.setAttribute("aria-hidden", "true");
+    figura.textContent = (acertou && pergunta.figura) || themeIcons[pergunta.theme] || "🎓";
+    area.replaceChildren(figura);
+    area.classList.remove("com-foto");
+  }
+
+  area.style.setProperty("--cor-verso", cor);
+  ilustrar();
+
+  if (fotoValida) {
+    const imagem = document.createElement("img");
+
+    imagem.alt = "Imagem sobre: " + pergunta.answer;
+    imagem.onload = function () {
+      if (pergunta !== currentQuestion) return;
+      area.replaceChildren(imagem);
+      area.classList.add("com-foto");
+    };
+    imagem.onerror = () => console.warn("Foto não encontrada:", foto.slice(0, 80));
+    imagem.src = foto;
+  }
+}
+
+// Acerto e erro usam ícone, texto e tipo de borda, além da cor
+function marcarAlternativa(button, classe, texto) {
+  const selo = document.createElement("span");
+
+  button.classList.add(classe);
+  selo.className = "option-selo";
+  selo.textContent = texto;
+  button.appendChild(selo);
 }
 
 function answerQuestion(chosen, clickedButton) {
+  if (!perguntaAberta || (clickedButton && clickedButton.disabled)) return;
+
   const correct = chosen === currentQuestion.answer;
 
   const buttons = document.querySelectorAll(".option-button");
@@ -793,52 +980,187 @@ function answerQuestion(chosen, clickedButton) {
   buttons.forEach(function (button) {
     button.disabled = true;
 
-    if (button.dataset.option === currentQuestion.answer) {
-      button.classList.add("correct");
+    // No erro, a certa não é revelada: a pergunta ainda vai voltar
+    if (correct && button.dataset.option === currentQuestion.answer) {
+      marcarAlternativa(button, "correct", "✔ Resposta certa");
     }
   });
 
   if (!correct && clickedButton) {
-    clickedButton.classList.add("wrong");
+    marcarAlternativa(clickedButton, "wrong", "✖ Sua resposta");
   }
 
   document.getElementById("cardResult").textContent = correct
-    ? "✅ ACERTOU!"
-    : "❌ ERROU!";
+    ? "✔ ACERTOU!"
+    : "✖ ERROU!";
 
-  document.getElementById("cardAnswer").textContent =
-    "Resposta: " + currentQuestion.answer;
+  const indiceErro = currentQuestion.wrong.indexOf(chosen);
+  const motivo = (currentQuestion.porQueErrada || [])[indiceErro];
 
-  document.getElementById("cardExplanation").textContent =
-    currentQuestion.explanation || "Nenhuma explicação cadastrada.";
+  document.getElementById("cardEscolha").textContent = correct ? "" : "Você marcou:";
+  document.getElementById("cardAnswer").textContent = chosen;
 
-  document.getElementById("cardAnswerBox").classList.remove("hidden");
+  document.getElementById("cardExplanation").textContent = correct
+    ? currentQuestion.explanation || "Nenhuma explicação cadastrada."
+    : motivo || "Não é essa a resposta.";
 
-  document.getElementById("continueButton").classList.remove("hidden");
+  document.getElementById("cardVolta").textContent = correct
+    ? ""
+    : "Esta pergunta volta para o monte. Se ninguém acertar, a resposta aparece na revisão, no fim da partida.";
+
+  montarImagemDoVerso(currentQuestion, correct);
+  registrarRevisao(currentQuestion, chosen, correct);
+
+  document.getElementById("verVersoButton").classList.remove("hidden");
 
   lastAnswerCorrect = correct;
+
+  registrarResposta(correct);
+
+  // Assunto e fonte podem entregar a resposta, então só aparecem no acerto
+  const origem = !correct ? [] : [
+    currentQuestion.assunto && "Assunto: " + currentQuestion.assunto,
+    (currentQuestion.fonte || currentQuestion.referenceSource) &&
+      "Fonte: " + (currentQuestion.fonte || currentQuestion.referenceSource),
+  ].filter(Boolean);
+
+  document.getElementById("cardOrigem").textContent = origem.join(" • ");
+
+  A11y.tocar(correct ? "acerto" : "erro");
+  A11y.anunciar(
+    correct
+      ? "Você acertou! A resposta é " + currentQuestion.answer + "."
+      : "Você errou. Não é " + chosen + ".",
+  );
+
+  // Um instante para ver a marcação de certo ou errado; depois o cartão vira.
+  // Quem quiser rever a pergunta usa o botão "Ver a pergunta".
+  const virada = viradaAtual;
+
+  wait(900).then(function () {
+    if (virada === viradaAtual && perguntaAberta) virarCartao(true);
+  });
 }
 
-function openQuestion() {
-  const position = getCurrentPlayer().position;
-  const theme = themes[position % themes.length];
+// opcoes.nivel força a dificuldade; opcoes.recompensa soma pontos extras
+function openQuestion(casa, opcoes) {
+  opcoes = opcoes || {};
+  apostaAtual = 0;
+  recompensaExtra = opcoes.recompensa || 0;
 
-  currentQuestion = pickFromTheme(theme);
+  currentQuestion = sortearDaCasa(casa, opcoes.nivel);
 
   if (!currentQuestion) {
-    alert(
-      "Não existem perguntas disponíveis. Cadastre novas perguntas para continuar.",
-    );
-
-    setTurnBusy(false);
+    encerrarVez("Não há perguntas nesta modalidade.");
     return;
   }
 
-  const themeText = themeNames[currentQuestion.theme] || "ASSUNTOS GERAIS";
+  // Quem tem menos pontos que a menor aposta vai direto para a pergunta
+  if (getCurrentPlayer().score >= APOSTAS[0]) {
+    abrirAposta();
+  } else {
+    mostrarPergunta();
+  }
+}
 
-  showQuestionCard(
-    themeText + " • vale " + calculatePoints(currentQuestion) + " pts",
-  );
+function mostrarPergunta() {
+  showQuestionCard(themeNames[currentQuestion.theme] || "ASSUNTOS GERAIS");
+}
+
+/* =========================================================
+   APOSTA — feita antes de a pergunta aparecer
+========================================================= */
+
+function abrirAposta() {
+  const player = getCurrentPlayer();
+  const tela = document.getElementById("apostaCard");
+  const botoes = document.getElementById("apostaBotoes");
+
+  document.getElementById("apostaJogador").textContent =
+    player.piece + " " + player.name + ", quer apostar?";
+
+  document.getElementById("apostaInfo").textContent =
+    "Vem aí: " +
+    (themeNames[currentQuestion.theme] || "ASSUNTOS GERAIS").toLowerCase() +
+    ", nível " +
+    NIVEIS[currentQuestion.level].nome.toLowerCase() +
+    ", valendo " +
+    calculatePoints(currentQuestion) +
+    " pontos. Você tem " +
+    player.score +
+    " pontos.";
+
+  botoes.innerHTML = "";
+
+  [0].concat(APOSTAS).forEach(function (valor) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.disabled = valor > player.score;
+    button.textContent = valor === 0 ? "Não apostar" : "Apostar " + valor;
+    button.dataset.aposta = valor;
+
+    button.addEventListener("click", function () {
+      if (tela.classList.contains("hidden")) return; // clique duplo
+
+      apostaAtual = valor;
+      tela.classList.add("hidden");
+      mostrarPergunta();
+    });
+
+    botoes.appendChild(button);
+  });
+
+  tela.classList.remove("hidden");
+}
+
+/* =========================================================
+   ROLETA: O QUE CADA PRÊMIO FAZ
+========================================================= */
+
+async function usarRoleta(casa) {
+  const categoria = casa.theme ? themeNames[casa.theme] : MODOS[modoAtual].nome;
+  const resultado = await abrirRoleta(getCurrentPlayer(), categoria.toLowerCase());
+
+  aplicarResultado(resultado, casa);
+}
+
+function aplicarResultado(resultado, casa) {
+  const player = getCurrentPlayer();
+
+  switch (resultado.id) {
+    case "normal":
+      openQuestion(casa);
+      return;
+
+    case "dificil":
+      openQuestion(casa, { nivel: 3, recompensa: RECOMPENSA_DIFICIL });
+      return;
+
+    case "bonus10":
+    case "premio20":
+    case "perda10": {
+      const antes = player.score;
+
+      player.score = Math.max(0, antes + ROLETA_PONTOS[resultado.id]);
+
+      const diferenca = player.score - antes;
+
+      encerrarVez(
+        diferenca > 0
+          ? player.name + " ganhou " + diferenca + " pontos na roleta!"
+          : diferenca < 0
+            ? player.name + " perdeu " + -diferenca + " pontos na roleta."
+            : player.name + " não tinha pontos para perder na roleta.",
+      );
+      return;
+    }
+
+    default:
+      // Resultado cadastrado na roleta sem efeito programado: não trava a partida
+      console.error("Resultado da roleta sem efeito:", resultado.id);
+      encerrarVez(player.name + " passou pela roleta.");
+  }
 }
 
 /* =========================================================
@@ -847,6 +1169,12 @@ function openQuestion() {
 
 function openThemeChoice() {
   const player = getCurrentPlayer();
+
+  // Só no Aleatório Total existe categoria para escolher
+  if (modoAtual !== "aleatorio") {
+    startFinalQuestion(null);
+    return;
+  }
 
   document.getElementById("themeChoicePlayer").textContent =
     player.piece +
@@ -864,14 +1192,14 @@ function startFinalQuestion(theme) {
 
   finalQuestion = true;
 
-  currentQuestion = pickFromTheme(theme);
+  apostaAtual = 0;
+  recompensaExtra = 0;
+
+  currentQuestion = sortearPergunta((q) => !theme || q.theme === theme);
 
   if (!currentQuestion) {
     finalQuestion = false;
-
-    alert("Não existem perguntas disponíveis para a pergunta final.");
-
-    setTurnBusy(false);
+    encerrarVez("Não há perguntas para a pergunta final.");
     return;
   }
 
@@ -884,6 +1212,13 @@ function endGame(winner) {
   gameOver = true;
 
   setTurnBusy(false);
+  drawPlayers();
+
+  apagarPartidaSalva();
+  registrarFimDePartida(winner);
+  guardarRevisao();
+  A11y.tocar("vitoria");
+  A11y.anunciar("Fim de jogo! " + winner.name + " venceu!");
 
   document.getElementById("winnerName").textContent =
     winner.piece + " " + winner.name + " venceu!";
@@ -894,11 +1229,17 @@ function endGame(winner) {
 }
 
 /* =========================================================
-   ENCERRAMENTO DA PERGUNTA
+   ENCERRAMENTO DA PERGUNTA E DA VEZ
 ========================================================= */
 
 function closeQuestion(correct) {
+  if (!perguntaAberta) return;
+
+  perguntaAberta = false;
+  viradaAtual++;
+
   const player = getCurrentPlayer();
+  const aposta = Math.min(apostaAtual, player.score);
 
   let message = "";
 
@@ -912,42 +1253,59 @@ function closeQuestion(correct) {
       return;
     }
 
-    message =
-      player.name +
-      " errou a pergunta final e poderá tentar novamente em outra rodada.";
+    message = player.name + " errou a pergunta final. Dê mais uma volta para tentar de novo.";
   } else if (correct) {
-    const points = calculatePoints(currentQuestion);
+    const points = calculatePoints(currentQuestion) + recompensaExtra + aposta;
 
     player.score += points;
 
     message = player.name + " acertou e ganhou " + points + " pontos!";
+    if (aposta) message += " (" + aposta + " da aposta)";
   } else {
+    player.score -= aposta;
     player.position = player.previousPosition;
     player.laps = player.previousLaps;
 
-    message =
-      player.name +
-      " errou e voltou para a casa " +
-      (player.position === 0 ? "40 / 0" : player.position) +
-      ".";
+    message = player.name + " errou e voltou para a casa " + nomeDaCasa(player.position) + ".";
+    if (aposta) message += " Perdeu os " + aposta + " pontos da aposta.";
   }
 
-  if (player.laps < TOTAL_LAPS) {
-    message += " Voltas: " + player.laps + "/" + TOTAL_LAPS + ".";
-  } else if (player.score < MIN_POINTS_TO_WIN) {
+  if (player.laps >= TOTAL_LAPS && player.score < MIN_POINTS_TO_WIN) {
     message +=
-      " Você já completou 3 voltas, mas precisa de mais " +
-      (MIN_POINTS_TO_WIN - player.score) +
-      " pontos para disputar a pergunta final.";
+      " Faltam " + (MIN_POINTS_TO_WIN - player.score) + " pontos para disputar a final.";
   }
 
+  encerrarVez(message);
+}
+
+// Passa a vez, salva a partida e libera o dado
+function encerrarVez(message) {
+  jogadas++;
+  apostaAtual = 0;
+  recompensaExtra = 0;
   currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
 
   drawPlayers();
-
   updateTurnText(message);
-
   setTurnBusy(false);
+  salvarPartida();
+
+  A11y.anunciar(message + " Agora é a vez de " + getCurrentPlayer().name + ".");
+  focarNoDado();
+}
+
+// Depois de cada janela, o teclado volta para o botão do dado
+function focarNoDado() {
+  setTimeout(function () {
+    const botao = document.getElementById(dadoAtual === "manual" ? "manualInput" : "rollButton");
+    const ativo = document.activeElement;
+
+    const perdido = !ativo || ativo === document.body || ativo.getClientRects().length === 0;
+
+    if (!turnBusy && perdido) {
+      botao.focus({ preventScroll: true });
+    }
+  }, 0);
 }
 
 /* =========================================================
@@ -968,15 +1326,49 @@ function showDice(value) {
 }
 
 /* =========================================================
-   MOVIMENTAÇÃO DOS JOGADORES — 3 VOLTAS
+   MOVIMENTAÇÃO DOS JOGADORES
 ========================================================= */
 
-async function playTurn(steps) {
-  const player = getCurrentPlayer();
+/* ---------- CÂMERA ----------
+   Enquanto a peça anda, o tabuleiro se aproxima e inclina, seguindo-a.
+   Parada, a câmera volta e mostra o tabuleiro inteiro. */
 
-  player.previousPosition = player.position;
-  player.previousLaps = player.laps;
+const CHAVE_CAMERA = "desafio-do-saber:camera:v1";
+let cameraLigada = lerSalvo(CHAVE_CAMERA) !== false;
 
+function cameraAtiva() {
+  return (
+    cameraLigada &&
+    !A11y.movimentoReduzido() &&
+    !document.body.classList.contains("empilhado")
+  );
+}
+
+function mirarCamera(player) {
+  const cell = document.querySelectorAll(".cell")[player.position];
+
+  if (!cell) return;
+
+  board.style.transformOrigin =
+    cell.offsetLeft + cell.offsetWidth / 2 + "px " + (cell.offsetTop + cell.offsetHeight / 2) + "px";
+}
+
+async function aproximarCamera(player) {
+  if (!cameraAtiva()) return;
+
+  mirarCamera(player);
+  board.classList.add("camera");
+  await wait(420);
+}
+
+async function afastarCamera() {
+  if (!board.classList.contains("camera")) return;
+
+  board.classList.remove("camera");
+  await wait(420);
+}
+
+async function andar(player, steps) {
   for (let s = 0; s < steps; s++) {
     if (player.position === LAST_CELL) {
       player.position = 0;
@@ -986,29 +1378,34 @@ async function playTurn(steps) {
     }
 
     drawPlayers();
+    if (board.classList.contains("camera")) mirarCamera(player);
 
-    await wait(200);
+    await wait(260);
 
-    if (
-      player.laps >= TOTAL_LAPS &&
-      player.score >= MIN_POINTS_TO_WIN &&
-      player.position === 0
-    ) {
-      break;
-    }
+    // Quem já pode disputar a final para na largada
+    if (podeDisputarFinal(player)) break;
   }
+}
 
+async function playTurn(steps) {
+  const player = getCurrentPlayer();
+
+  player.previousPosition = player.position;
+  player.previousLaps = player.laps;
+
+  await aproximarCamera(player);
+  await andar(player, steps);
   await wait(300);
+  await afastarCamera();
 
-  const canPlayFinal =
-    player.laps >= TOTAL_LAPS &&
-    player.score >= MIN_POINTS_TO_WIN &&
-    player.position === 0;
+  const casa = casas[player.position];
 
-  if (canPlayFinal) {
+  if (podeDisputarFinal(player)) {
     openThemeChoice();
+  } else if (casa.roleta) {
+    await usarRoleta(casa);
   } else {
-    openQuestion();
+    openQuestion(casa);
   }
 }
 
@@ -1020,6 +1417,8 @@ async function takeTurn(value) {
   setTurnBusy(true);
 
   showDice(value);
+  A11y.tocar("dado");
+  A11y.anunciar("Saiu " + value + ".");
 
   await wait(1100);
 
@@ -1061,7 +1460,22 @@ function buildNameInputs() {
       pieceSelect.appendChild(option);
     });
 
+    pieceSelect.add(new Option("✏️ Outro", "outro"));
     pieceSelect.value = pieces[i];
+
+    // "Outro": qualquer emoji do teclado do aparelho
+    const outro = document.createElement("input");
+
+    outro.type = "text";
+    outro.className = "emoji-input hidden";
+    outro.placeholder = "Emoji";
+    outro.autocomplete = "off";
+    outro.setAttribute("aria-label", "Emoji do jogador " + (i + 1) + ", pelo teclado do aparelho");
+
+    pieceSelect.addEventListener("change", function () {
+      outro.classList.toggle("hidden", pieceSelect.value !== "outro");
+      if (pieceSelect.value === "outro") outro.focus();
+    });
 
     const input = document.createElement("input");
 
@@ -1075,6 +1489,7 @@ function buildNameInputs() {
     input.maxLength = 12;
 
     row.appendChild(pieceSelect);
+    row.appendChild(outro);
     row.appendChild(input);
 
     nameInputs.appendChild(row);
@@ -1115,43 +1530,35 @@ function buildDice() {
    CONSTRUÇÃO DO TABULEIRO — 40 ESPAÇOS
 ========================================================= */
 
-if (board) {
-  board.style.setProperty("--cols", COLS);
-  board.style.setProperty("--rows", ROWS);
+// Define o que há em cada casa, conforme a modalidade
+function definirCasas() {
+  casas = [];
 
-  const center = document.querySelector(".board-center");
+  for (let i = 0; i < TOTAL_CELLS; i++) {
+    const casa = { roleta: CASAS_ROLETA.includes(i) };
 
-  if (center) {
-    center.style.gridArea = "2 / 2 / " + ROWS + " / " + COLS;
+    if (modoAtual === "aleatorio") casa.theme = themes[i % themes.length];
+    else if (i > 0 && !casa.roleta) casa.level = (i % 3) + 1;
+
+    casas.push(casa);
   }
+}
+
+function montarTabuleiro() {
+  definirCasas();
+
+  board.querySelectorAll(".cell").forEach((cell) => cell.remove());
 
   for (let i = 0; i < TOTAL_CELLS; i++) {
     const cell = document.createElement("div");
 
     cell.classList.add("cell");
-
-    const position = getCellPosition(i);
-
-    cell.style.gridRow = position[0];
-    cell.style.gridColumn = position[1];
-
-    let side = "b";
-
-    if (i > CORNER_BL) side = "l";
-    if (i > CORNER_TL) side = "t";
-    if (i > CORNER_TR) side = "r";
-
-    cell.classList.add("side-" + side);
-
-    if (i === 0) cell.classList.add("corner-br");
-    if (i === CORNER_BL) cell.classList.add("corner-bl");
-    if (i === CORNER_TL) cell.classList.add("corner-tl");
-    if (i === CORNER_TR) cell.classList.add("corner-tr");
+    cell.setAttribute("aria-hidden", "true"); // a casa atual é lida em "Vez de"
 
     const number = document.createElement("span");
 
     number.classList.add("cell-number");
-    number.textContent = i === 0 ? "40 / 0" : i;
+    number.textContent = i === 0 ? "" : i;
 
     cell.appendChild(number);
 
@@ -1164,87 +1571,127 @@ if (board) {
 
       icon.textContent = "🏁🏆";
     } else {
-      const theme = themes[i % themes.length];
-
-      cell.classList.add("theme-" + theme);
+      const casa = casas[i];
 
       icon.classList.add("theme-icon");
 
-      icon.textContent = themeIcons[theme];
+      if (casa.roleta) {
+        cell.classList.add("roleta-cell");
+        cell.title = "Casa " + i + ": roleta";
+        icon.textContent = "🎡";
+      } else if (casa.level) {
+        cell.classList.add("nivel-" + casa.level);
+        cell.title = "Pergunta de nível " + NIVEIS[casa.level].nome.toLowerCase();
+        icon.textContent = MODOS[modoAtual].icone;
+
+        // Estrelas: o nível não depende só da cor
+        const estrelas = document.createElement("span");
+
+        estrelas.className = "cell-nivel";
+        estrelas.textContent = "★".repeat(casa.level);
+        cell.appendChild(estrelas);
+      } else {
+        cell.classList.add("theme-" + casa.theme);
+        cell.title = themeNames[casa.theme];
+        icon.textContent = themeIcons[casa.theme];
+      }
     }
 
     cell.appendChild(icon);
 
-    const area = document.createElement("div");
+    // O nome só aparece quando a casa é grande (ver .casas-grandes no CSS)
+    const nome = document.createElement("span");
 
-    area.classList.add("token-area");
-
-    cell.appendChild(area);
+    nome.className = "cell-nome";
+    nome.textContent = nomeCurto(i);
+    cell.appendChild(nome);
 
     board.appendChild(cell);
   }
 
-  buildDice();
-  drawPlayers();
+  montarLegenda();
+  organizarTela();
 }
 
-/* =========================================================
-   ÍCONES DO MONTE DE CARTAS
-========================================================= */
+function nomeCurto(i) {
+  const casa = casas[i];
+  const temas = {
+    educacao: "Educação",
+    concursos: "Concursos",
+    faculdade: "Faculdade",
+    entretenimento: "Diversão",
+    "assuntos-gerais": "Gerais",
+    atualidades: "Atualidades",
+  };
 
-const deckIcons = document.getElementById("deckIcons");
+  if (i === 0) return "Largada";
+  if (casa.roleta) return "Roleta";
+  if (casa.level) return { 1: "Fácil", 2: "Normal", 3: "Difícil" }[casa.level];
 
-if (deckIcons) {
-  deckIcons.textContent = themes
-    .map(function (theme) {
-      return themeIcons[theme];
-    })
-    .join(" ");
+  return temas[casa.theme];
 }
 
-/* =========================================================
-   LEGENDA DAS CATEGORIAS
-========================================================= */
+// Encaixa as 40 casas no formato de anel escolhido para a tela
+function posicionarCasas() {
+  const c = cantos();
 
-const legend = document.getElementById("legend");
+  board.style.setProperty("--cols", grade.cols);
+  board.style.setProperty("--rows", grade.rows);
+  document.getElementById("centro").style.gridArea = `2 / 2 / ${grade.rows} / ${grade.cols}`;
 
-if (legend) {
-  legend.innerHTML = "";
+  board.querySelectorAll(".cell").forEach(function (cell, i) {
+    const [linha, coluna] = getCellPosition(i);
+    const lado = i > c.tr ? "r" : i > c.tl ? "t" : i > c.bl ? "l" : "b";
 
-  themes.forEach(function (theme) {
-    const item = document.createElement("div");
+    cell.style.gridRow = linha;
+    cell.style.gridColumn = coluna;
 
-    item.classList.add("legend-item");
-
-    const color = document.createElement("span");
-
-    color.classList.add("legend-color", "theme-" + theme);
-    color.textContent = themeIcons[theme];
-
-    const name = document.createElement("span");
-
-    name.textContent = themeNames[theme];
-
-    item.appendChild(color);
-    item.appendChild(name);
-
-    legend.appendChild(item);
+    ["b", "l", "t", "r"].forEach((l) => cell.classList.toggle("side-" + l, l === lado));
+    cell.classList.toggle("corner-br", i === 0);
+    cell.classList.toggle("corner-bl", i === c.bl);
+    cell.classList.toggle("corner-tl", i === c.tl);
+    cell.classList.toggle("corner-tr", i === c.tr);
   });
 }
 
-/* =========================================================
-   REGRA DA PERGUNTA FINAL
-========================================================= */
+function montarLegenda() {
+  const legend = document.getElementById("legend");
+  const itens =
+    modoAtual === "aleatorio"
+      ? themes.map((t) => ["theme-" + t, themeIcons[t], themeNames[t]])
+      : [1, 2, 3].map((n) => [
+          "nivel-" + n,
+          MODOS[modoAtual].icone,
+          "★".repeat(n) + " NÍVEL " + NIVEIS[n].nome,
+        ]);
 
-const finalRuleNote = document.getElementById("finalRuleNote");
+  itens.push(["roleta-cell", "🎡", "ROLETA"]);
 
-if (finalRuleNote) {
-  finalRuleNote.textContent =
-    "Complete pelo menos " +
+  legend.innerHTML = "";
+
+  itens.forEach(function (dados) {
+    const item = document.createElement("div");
+    const color = document.createElement("span");
+    const name = document.createElement("span");
+
+    item.classList.add("legend-item");
+    color.classList.add("legend-color", dados[0]);
+    color.textContent = dados[1];
+    name.textContent = dados[2];
+
+    item.append(color, name);
+    legend.appendChild(item);
+  });
+
+  document.getElementById("modoTexto").textContent =
+    MODOS[modoAtual].icone + " " + MODOS[modoAtual].nome;
+
+  document.getElementById("finalRuleNote").textContent =
+    "Complete " +
     TOTAL_LAPS +
     " voltas e alcance " +
     MIN_POINTS_TO_WIN +
-    " pontos para disputar a pergunta final na largada.";
+    " pontos para disputar a pergunta final na largada. Quem acertar a pergunta final vence.";
 }
 
 /* =========================================================
@@ -1254,14 +1701,12 @@ if (finalRuleNote) {
 const themeChoiceButtons = document.getElementById("themeChoiceButtons");
 
 if (themeChoiceButtons) {
-  themeChoiceButtons.innerHTML = "";
-
   themes.forEach(function (theme) {
     const button = document.createElement("button");
 
     button.classList.add("theme-" + theme);
 
-    button.textContent = themeNames[theme];
+    button.textContent = themeIcons[theme] + " " + themeNames[theme];
 
     button.addEventListener("click", function () {
       startFinalQuestion(theme);
@@ -1272,255 +1717,455 @@ if (themeChoiceButtons) {
 }
 
 /* =========================================================
-   ABRIR CONFIGURAÇÃO DOS JOGADORES
+   PARTIDA SALVA E HISTÓRICO (localStorage)
 ========================================================= */
 
-function abrirConfiguracao() {
-  if (!setupCard || gameStarted) return;
+const CHAVE_PARTIDA = "desafio-do-saber:partida:v1";
+const CHAVE_HISTORICO = "desafio-do-saber:historico:v1";
 
-  buildNameInputs();
-
-  setupCard.classList.remove("hidden");
-
-  if (openSetupButton) {
-    openSetupButton.classList.add("hidden");
+function lerSalvo(chave) {
+  try {
+    return JSON.parse(localStorage.getItem(chave));
+  } catch (erro) {
+    return null;
   }
 }
 
-if (openSetupButton) {
-  openSetupButton.addEventListener("click", abrirConfiguracao);
-}
-
-/* =========================================================
-   INICIAR PARTIDA
-========================================================= */
-
-if (setupCard) {
-  const playerCount = document.getElementById("playerCount");
-  const nameInputs = document.getElementById("nameInputs");
-
-  buildNameInputs();
-
-  if (playerCount) {
-    playerCount.addEventListener("change", buildNameInputs);
-  }
-
-  if (startGameButton && nameInputs) {
-    startGameButton.addEventListener("click", function () {
-      const rows = nameInputs.querySelectorAll(".player-row");
-
-      const chosenPieces = [];
-
-      let repeated = false;
-
-      rows.forEach(function (row) {
-        const piece = row.querySelector("select").value;
-
-        if (chosenPieces.includes(piece)) {
-          repeated = true;
-        }
-
-        chosenPieces.push(piece);
-      });
-
-      if (repeated) {
-        alert("Cada jogador precisa escolher uma peça diferente.");
-        return;
-      }
-
-      // REINICIA O ESTADO DA PARTIDA
-      players = [];
-
-      currentPlayerIndex = 0;
-      currentQuestion = null;
-      lastAnswerCorrect = false;
-
-      finalQuestion = false;
-      gameOver = false;
-
-      usedQuestions.length = 0;
-
-      // CADASTRA OS JOGADORES
-      rows.forEach(function (row, index) {
-        const piece = row.querySelector("select").value;
-
-        const name =
-          row.querySelector("input").value.trim() || "Jogador " + (index + 1);
-
-        players.push({
-          name,
-          piece,
-          color: playerColors[index],
-
-          position: 0,
-          previousPosition: 0,
-
-          laps: 0,
-          previousLaps: 0,
-
-          score: 0,
-        });
-      });
-
-      // LIBERA A PARTIDA
-      gameStarted = true;
-
-      setupCard.classList.add("hidden");
-
-      if (openSetupButton) {
-        openSetupButton.classList.add("hidden");
-      }
-
-      if (winnerCard) {
-        winnerCard.classList.add("hidden");
-      }
-
-      if (themeChoiceCard) {
-        themeChoiceCard.classList.add("hidden");
-      }
-
-      if (questionCard) {
-        questionCard.classList.add("hidden");
-      }
-
-      drawPlayers();
-
-      updateTurnText("Partida iniciada! Boa sorte!");
-
-      setTurnBusy(false);
-    });
+function gravarSalvo(chave, valor) {
+  try {
+    localStorage.setItem(chave, JSON.stringify(valor));
+  } catch (erro) {
+    console.warn("Não foi possível salvar no navegador:", erro);
   }
 }
 
-/* =========================================================
-   NOVA PARTIDA
-========================================================= */
-
-function iniciarNovaPartida() {
-  // Bloqueia o jogo atual.
-  gameStarted = false;
-
-  gameOver = false;
-  turnBusy = false;
-
-  finalQuestion = false;
-  lastAnswerCorrect = false;
-
-  currentQuestion = null;
-  currentPlayerIndex = 0;
-
-  // Limpa jogadores e perguntas utilizadas.
-  players = [];
-
-  usedQuestions.length = 0;
-
-  // Fecha outras telas.
-  if (winnerCard) {
-    winnerCard.classList.add("hidden");
-  }
-
-  if (questionCard) {
-    questionCard.classList.add("hidden");
-  }
-
-  if (themeChoiceCard) {
-    themeChoiceCard.classList.add("hidden");
-  }
-
-  // Atualiza o tabuleiro vazio.
-  drawPlayers();
-
-  const turnText = document.getElementById("turnText");
-  const messageText = document.getElementById("messageText");
-
-  if (turnText) {
-    turnText.textContent = "Aguardando jogadores...";
-  }
-
-  if (messageText) {
-    messageText.textContent = "Prepare-se para uma nova partida!";
-  }
-
-  // Abre novamente a configuração.
-  if (setupCard) {
-    buildNameInputs();
-
-    setupCard.classList.remove("hidden");
-  }
-
-  if (openSetupButton) {
-    openSetupButton.classList.add("hidden");
-  }
-
-  // Mantém o dado bloqueado até começar.
-  setTurnBusy(false);
+function salvarPartida() {
+  gravarSalvo(CHAVE_PARTIDA, {
+    players,
+    currentPlayerIndex,
+    usedQuestions,
+    jogadas,
+    perguntasErradas,
+    revisao,
+    modoAtual,
+    dadoAtual,
+  });
 }
 
-if (newGameButton) {
-  newGameButton.addEventListener("click", iniciarNovaPartida);
+function apagarPartidaSalva() {
+  try {
+    localStorage.removeItem(CHAVE_PARTIDA);
+  } catch (erro) {
+    /* navegador sem armazenamento: não há o que apagar */
+  }
 }
 
-/* =========================================================
-   DADO, CARTA E CONTROLES
-========================================================= */
+function partidaSalvaValida() {
+  const p = lerSalvo(CHAVE_PARTIDA);
 
-const diceZone = document.getElementById("diceZone");
+  return p &&
+    Array.isArray(p.players) &&
+    p.players.length >= 2 &&
+    p.players[p.currentPlayerIndex] &&
+    p.players.every((j) => j.position >= 0 && j.position <= LAST_CELL) &&
+    Array.isArray(p.usedQuestions) &&
+    MODOS[p.modoAtual]
+    ? p
+    : null;
+}
 
-if (diceZone) {
-  const modeInputs = document.querySelectorAll('input[name="diceMode"]');
+function lerHistorico() {
+  const h = lerSalvo(CHAVE_HISTORICO) || {};
 
-  const virtualDice = document.getElementById("virtualDice");
-  const manualDice = document.getElementById("manualDice");
+  return {
+    partidas: h.partidas || 0,
+    respondidas: h.respondidas || 0,
+    acertos: h.acertos || 0,
+    jogadores: Array.isArray(h.jogadores) ? h.jogadores : [],
+  };
+}
 
-  const rollButton = document.getElementById("rollButton");
+function registrarResposta(correct) {
+  const h = lerHistorico();
 
-  const manualInput = document.getElementById("manualInput");
-  const manualButton = document.getElementById("manualButton");
+  h.respondidas++;
+  if (correct) h.acertos++;
 
-  const continueButton = document.getElementById("continueButton");
+  gravarSalvo(CHAVE_HISTORICO, h);
+}
 
-  modeInputs.forEach(function (input) {
-    input.addEventListener("change", function () {
-      if (!virtualDice || !manualDice) return;
+function registrarFimDePartida(winner) {
+  const h = lerHistorico();
 
-      if (input.value === "virtual") {
-        virtualDice.classList.remove("hidden");
-        manualDice.classList.add("hidden");
-      } else {
-        virtualDice.classList.add("hidden");
-        manualDice.classList.remove("hidden");
-      }
-    });
+  h.partidas++;
+
+  players.forEach(function (player) {
+    const chave = player.name.toLowerCase();
+    let registro = h.jogadores.find((j) => j.nome.toLowerCase() === chave);
+
+    if (!registro) {
+      registro = { nome: player.name, vitorias: 0, partidas: 0, pontos: 0 };
+      h.jogadores.push(registro);
+    }
+
+    registro.partidas++;
+    registro.pontos += player.score;
+    if (player === winner) registro.vitorias++;
   });
 
-  if (rollButton) {
-    rollButton.addEventListener("click", function () {
-      const result = Math.floor(Math.random() * 6) + 1;
-
-      takeTurn(result);
-    });
-  }
-
-  if (manualButton && manualInput) {
-    manualButton.addEventListener("click", function () {
-      const value = parseInt(manualInput.value, 10);
-
-      if (value >= 1 && value <= 6) {
-        manualInput.value = "";
-
-        takeTurn(value);
-      } else {
-        alert("Digite um número de 1 a 6.");
-      }
-    });
-  }
-
-  if (continueButton) {
-    continueButton.addEventListener("click", function () {
-      closeQuestion(lastAnswerCorrect);
-    });
-  }
+  gravarSalvo(CHAVE_HISTORICO, h);
 }
+
+/* =========================================================
+   REVISÃO DOS ASSUNTOS
+   Perguntas que alguém errou e ninguém acertou depois.
+========================================================= */
+
+const CHAVE_REVISAO = "desafio-do-saber:revisao:v1";
+
+function registrarRevisao(pergunta, resposta, acertou) {
+  const item = revisao[pergunta.id];
+
+  if (acertou) {
+    if (item) item.acertada = true;
+    return;
+  }
+
+  perguntasErradas[pergunta.id] = jogadas + players.length * RODADAS_ATE_VOLTAR;
+
+  const registro = item || { acertada: false, erros: [] };
+
+  registro.erros.push({ nome: getCurrentPlayer().name, resposta });
+  revisao[pergunta.id] = registro;
+}
+
+// Fica salva no aparelho até o fim da próxima partida
+function guardarRevisao() {
+  gravarSalvo(CHAVE_REVISAO, revisao);
+  atualizarBotoesDaRevisao();
+}
+
+function itensDaRevisao() {
+  const salva = lerSalvo(CHAVE_REVISAO) || {};
+
+  return questions.filter(function (q) {
+    const item = salva[q.id];
+
+    return item && !item.acertada && Array.isArray(item.erros);
+  }).map((q) => ({ pergunta: q, erros: salva[q.id].erros }));
+}
+
+function atualizarBotoesDaRevisao() {
+  const total = itensDaRevisao().length;
+
+  document.getElementById("revisaoButton").textContent = "📚 Revisar os assuntos (" + total + ")";
+  document.getElementById("revisaoButton").classList.toggle("hidden", total === 0);
+  document.getElementById("semRevisao").classList.toggle("hidden", total > 0);
+  document.getElementById("ultimaRevisaoButton").classList.toggle("hidden", total === 0 || gameStarted);
+}
+
+function criarTexto(tag, classe, texto) {
+  const elemento = document.createElement(tag);
+
+  elemento.className = classe;
+  elemento.textContent = texto;
+
+  return elemento;
+}
+
+function criarItemDaRevisao(item) {
+  const q = item.pergunta;
+  const caixa = document.createElement("li");
+  const area = q.area || q.knowledgeArea || "";
+  const assunto = q.assunto || q.specificSubject || "";
+  const resposta = document.createElement("div");
+  const botao = criarTexto("button", "rev-botao", "Ver a resposta");
+
+  caixa.className = "rev-item";
+  caixa.appendChild(criarTexto("p", "rev-pergunta rev-fala", q.question));
+
+  // A mesma alternativa pode ter sido marcada mais de uma vez
+  const marcadas = Array.from(new Set(item.erros.map((e) => e.resposta)));
+
+  marcadas.forEach(function (marcada) {
+    const nomes = item.erros.filter((e) => e.resposta === marcada).map((e) => e.nome);
+    const quem = Array.from(new Set(nomes)).join(", ");
+    const motivo = (q.porQueErrada || [])[q.wrong.indexOf(marcada)] || "";
+
+    caixa.appendChild(
+      criarTexto("p", "rev-erro rev-fala", "✖ " + quem + " marcou " + marcada + ". " + motivo),
+    );
+  });
+
+  resposta.className = "rev-resposta";
+  resposta.hidden = true;
+  resposta.appendChild(criarTexto("p", "rev-certa rev-fala", "✔ " + q.answer));
+  resposta.appendChild(criarTexto("p", "rev-fala", q.explanation || ""));
+  resposta.appendChild(
+    criarTexto("p", "rev-origem", [area, assunto, q.fonte].filter(Boolean).join(" • ")),
+  );
+
+  botao.type = "button";
+  botao.setAttribute("aria-expanded", "false");
+  botao.addEventListener("click", function () {
+    resposta.hidden = !resposta.hidden;
+    botao.setAttribute("aria-expanded", String(!resposta.hidden));
+    botao.textContent = resposta.hidden ? "Ver a resposta" : "Esconder a resposta";
+  });
+
+  caixa.append(botao, resposta);
+
+  return caixa;
+}
+
+function abrirRevisao() {
+  const lista = document.getElementById("revisaoLista");
+  const itens = itensDaRevisao();
+  const grupos = {};
+
+  // Agrupa por área para estudar um assunto de cada vez
+  itens.forEach(function (item) {
+    const q = item.pergunta;
+    const nome = q.area || q.knowledgeArea || themeNames[q.theme] || "Outros";
+
+    (grupos[nome] = grupos[nome] || []).push(item);
+  });
+
+  lista.innerHTML = "";
+
+  Object.keys(grupos)
+    .sort((a, b) => a.localeCompare(b, "pt-BR"))
+    .forEach(function (nome) {
+      const ul = document.createElement("ul");
+
+      lista.appendChild(criarTexto("h3", "rev-area", nome + " (" + grupos[nome].length + ")"));
+      grupos[nome].forEach((item) => ul.appendChild(criarItemDaRevisao(item)));
+      lista.appendChild(ul);
+    });
+
+  document.getElementById("revisaoCard").classList.remove("hidden");
+}
+
+document.getElementById("revisaoButton").addEventListener("click", abrirRevisao);
+document.getElementById("ultimaRevisaoButton").addEventListener("click", abrirRevisao);
+document.getElementById("fecharRevisaoButton").addEventListener("click", function () {
+  document.getElementById("revisaoCard").classList.add("hidden");
+});
+
+/* =========================================================
+   CONFIGURAR, INICIAR, CONTINUAR E REINICIAR
+========================================================= */
+
+const modeSelect = document.getElementById("modeSelect");
+const diceSelect = document.getElementById("diceSelect");
+const playerCount = document.getElementById("playerCount");
+const resumeButton = document.getElementById("resumeButton");
+const setupError = document.getElementById("setupError");
+
+Object.keys(MODOS).forEach(function (id) {
+  modeSelect.add(new Option(MODOS[id].icone + " " + MODOS[id].nome, id));
+});
+
+// Mostra os botões certos, com a partida parada ou em andamento
+function atualizarCentro() {
+  const salva = !gameStarted && partidaSalvaValida();
+
+  openSetupButton.classList.toggle("hidden", gameStarted);
+  resumeButton.classList.toggle("hidden", !salva);
+  document.getElementById("restartButton").classList.toggle("hidden", !gameStarted);
+  document.getElementById("diceZone").classList.toggle("hidden", !gameStarted);
+  document.getElementById("virtualDice").classList.toggle("hidden", dadoAtual !== "virtual");
+  document.getElementById("manualDice").classList.toggle("hidden", dadoAtual !== "manual");
+  centro.classList.toggle("jogando", gameStarted);
+
+  atualizarBotoesDaRevisao();
+  setTurnBusy(false);
+  organizarTela();
+}
+
+function abrirConfiguracao() {
+  setupError.textContent = "";
+  setupCard.classList.remove("hidden");
+}
+
+function comecarPartida() {
+  gameStarted = true;
+  gameOver = false;
+  perguntaAberta = false;
+  finalQuestion = false;
+  lastAnswerCorrect = false;
+  currentQuestion = null;
+
+  setupCard.classList.add("hidden");
+  winnerCard.classList.add("hidden");
+
+  montarTabuleiro();
+  atualizarCentro();
+}
+
+// Devolve o primeiro emoji do texto, ou "" se não houver nenhum
+function primeiroEmoji(texto) {
+  const letras = window.Intl && Intl.Segmenter
+    ? Array.from(new Intl.Segmenter("pt-BR").segment(texto.trim()), (parte) => parte.segment)
+    : Array.from(texto.trim());
+
+  return letras.find((l) => /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20e3/u.test(l)) || "";
+}
+
+function pecaDaLinha(row) {
+  const escolhida = row.querySelector("select").value;
+
+  return escolhida === "outro"
+    ? primeiroEmoji(row.querySelector(".emoji-input").value)
+    : escolhida;
+}
+
+function iniciarPartida() {
+  const rows = Array.from(document.querySelectorAll("#nameInputs .player-row"));
+
+  const novos = rows.map(function (row, index) {
+    return {
+      name: row.querySelector(".name-input").value.trim() || "Jogador " + (index + 1),
+      piece: pecaDaLinha(row),
+      color: playerColors[index],
+      position: 0,
+      previousPosition: 0,
+      laps: 0,
+      previousLaps: 0,
+      score: 0,
+    };
+  });
+
+  const repete = (lista) => new Set(lista).size < lista.length;
+
+  if (novos.some((p) => !p.piece)) {
+    setupError.textContent = "Digite um emoji para quem escolheu a opção Outro.";
+    return;
+  }
+
+  if (repete(novos.map((p) => p.piece))) {
+    setupError.textContent = "Cada jogador precisa escolher uma peça diferente.";
+    return;
+  }
+
+  if (repete(novos.map((p) => p.name.toLowerCase()))) {
+    setupError.textContent = "Dois jogadores estão com o mesmo nome.";
+    return;
+  }
+
+  players = novos;
+  currentPlayerIndex = 0;
+  usedQuestions = [];
+  jogadas = 0;
+  perguntasErradas = {};
+  revisao = {};
+  modoAtual = modeSelect.value;
+  dadoAtual = diceSelect.value;
+
+  comecarPartida();
+  updateTurnText("Partida iniciada! Boa sorte!");
+  salvarPartida();
+  focarNoDado();
+}
+
+function continuarPartida() {
+  const salva = partidaSalvaValida();
+
+  if (!salva) return;
+
+  players = salva.players;
+  currentPlayerIndex = salva.currentPlayerIndex;
+  usedQuestions = salva.usedQuestions;
+  jogadas = salva.jogadas || 0;
+  perguntasErradas = salva.perguntasErradas || {};
+  revisao = salva.revisao || {};
+  modoAtual = salva.modoAtual;
+  dadoAtual = salva.dadoAtual === "manual" ? "manual" : "virtual";
+
+  comecarPartida();
+  updateTurnText("Partida retomada de onde parou!");
+  focarNoDado();
+}
+
+function iniciarNovaPartida() {
+  winnerCard.classList.add("hidden");
+  abrirConfiguracao();
+}
+
+openSetupButton.addEventListener("click", abrirConfiguracao);
+resumeButton.addEventListener("click", continuarPartida);
+startGameButton.addEventListener("click", iniciarPartida);
+newGameButton.addEventListener("click", iniciarNovaPartida);
+playerCount.addEventListener("change", buildNameInputs);
+
+document.getElementById("cancelSetupButton").addEventListener("click", function () {
+  setupCard.classList.add("hidden");
+  if (gameOver) winnerCard.classList.remove("hidden");
+});
+
+document.getElementById("restartButton").addEventListener("click", function () {
+  if (turnBusy) return;
+
+  closeMenu();
+  abrirConfiguracao();
+});
+
+/* =========================================================
+   DADO, CARTA E TECLADO
+========================================================= */
+
+document.getElementById("rollButton").addEventListener("click", function () {
+  takeTurn(Math.floor(Math.random() * 6) + 1);
+});
+
+document.getElementById("manualForm").addEventListener("submit", function (evento) {
+  evento.preventDefault();
+
+  const manualInput = document.getElementById("manualInput");
+  const value = Number(manualInput.value);
+
+  if (Number.isInteger(value) && value >= 1 && value <= 6) {
+    manualInput.value = "";
+    takeTurn(value);
+  } else {
+    document.getElementById("messageText").textContent = "Digite um número de 1 a 6.";
+    A11y.anunciar("Digite um número de 1 a 6.");
+  }
+});
+
+document.getElementById("verFrenteButton").addEventListener("click", () => virarCartao(false));
+document.getElementById("verVersoButton").addEventListener("click", () => virarCartao(true));
+
+document.getElementById("continueButton").addEventListener("click", function () {
+  closeQuestion(lastAnswerCorrect);
+});
+
+// Responder pelo teclado: A, B, C, D ou 1, 2, 3, 4
+document.addEventListener("keydown", function (evento) {
+  if (questionCard.classList.contains("hidden")) return;
+  if (evento.ctrlKey || evento.altKey || evento.metaKey || evento.repeat) return;
+
+  const opcoes = Array.from(document.querySelectorAll(".option-button"));
+
+  // Setas andam entre as alternativas
+  if (evento.key === "ArrowDown" || evento.key === "ArrowUp") {
+    if (opcoes.length === 0 || opcoes[0].disabled) return; // já respondeu: rola a tela
+
+    const passo = evento.key === "ArrowDown" ? 1 : -1;
+    const atual = opcoes.indexOf(document.activeElement);
+    const proxima = atual < 0 ? (passo > 0 ? 0 : opcoes.length - 1) : atual + passo;
+
+    evento.preventDefault();
+    opcoes[(proxima + opcoes.length) % opcoes.length].focus();
+    return;
+  }
+
+  const tecla = evento.key.toLowerCase();
+  const indice = tecla.length === 1 ? Math.max("abcd".indexOf(tecla), "1234".indexOf(tecla)) : -1;
+  const botao = opcoes[indice];
+
+  if (botao && !botao.disabled) botao.click();
+});
 
 /* =========================================================
    MENU RETRÁTIL
@@ -1540,6 +2185,7 @@ function openMenu() {
   sidebar.classList.add("open");
 
   sidebarBackdrop.classList.add("show");
+  closeMenuButton.focus();
 }
 
 function closeMenu() {
@@ -1548,6 +2194,7 @@ function closeMenu() {
   sidebar.classList.remove("open");
 
   sidebarBackdrop.classList.remove("show");
+  menuButton.focus();
 }
 
 if (sidebar) {
@@ -1565,33 +2212,148 @@ if (sidebar) {
 }
 
 /* =========================================================
+   ORGANIZAÇÃO DA TELA
+   O tabuleiro ocupa a tela inteira, deitada ou em pé, e os controles ficam
+   no centro dele. Se o centro não comportar o conteúdo (letra ampliada,
+   zoom alto), a tela passa para o modo empilhado: tabuleiro e, embaixo,
+   os controles, com rolagem.
+========================================================= */
+
+const controles = document.getElementById("controles");
+const centro = document.getElementById("centro");
+
+function organizarTela() {
+  const largura = window.innerWidth;
+  const altura = window.innerHeight;
+  const proporcao = largura / altura;
+
+  document.body.classList.remove("empilhado");
+  if (controles.parentElement !== centro) centro.appendChild(controles);
+
+  grade =
+    proporcao >= 1.2 ? GRADES.deitada : proporcao <= 0.84 ? GRADES.emPe : GRADES.quadrada;
+
+  document.body.classList.toggle("deitado", grade === GRADES.deitada);
+  document.body.classList.toggle("em-pe", grade === GRADES.emPe);
+
+  posicionarCasas();
+  medirCasas();
+  verificarEncaixe();
+  drawPlayers();
+}
+
+function medirCasas() {
+  const casa = board.querySelector(".cell");
+
+  if (!casa) return;
+
+  board.style.setProperty("--cel", Math.min(casa.offsetWidth, casa.offsetHeight) + "px");
+  board.style.setProperty("--cel-l", casa.offsetWidth + "px");
+  board.classList.toggle("casas-grandes", casa.offsetWidth >= 74 && casa.offsetHeight >= 58);
+}
+
+// Só passa para o modo empilhado; quem volta é organizarTela(), ao girar a tela
+function verificarEncaixe() {
+  if (document.body.classList.contains("empilhado")) return;
+
+  const casa = board.querySelector(".cell");
+  const naoCabe =
+    centro.scrollHeight > centro.clientHeight + 2 ||
+    centro.scrollWidth > centro.clientWidth + 2 ||
+    controles.scrollWidth > controles.clientWidth + 2 ||
+    (casa && Math.min(casa.offsetWidth, casa.offsetHeight) < 26);
+
+  if (!naoCabe) return;
+
+  document.body.classList.add("empilhado");
+  document.getElementById("painel").appendChild(controles);
+  grade = GRADES.quadrada;
+  posicionarCasas();
+  medirCasas();
+  drawPlayers();
+}
+
+let esperaDaTela = 0;
+
+function telaMudou() {
+  cancelAnimationFrame(esperaDaTela);
+  esperaDaTela = requestAnimationFrame(organizarTela);
+}
+
+window.addEventListener("resize", telaMudou);
+document.addEventListener("a11y-mudou", telaMudou);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(telaMudou);
+
+/* ---------- BOTÕES DE CÂMERA E TELA CHEIA ---------- */
+
+const cameraButton = document.getElementById("cameraButton");
+const telaCheiaButton = document.getElementById("telaCheiaButton");
+
+function mostrarEstadoDaCamera() {
+  cameraButton.setAttribute("aria-pressed", String(cameraLigada));
+}
+
+cameraButton.addEventListener("click", function () {
+  cameraLigada = !cameraLigada;
+  gravarSalvo(CHAVE_CAMERA, cameraLigada);
+  mostrarEstadoDaCamera();
+  A11y.anunciar(cameraLigada ? "Câmera acompanha a peça" : "Câmera parada, vista de cima");
+});
+
+mostrarEstadoDaCamera();
+
+// No celular Android, a tela cheia também deita o jogo. O iPhone não oferece
+// isso aos sites: lá o botão não aparece, e basta girar o aparelho.
+const telaDeToque = window.matchMedia("(pointer: coarse)").matches;
+
+if (document.fullscreenEnabled) {
+  const nomeDoBotao = telaDeToque ? "Tela cheia e deitada" : "Tela cheia";
+
+  telaCheiaButton.classList.remove("hidden");
+  telaCheiaButton.title = nomeDoBotao;
+  telaCheiaButton.setAttribute("aria-label", nomeDoBotao);
+
+  telaCheiaButton.addEventListener("click", async function () {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+
+      await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+      if (telaDeToque && screen.orientation && screen.orientation.lock) {
+        await screen.orientation.lock("landscape");
+      }
+    } catch (erro) {
+      console.info("O navegador não permitiu deitar a tela:", erro.message);
+    }
+  });
+
+  document.addEventListener("fullscreenchange", function () {
+    const cheia = Boolean(document.fullscreenElement);
+    const nome = cheia ? "Sair da tela cheia" : nomeDoBotao;
+
+    telaCheiaButton.title = nome;
+    telaCheiaButton.setAttribute("aria-label", nome);
+  });
+}
+
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape" && sidebar.classList.contains("open")) closeMenu();
+});
+
+/* =========================================================
    ESTADO INICIAL
 ========================================================= */
 
-// O tabuleiro aparece primeiro.
-// A configuração só abre quando o usuário solicitar.
+// jogo.html?modo=concursos já abre com a modalidade escolhida
+const modoDaUrl = new URLSearchParams(window.location.search).get("modo");
 
-if (setupCard) {
-  setupCard.classList.add("hidden");
-}
+if (Object.prototype.hasOwnProperty.call(MODOS, modoDaUrl)) modoAtual = modoDaUrl;
 
-if (winnerCard) {
-  winnerCard.classList.add("hidden");
-}
+modeSelect.value = modoAtual;
 
-if (questionCard) {
-  questionCard.classList.add("hidden");
-}
-
-if (themeChoiceCard) {
-  themeChoiceCard.classList.add("hidden");
-}
-
-if (openSetupButton) {
-  openSetupButton.classList.remove("hidden");
-}
-
-// Dado bloqueado até a configuração dos jogadores.
-setTurnBusy(false);
-
-console.log("Desafio do Saber iniciado com sucesso.");
+buildNameInputs();
+buildDice();
+montarTabuleiro();
+atualizarCentro();

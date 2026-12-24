@@ -1,0 +1,396 @@
+/* =========================================================
+   ACESSIBILIDADE E APARÊNCIA (usado nas três páginas)
+   As classes no <html> são ligadas pelo acessibilidade.js.
+========================================================= */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fontes/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("assets/fontes/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("assets/fontes/opendyslexic-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("assets/fontes/opendyslexic-latin-700-normal.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+.fonte-legivel {
+  --letra: "Atkinson Hyperlegible", Verdana, sans-serif;
+}
+
+.fonte-dislexia {
+  --letra: "OpenDyslexic", Verdana, sans-serif;
+}
+
+.fonte-legivel body.cards-page,
+.fonte-dislexia body.cards-page,
+.fonte-legivel body,
+.fonte-dislexia body {
+  font-family: var(--letra);
+}
+
+.espacado body :is(p, h1, h2, h3, li, label, legend, span, strong, button, a, select, input, output) {
+  letter-spacing: 0.06em !important;
+  word-spacing: 0.14em;
+  line-height: 1.75 !important;
+}
+
+.espacado body :is(.token, .cell span, .face i) {
+  letter-spacing: normal !important;
+  line-height: normal !important;
+}
+
+.botoes-grandes button:not(.leitura button),
+.botoes-grandes :is(.play-button, .nav-link, .profile-button, select, input) {
+  min-height: 60px;
+  padding-inline: 22px;
+}
+
+/* Palavra ou nome comprido quebra em vez de sair da tela */
+body :is(p, h1, h2, h3, strong, label, button, a, .option-text, .score-name, .legend-item span) {
+  overflow-wrap: anywhere;
+}
+
+/* ---------- foco e navegação ---------- */
+
+:is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 4px solid #ffffff !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 8px #0d63b8 !important;
+}
+
+.pular {
+  position: absolute;
+  top: -80px;
+  left: 12px;
+  z-index: 200;
+  padding: 14px 20px;
+  color: #101a30;
+  font-weight: 800;
+  background: #ffc928;
+  border-radius: 0 0 10px 10px;
+}
+
+.pular:focus {
+  top: 0;
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- leitura em voz alta ---------- */
+
+.leitura {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.sem-leitura .leitura {
+  display: none;
+}
+
+.leitura button,
+.question-box .leitura button {
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 16px;
+  color: #ffffff;
+  font: inherit;
+  font-size: calc(15px * var(--fonte, 1));
+  font-weight: 700;
+  background: #0d63b8;
+  border: 2px solid #7db9f5;
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+.leitura button:hover:not(:disabled),
+.question-box .leitura button:hover:not(:disabled) {
+  background: #1475d3;
+}
+
+.leitura button[hidden] {
+  display: none;
+}
+
+.lendo {
+  outline: 4px solid #ffc928 !important;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- painel ---------- */
+
+#a11yPainel {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(4, 9, 22, 0.92);
+}
+
+#a11yPainel.hidden {
+  display: none;
+}
+
+.a11y-caixa {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  padding: 22px;
+  color: #ffffff;
+  text-align: left;
+  background: #15233f;
+  border: 2px solid #e9b949;
+  border-radius: 16px;
+}
+
+.a11y-caixa h2 {
+  margin-bottom: 6px;
+  color: #ffc928;
+  font-size: calc(22px * var(--fonte, 1));
+}
+
+.a11y-caixa h2:focus {
+  outline: none;
+}
+
+.a11y-caixa p {
+  font-size: calc(16px * var(--fonte, 1));
+  line-height: 1.5;
+}
+
+.a11y-caixa fieldset {
+  min-width: 0;
+  margin-top: 16px;
+  padding: 8px 16px 14px;
+  border: 1px solid #5d7396;
+  border-radius: 12px;
+}
+
+.a11y-caixa legend {
+  padding: 0 8px;
+  color: #ffc928;
+  font-size: calc(17px * var(--fonte, 1));
+  font-weight: 800;
+}
+
+.a11y-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  min-height: 52px;
+  font-size: calc(16px * var(--fonte, 1));
+}
+
+.a11y-caixa .a11y-nota {
+  color: #c9d5e8;
+  font-size: calc(14px * var(--fonte, 1));
+}
+
+.a11y-linha input[type="checkbox"] {
+  width: 28px;
+  height: 28px;
+  min-height: 28px;
+  accent-color: #ffc928;
+}
+
+.a11y-linha input[type="range"] {
+  flex: 1 1 180px;
+  max-width: 260px;
+  min-height: 44px;
+  accent-color: #ffc928;
+}
+
+.a11y-linha select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 8px 10px;
+  color: #ffffff;
+  font: inherit;
+  font-size: calc(16px * var(--fonte, 1));
+  background: #101a30;
+  border: 2px solid #e9b949;
+  border-radius: 8px;
+}
+
+.a11y-par,
+.a11y-fim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.a11y-fim {
+  justify-content: space-between;
+  margin-top: 18px;
+}
+
+.a11y-caixa :is(.a11y-par, .a11y-fim) button {
+  min-width: 60px;
+  min-height: 48px;
+  margin: 0;
+  padding: 10px 20px;
+  color: #101a30;
+  font: inherit;
+  font-size: calc(16px * var(--fonte, 1));
+  font-weight: 800;
+  background: #ffc928;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.a11y-caixa button.a11y-secundario {
+  color: #ffffff !important;
+  background: #33486d !important;
+}
+
+.a11y-caixa button:disabled {
+  opacity: 0.45;
+}
+
+/* ---------- menos movimento ---------- */
+
+.menos-movimento *,
+.menos-movimento *::before,
+.menos-movimento *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ---------- alto contraste ---------- */
+
+.contraste body,
+.contraste body
+  :is(header, footer, main, aside, section, article, form, fieldset, dialog, nav, .hero, .board-center, #board,
+    .side-panel, .card-box, .question-box, .a11y-caixa, #controles, .score-row, .stat-item, .ranking-item, .avatar,
+    .mode-card, .legend-color, .custom-card-visual, .standard-card-visual, .custom-card-hint, #cardAnswerBox,
+    #cardQuestion, #cardVolta, .rev-item, .custom-card-collection, .cards-page div) {
+  color: #ffffff !important;
+  background: #000000 !important;
+}
+
+.contraste body
+  :is(.side-panel, .card-box, .question-box, .a11y-caixa, #controles, .score-row, .stat-item, .ranking-item,
+    .mode-card, .profile-card, .ranking-card, .board-center, .custom-card-hint, #cardAnswerBox, fieldset) {
+  border: 2px solid #ffffff !important;
+}
+
+.contraste body :is(p, h1, h2, h3, label, legend, small, li, strong, span, output, .subtitle) {
+  color: #ffffff !important;
+}
+
+.contraste body a {
+  color: #ffe600 !important;
+}
+
+.contraste body :is(button, .play-button, .mode-action),
+.contraste body :is(button, .play-button) :is(span, strong) {
+  color: #000000 !important;
+  background: #ffe600 !important;
+  text-shadow: none;
+}
+
+.contraste body button:disabled:not(.option-button) {
+  opacity: 1;
+  color: #ffffff !important;
+  background: #000000 !important;
+  border: 2px dashed #ffffff !important;
+}
+
+.contraste body :is(input, select, textarea) {
+  color: #ffffff !important;
+  background: #000000 !important;
+  border: 2px solid #ffe600 !important;
+}
+
+.contraste body :is(.option-button, .option-button .option-text) {
+  color: #ffffff !important;
+  background: #000000 !important;
+}
+
+.contraste body .option-button {
+  border: 3px solid #ffffff !important;
+}
+
+.contraste body :is(.option-button.correct, .option-button.correct span) {
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+
+.contraste body .option-button.correct {
+  border: 5px solid #ffe600 !important;
+}
+
+.contraste body .option-button.wrong {
+  border: 5px dashed #ffe600 !important;
+}
+
+.contraste body .cell {
+  background: #000000;
+  border: 2px solid var(--theme, #ffffff);
+}
+
+.contraste body .roleta-cell {
+  border: 3px solid #ffe600;
+}
+
+.contraste body .cell.casa-atual {
+  background: #ffffff;
+}
+
+.contraste body .cell.casa-atual .cell-number {
+  color: #000000 !important;
+}
+
+.contraste body .token {
+  background: #000000;
+}
+
+.contraste body :is(.hero, .hero-content, .hero-decoration)::before,
+.contraste body .board-center::before,
+.contraste body .mode-card::before {
+  display: none;
+}
+
+.contraste body .pular {
+  color: #000000 !important;
+  background: #ffe600 !important;
+}

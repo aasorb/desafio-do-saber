@@ -63,6 +63,10 @@ const campo = {
   optionC: $("optionC"),
   optionD: $("optionD"),
   correctAnswer: $("correctAnswer"),
+  noteA: $("noteA"),
+  noteB: $("noteB"),
+  noteC: $("noteC"),
+  noteD: $("noteD"),
   explanation: $("explanation"),
   referenceSource: $("referenceSource"),
   referenceDate: $("referenceDate"),
@@ -283,6 +287,13 @@ function lerFormulario() {
       D: texto(campo.optionD)
     },
     correctAnswer: campo.correctAnswer.value,
+    // Explicação mostrada a quem marcar cada alternativa errada
+    optionNotes: {
+      A: texto(campo.noteA),
+      B: texto(campo.noteB),
+      C: texto(campo.noteC),
+      D: texto(campo.noteD)
+    },
     explanation: texto(campo.explanation),
     referenceSource: texto(campo.referenceSource),
     referenceDate: campo.referenceDate.value,
@@ -373,6 +384,7 @@ function iniciarEdicao(id) {
   campo.contentOrigin.value = cartao.contentOrigin || "";
   campo.question.value = cartao.question;
   LETRAS.forEach((letra) => { campo["option" + letra].value = cartao.options[letra]; });
+  LETRAS.forEach((letra) => { campo["note" + letra].value = (cartao.optionNotes && cartao.optionNotes[letra]) || ""; });
   campo.correctAnswer.value = cartao.correctAnswer;
   campo.explanation.value = cartao.explanation;
   campo.referenceSource.value = cartao.referenceSource || "";

@@ -9,37 +9,16 @@
 body {
   background: #101a30;
   color: white;
-  font-family: Arial, sans-serif;
+  font-family: var(--letra, "Nunito", Arial, sans-serif);
 }
 
 .hidden {
   display: none !important;
 }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 8%;
-  border-bottom: 1px solid #293750;
-}
-
-header span {
-  color: #e9b949;
-}
-
-.header-buttons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.header-buttons button {
-  margin-top: 0;
-  padding: 10px 16px;
-}
-
 button {
+  font-family: inherit;
+  font-size: calc(16px * var(--fonte, 1));
   margin-top: 30px;
   padding: 16px 30px;
   border: none;
@@ -87,60 +66,6 @@ button:disabled {
   }
 }
 
-/* ===== TELA INICIAL ===== */
-
-.hero {
-  min-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px;
-}
-
-.subtitle {
-  color: #e9b949;
-  letter-spacing: 3px;
-}
-
-h1 {
-  font-size: clamp(30px, 6vw, 48px);
-  max-width: 750px;
-  margin: 25px 0;
-}
-
-h1 span {
-  display: block;
-  color: #e9b949;
-}
-
-.description {
-  color: #b7c2d5;
-  line-height: 1.7;
-}
-
-/* ===== LAYOUT DO JOGO ===== */
-
-#gameLayout {
-  display: flex;
-  align-items: flex-start;
-  gap: 30px;
-  max-width: 1500px;
-  margin: 30px auto;
-  padding: 0 20px;
-}
-
-#sidebar {
-  width: 260px;
-  flex-shrink: 0;
-}
-
-#boardArea {
-  flex: 1;
-  min-width: 0;
-}
-
 /* ===== CORES DAS CATEGORIAS ===== */
 
 .theme-educacao {
@@ -165,68 +90,6 @@ h1 span {
 
 .theme-atualidades {
   --theme: #e67e22;
-}
-
-/* ===== TABULEIRO EM ANEL ===== */
-
-#board {
-  --cols: 14;
-  --rows: 14;
-
-  display: grid;
-  grid-template-columns: repeat(var(--cols), 1fr);
-  grid-template-rows: repeat(var(--rows), 1fr);
-  gap: 3px;
-
-  width: min(100%, 1000px, calc(100vh - 150px));
-  aspect-ratio: var(--cols) / var(--rows);
-
-  margin: 0 auto;
-  padding: 10px;
-
-  background:
-    radial-gradient(
-      circle at 20% 15%,
-      rgba(233, 185, 73, 0.08),
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 80% 85%,
-      rgba(224, 86, 253, 0.08),
-      transparent 40%
-    ),
-    #0c1428;
-
-  border: 3px solid #e9b949;
-  border-radius: 22px;
-
-  box-shadow:
-    0 0 0 6px #101a30,
-    0 0 0 8px #293750,
-    0 20px 40px rgba(0, 0, 0, 0.5);
-}
-
-.cell {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  min-width: 0;
-  min-height: 0;
-
-  overflow: hidden;
-
-  background: color-mix(
-    in srgb,
-    var(--theme, #293750) 16%,
-    #1b2a4a
-  );
-
-  border: 1px solid #293750;
-  border-radius: 6px;
-
-  font-weight: bold;
 }
 
 /* FAIXAS COLORIDAS */
@@ -255,221 +118,7 @@ h1 span {
     0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
-/* CANTOS */
-
-.corner-br {
-  border-bottom-right-radius: 24px;
-}
-
-.corner-bl {
-  border-bottom-left-radius: 24px;
-}
-
-.corner-tl {
-  border-top-left-radius: 24px;
-}
-
-.corner-tr {
-  border-top-right-radius: 24px;
-}
-
-/* NÚMERO DA CASA */
-
-.cell-number {
-  position: absolute;
-  top: 3px;
-  left: 4px;
-
-  color: #b7c2d5;
-  font-size: clamp(7px, 1.15vmin, 11px);
-}
-
-.side-b .cell-number {
-  top: auto;
-  bottom: 2px;
-}
-
-.side-r .cell-number {
-  left: auto;
-  right: 4px;
-}
-
-/* ÍCONE */
-
-.cell-icon {
-  font-size: clamp(13px, 2.3vmin, 24px);
-}
-
-.start-cell {
-  background: linear-gradient(135deg, #f6d365, #e9b949);
-}
-
-.start-cell .cell-icon {
-  font-size: clamp(18px, 3.4vmin, 34px);
-}
-
-.final-cell {
-  animation: glow 2s infinite;
-}
-
-.final-cell .cell-icon {
-  font-size: clamp(16px, 3vmin, 30px);
-}
-
-/* PEÇAS DOS JOGADORES */
-
-.token-area {
-  position: absolute;
-  inset: 4px;
-
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-
-  gap: 1px;
-  pointer-events: none;
-}
-
-.token {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: clamp(14px, 2.2vmin, 24px);
-  height: clamp(14px, 2.2vmin, 24px);
-
-  font-size: clamp(8px, 1.4vmin, 14px);
-
-  background: #101a30;
-  border: 2px solid white;
-  border-radius: 50%;
-}
-
-/* ===== CENTRO DO TABULEIRO ===== */
-
-.board-center {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-around;
-
-  gap: 8px;
-
-  min-width: 0;
-  min-height: 0;
-
-  padding: 10px;
-  overflow: hidden;
-
-  text-align: center;
-
-  background:
-    radial-gradient(
-      circle at 50% 40%,
-      rgba(233, 185, 73, 0.1),
-      transparent 60%
-    ),
-    #0f1a33;
-
-  border: 2px solid #293750;
-  border-radius: 14px;
-}
-
-.board-center::before {
-  content: "🌍";
-
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 0;
-
-  font-size: clamp(120px, 38vmin, 380px);
-  line-height: 1;
-  opacity: 0.05;
-
-  pointer-events: none;
-
-  transform: translate(-50%, -50%);
-}
-
-.board-center > * {
-  position: relative;
-  z-index: 1;
-}
-
-.center-title {
-  display: block;
-  margin-bottom: 8px;
-
-  font-size: clamp(14px, 2.6vmin, 28px);
-  letter-spacing: 2px;
-}
-
-.center-title span {
-  color: #e9b949;
-}
-
-.deck {
-  display: inline-block;
-
-  padding: 8px 18px;
-
-  color: #25233a;
-  font-size: clamp(9px, 1.5vmin, 15px);
-  font-weight: bold;
-
-  background: linear-gradient(145deg, #fff6a8, #f6d365);
-
-  border: 2px solid #d8d06a;
-  border-radius: 10px;
-
-  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.35);
-
-  transform: rotate(-3deg);
-}
-
-#deckIcons {
-  margin-top: 4px;
-
-  font-size: clamp(14px, 2.6vmin, 26px);
-  letter-spacing: 4px;
-}
-
-#turnText {
-  font-size: clamp(12px, 1.9vmin, 20px);
-  font-weight: bold;
-}
-
-#messageText {
-  min-height: 18px;
-  margin-top: 4px;
-
-  color: #e9b949;
-  font-size: clamp(11px, 1.6vmin, 16px);
-}
-
 /* ===== DADO 3D ===== */
-
-#diceZone {
-  --die: clamp(60px, 10vmin, 100px);
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  gap: 8px;
-}
-
-#diceScene {
-  width: var(--die);
-  height: var(--die);
-  margin: 6px 0;
-
-  perspective: 500px;
-}
 
 #cube {
   position: relative;
@@ -539,13 +188,6 @@ h1 span {
   transform: rotateX(-90deg) translateZ(calc(var(--die) / 2));
 }
 
-#diceZone button {
-  margin-top: 0;
-  padding: 11px 22px;
-
-  font-size: clamp(12px, 1.8vmin, 17px);
-}
-
 .dice-mode {
   display: flex;
   justify-content: center;
@@ -554,7 +196,7 @@ h1 span {
 
   gap: 10px;
 
-  font-size: clamp(11px, 1.6vmin, 15px);
+  font-size: calc(clamp(11px, 1.6vmin, 15px) * var(--fonte, 1));
 }
 
 #manualInput {
@@ -562,7 +204,7 @@ h1 span {
 
   padding: 9px;
 
-  font-size: 16px;
+  font-size: calc(16px * var(--fonte, 1));
   text-align: center;
 
   border: 2px solid #e9b949;
@@ -574,26 +216,10 @@ h1 span {
 
 /* ===== CARTA DE PERGUNTA ===== */
 
-#questionCard {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 10px;
-
-  background: rgba(8, 14, 30, 0.92);
-}
-
 .question-box {
   width: 100%;
   max-width: 580px;
-  max-height: 100%;
-
-  overflow-y: auto;
+  margin: auto;
 
   padding: clamp(12px, 2.2vmin, 26px);
 
@@ -616,7 +242,7 @@ h1 span {
   margin-bottom: 6px;
 
   color: #b7c2d5;
-  font-size: 14px;
+  font-size: calc(14px * var(--fonte, 1));
 }
 
 #cardTheme {
@@ -630,7 +256,7 @@ h1 span {
 #cardQuestion {
   margin-bottom: 14px;
 
-  font-size: clamp(16px, 2.6vmin, 26px);
+  font-size: calc(clamp(16px, 2.6vmin, 26px) * var(--fonte, 1));
 }
 
 #cardOptions {
@@ -645,7 +271,7 @@ h1 span {
   margin-top: 0;
   padding: 12px 14px;
 
-  font-size: clamp(14px, 2vmin, 18px);
+  font-size: calc(clamp(14px, 2vmin, 18px) * var(--fonte, 1));
   line-height: 1.4;
   text-align: left;
 
@@ -667,39 +293,38 @@ h1 span {
 }
 
 .question-box .option-button.correct {
-  color: #101a30;
-  background: #2ecc71;
-  border-color: #2ecc71;
+  color: #06251f;
+  background: #7fe3cb;
+  border: 4px solid #ffffff;
 }
 
 .question-box .option-button.wrong {
-  color: white;
-  background: #e74c3c;
-  border-color: #e74c3c;
+  color: #ffffff;
+  background: #a83a0c;
+  border: 4px dashed #ffffff;
 }
 
 /* RESPOSTA E EXPLICAÇÃO */
 
-#cardAnswerBox {
-  margin: 14px 0 4px;
-  padding: 12px;
-
-  background: #101a30;
-  border-radius: 10px;
+#cardResult {
+  font-size: calc(17px * var(--fonte, 1));
+  font-weight: bold;
 }
 
-#cardResult {
-  margin-bottom: 6px;
+#cardEscolha {
+  color: #d4deee;
+  font-size: calc(15px * var(--fonte, 1));
+}
 
-  font-size: 18px;
-  font-weight: bold;
+#cardEscolha:empty {
+  display: none;
 }
 
 #cardAnswer {
-  margin-bottom: 8px;
-
-  font-weight: bold;
-  color: #2ecc71;
+  margin: 8px 0 12px;
+  color: #ffc928;
+  font-size: calc(clamp(22px, 3.4vmin, 32px) * var(--fonte, 1));
+  line-height: 1.25;
 }
 
 #cardExplanation {
@@ -709,35 +334,10 @@ h1 span {
 
 /* ===== TELAS SOBREPOSTAS ===== */
 
-#setupCard,
-#themeChoiceCard,
-#winnerCard {
-  position: fixed;
-  inset: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 20px;
-
-  background: rgba(0, 0, 0, 0.85);
-
-  overflow-y: auto;
-}
-
-#setupCard {
-  z-index: 30;
-}
-
-#themeChoiceCard,
-#winnerCard {
-  z-index: 25;
-}
-
 .card-box {
   width: 100%;
   max-width: 520px;
+  margin: auto; /* centraliza sem cortar o topo em telas baixas */
 
   padding: 30px;
 
@@ -751,7 +351,7 @@ h1 span {
   animation: pop 0.25s ease-out;
 }
 
-#setupCard h3 {
+#setupCard h2 {
   margin-bottom: 20px;
 
   color: #e9b949;
@@ -764,13 +364,14 @@ h1 span {
 }
 
 #playerCount,
+.setup-select,
 .name-input {
   width: 100%;
 
   padding: 12px;
   margin-bottom: 10px;
 
-  font-size: 16px;
+  font-size: calc(16px * var(--fonte, 1));
 
   border: 2px solid #e9b949;
   border-radius: 8px;
@@ -795,7 +396,7 @@ h1 span {
 
   padding: 12px 6px;
 
-  font-size: 18px;
+  font-size: calc(18px * var(--fonte, 1));
 
   border: 2px solid #e9b949;
   border-radius: 8px;
@@ -815,7 +416,7 @@ h1 span {
   color: #b7c2d5;
 }
 
-#themeChoiceCard h3,
+#themeChoiceCard h2,
 #winnerName {
   margin-bottom: 12px;
   color: #e9b949;
@@ -837,7 +438,7 @@ h1 span {
 
 .winner-trophy {
   margin-bottom: 10px;
-  font-size: 60px;
+  font-size: calc(60px * var(--fonte, 1));
 }
 
 #winnerRanking {
@@ -860,7 +461,8 @@ h1 span {
   margin-top: 20px;
 }
 
-.side-panel h3 {
+.side-panel h2 {
+  font-size: calc(18px * var(--fonte, 1));
   margin-bottom: 15px;
 
   color: #e9b949;
@@ -871,7 +473,7 @@ h1 span {
   margin-bottom: 12px;
 
   color: #b7c2d5;
-  font-size: 13px;
+  font-size: calc(13px * var(--fonte, 1));
   line-height: 1.4;
 }
 
@@ -888,7 +490,7 @@ h1 span {
   border: 2px solid transparent;
   border-radius: 8px;
 
-  font-size: 14px;
+  font-size: calc(14px * var(--fonte, 1));
   font-weight: bold;
 }
 
@@ -906,7 +508,7 @@ h1 span {
   width: 26px;
   height: 26px;
 
-  font-size: 15px;
+  font-size: calc(15px * var(--fonte, 1));
 
   background: #1b2a4a;
 
@@ -935,7 +537,7 @@ h1 span {
 
   margin-bottom: 12px;
 
-  font-size: 14px;
+  font-size: calc(14px * var(--fonte, 1));
   font-weight: bold;
 }
 
@@ -949,33 +551,12 @@ h1 span {
   width: 40px;
   height: 28px;
 
-  font-size: 15px;
+  font-size: calc(15px * var(--fonte, 1));
 
   background: #101a30;
 
   border-bottom: 4px solid var(--theme);
   border-radius: 6px;
-}
-
-/* ===== MENU RETRÁTIL ===== */
-
-#menuButton,
-#closeMenuButton {
-  display: none;
-}
-
-#sidebarBackdrop {
-  display: none;
-
-  position: fixed;
-  inset: 0;
-  z-index: 15;
-
-  background: rgba(0, 0, 0, 0.6);
-}
-
-#sidebarBackdrop.show {
-  display: block;
 }
 
 /* ===== ACESSIBILIDADE ===== */
@@ -987,151 +568,12 @@ select:focus-visible {
   outline-offset: 3px;
 }
 
-/* ===== TELAS MÉDIAS ===== */
-
-@media (max-width: 1100px) {
-
-  #menuButton {
-    display: block;
-  }
-
-  #closeMenuButton {
-    display: block;
-
-    margin: 0 0 15px;
-    padding: 10px 16px;
-  }
-
-  #gameLayout {
-    flex-direction: column;
-    align-items: stretch;
-
-    margin-top: 20px;
-    padding: 0 10px;
-  }
-
-  #boardArea {
-    flex: none;
-    width: 100%;
-  }
-
-  #sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 20;
-
-    width: 280px;
-    max-width: 85%;
-    height: 100%;
-
-    padding: 20px;
-
-    overflow-y: auto;
-
-    background: #101a30;
-    border-right: 1px solid #293750;
-
-    transform: translateX(-100%);
-    transition: transform 0.3s;
-  }
-
-  #sidebar.open {
-    transform: translateX(0);
-  }
-}
-
 /* ===== CELULAR ===== */
 
 @media (max-width: 800px) {
 
-  header {
-    padding: 15px 4%;
-  }
-
-  header h2 {
-    font-size: 16px;
-  }
-
-  .header-buttons button {
-    padding: 8px 12px;
-    font-size: 12px;
-  }
-
-  #board {
-    width: 100%;
-
-    gap: 2px;
-    padding: 6px;
-
-    border-width: 2px;
-    border-radius: 14px;
-  }
-
-  .cell {
-    border-radius: 4px;
-  }
-
-  .cell-number {
-    font-size: 8px;
-  }
-
-  .cell-icon {
-    font-size: 15px;
-  }
-
-  .corner-br {
-    border-bottom-right-radius: 12px;
-  }
-
-  .corner-bl {
-    border-bottom-left-radius: 12px;
-  }
-
-  .corner-tl {
-    border-top-left-radius: 12px;
-  }
-
-  .corner-tr {
-    border-top-right-radius: 12px;
-  }
-
-  .token-area {
-    inset: 1px;
-  }
-
-  .token {
-    width: 13px;
-    height: 13px;
-
-    font-size: 8px;
-    border-width: 1px;
-  }
-
-  .board-center {
-    gap: 4px;
-    padding: 8px;
-    border-radius: 8px;
-  }
-
-  .deck {
-    display: none;
-  }
-
-  /* PERGUNTA EM TELA CHEIA */
-
-  #questionCard {
-    position: fixed;
-    z-index: 10;
-
-    padding: 16px;
-
-    background: rgba(0, 0, 0, 0.8);
-  }
-
   .question-box {
     max-width: 520px;
-    max-height: 92vh;
   }
 
   .card-box {
@@ -1200,7 +642,7 @@ select:focus-visible {
   padding: 5px 10px;
 
   color: #b7c2d5;
-  font-size: 12px;
+  font-size: calc(12px * var(--fonte, 1));
 
   background: #101a30;
   border-radius: 20px;
@@ -1208,7 +650,7 @@ select:focus-visible {
 
 .custom-card-title {
   color: white;
-  font-size: clamp(20px, 3vw, 28px);
+  font-size: calc(clamp(20px, 3vw, 28px) * var(--fonte, 1));
   line-height: 1.3;
 }
 
@@ -1228,14 +670,14 @@ select:focus-visible {
 .custom-card-area,
 .custom-card-subject {
   color: #d4deee;
-  font-size: 13px;
+  font-size: calc(13px * var(--fonte, 1));
 }
 
 .custom-card-difficulty {
   padding: 6px 14px;
 
   color: #101a30;
-  font-size: 11px;
+  font-size: calc(11px * var(--fonte, 1));
   font-weight: bold;
   letter-spacing: 1px;
 
@@ -1329,7 +771,7 @@ select:focus-visible {
   border: 1px solid rgba(245, 215, 142, 0.5);
   border-radius: 30px;
   color: #f5d78e;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--fonte, 1));
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -1337,14 +779,14 @@ select:focus-visible {
 .standard-card-title {
   margin: 4px 0 0;
   color: #fff;
-  font-size: 1.55rem;
+  font-size: calc(1.55rem * var(--fonte, 1));
   font-weight: 900;
   letter-spacing: 1.5px;
 }
 
 .standard-card-subtitle {
   color: #cbd6e5;
-  font-size: 0.95rem;
+  font-size: calc(0.95rem * var(--fonte, 1));
 }
 
 .standard-card-difficulty {
@@ -1355,7 +797,7 @@ select:focus-visible {
   border-radius: 30px;
   background: rgba(245, 215, 142, 0.14);
   color: #f5d78e;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--fonte, 1));
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -1366,10 +808,9 @@ select:focus-visible {
   border-radius: 30px;
   background: rgba(255, 255, 255, 0.12);
   color: #fff;
-  font-size: 0.78rem;
+  font-size: calc(0.78rem * var(--fonte, 1));
   font-weight: 800;
 }
-
 
 /* =========================================================
    DICA COM BOTÃO DE LÂMPADA
@@ -1390,7 +831,7 @@ select:focus-visible {
   border: 1px solid #f1c40f;
   background: rgba(241, 196, 15, 0.12);
   color: white;
-  font-size: 23px;
+  font-size: calc(23px * var(--fonte, 1));
   cursor: pointer;
   transition: 0.2s ease;
 }
@@ -1426,4 +867,1283 @@ select:focus-visible {
 .hint-control .custom-card-hint p {
   margin: 0;
   line-height: 1.5;
+}
+
+/* =========================================================
+   JANELAS (aposta, pergunta, roleta, configuração, final)
+========================================================= */
+
+.janela {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(4, 9, 22, 0.9);
+}
+
+.janela:focus,
+[data-foco][tabindex]:focus {
+  outline: none;
+}
+
+.card-box h2 {
+  margin-bottom: 14px;
+  color: #ffc928;
+  font-size: calc(22px * var(--fonte, 1));
+}
+
+.card-box p {
+  line-height: 1.5;
+}
+
+/* =========================================================
+   CASAS: NÍVEIS, ROLETA E CASA DA VEZ
+========================================================= */
+
+.nivel-1 {
+  --theme: #56b4e9;
+}
+
+.nivel-2 {
+  --theme: #f1c40f;
+}
+
+.nivel-3 {
+  --theme: #ff8a5c;
+}
+
+.cell.roleta-cell,
+.legend-color.roleta-cell {
+  background: conic-gradient(#14508f 0 25%, #6b4a00 0 50%, #14508f 0 75%, #6b4a00 0);
+  border-color: #ffc928;
+}
+
+/* Botões principais em relevo */
+#openSetupButton,
+#resumeButton,
+#rollButton,
+#startGameButton,
+#roletaBotao,
+#continueButton,
+#apostaBotoes button {
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+}
+
+#openSetupButton:active,
+#rollButton:active,
+#startGameButton:active,
+#roletaBotao:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45);
+}
+
+#resumeButton {
+  color: white;
+  background: #0d63b8;
+}
+
+#resumeButton:hover:not(:disabled) {
+  background: #1475d3;
+}
+
+button.link-button,
+button.link-button:hover:not(:disabled) {
+  padding: 10px 14px;
+  color: #c9d5e8;
+  font-size: calc(14px * var(--fonte, 1));
+  text-decoration: underline;
+  background: none;
+}
+
+.score-points {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   PERGUNTA E APOSTA
+========================================================= */
+
+.card-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.question-box .card-topo #cardPlayer {
+  margin: 0;
+  color: #d4deee;
+}
+
+.question-box .botao-a11y {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  font-size: calc(20px * var(--fonte, 1));
+}
+
+.question-box .option-button {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.option-letter {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  min-height: 34px;
+  color: #101a30;
+  font-weight: 900;
+  background: #ffc928;
+  border-radius: 8px;
+}
+
+.option-text {
+  flex: 1 1 60%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.option-selo {
+  font-size: calc(14px * var(--fonte, 1));
+  font-weight: 900;
+}
+
+#cardOrigem {
+  margin-top: 8px;
+  color: #b7c2d5;
+  font-size: calc(13px * var(--fonte, 1));
+  overflow-wrap: anywhere;
+}
+
+.question-box .hint-toggle {
+  width: auto;
+  height: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 8px 18px;
+  color: #ffffff;
+  font-size: calc(16px * var(--fonte, 1));
+  border-radius: 24px;
+}
+
+.question-box .hint-toggle:hover:not(:disabled) {
+  color: #101a30;
+}
+
+#apostaRegra {
+  margin: 8px 0 16px;
+  color: #c9d5e8;
+}
+
+#apostaBotoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: 14px;
+}
+
+#apostaBotoes button {
+  margin: 0;
+}
+
+#setupError {
+  min-height: 20px;
+  color: #ffb3a7;
+  font-weight: bold;
+}
+
+#setupError + button {
+  margin-top: 10px;
+}
+
+#cancelSetupButton {
+  display: block;
+  margin: 12px auto 0;
+}
+
+.parabens {
+  font-size: calc(20px * var(--fonte, 1));
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+/* =========================================================
+   ROLETA
+========================================================= */
+
+.roleta-box {
+  padding: 22px;
+}
+
+.roleta-palco {
+  width: min(100%, 400px, 52vh);
+  margin: 0 auto;
+}
+
+#roletaSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+#roletaAro {
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.5));
+}
+
+#roletaDisco {
+  transform-origin: 0 0; /* o centro do disco é o ponto 0,0 do desenho */
+  will-change: transform;
+}
+
+#roletaResultado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 74px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+}
+
+#roletaResultado.pronto {
+  background: #101a30;
+  border-color: #ffc928;
+}
+
+#roletaResultado strong {
+  color: #ffc928;
+  font-size: calc(21px * var(--fonte, 1));
+}
+
+#roletaBotao {
+  margin-top: 12px;
+}
+
+/* =========================================================
+   TELAS PEQUENAS OU LETRA GRANDE: TABULEIRO + PAINEL
+   (a classe .com-painel é ligada pelo jogo.js)
+========================================================= */
+
+@media (max-width: 800px) {
+
+  .roleta-box {
+    padding: 18px 12px;
+  }
+}
+
+/* Celular deitado: tabuleiro de um lado, controles do outro */
+@media (max-height: 620px) and (min-width: 560px) and (orientation: landscape) {
+
+  .roleta-box {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 18px;
+    max-width: 720px;
+    align-items: center;
+  }
+
+  .roleta-palco {
+    grid-row: 1 / 6;
+    width: min(42vw, 78vh);
+  }
+}
+
+/* Monitores ultrawide */
+
+.card-box > *,
+.question-box > * {
+  max-width: 100%;
+}
+
+.question-box .botao-a11y {
+  width: auto;
+  min-width: 48px;
+  height: auto;
+  line-height: 1 !important;
+  letter-spacing: normal !important;
+}
+
+/* =========================================================
+   ALVOS DE TOQUE, LETRA AMPLIADA E CONTRASTE
+========================================================= */
+
+button,
+select,
+.name-input,
+#manualInput {
+  min-height: 48px;
+}
+
+.score-row {
+  flex-wrap: wrap;
+}
+
+.score-name {
+  flex: 1 1 60px;
+}
+
+/* No centro pequeno, a letra ampliada fica no painel, que tem espaço */
+
+.custom-card-difficulty {
+  color: #ffffff;
+  background: #101a30;
+  border: 2px solid var(--custom-card-color);
+}
+
+/* =========================================================
+   CARTÃO DE DUAS FACES
+========================================================= */
+
+#questionCard {
+  perspective: 1400px;
+}
+
+.question-box {
+  transition: transform 0.26s ease-in-out;
+}
+
+.question-box.virando {
+  transform: rotateY(90deg);
+}
+
+.question-box.no-verso {
+  padding: 0;
+  overflow: hidden;
+}
+
+#versoImagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(130px, 32vh, 270px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.32), transparent 58%),
+    linear-gradient(145deg, var(--cor-verso, #173b65), #101a30);
+  border-bottom: 4px solid #ffc928;
+}
+
+#versoImagem.com-foto {
+  background: #0b1428;
+}
+
+#versoImagem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.verso-figura {
+  font-size: clamp(76px, 19vh, 160px);
+  line-height: 1.15;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.45));
+}
+
+.verso-texto {
+  padding: clamp(14px, 2.4vmin, 26px);
+}
+
+.verso-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+#verFrenteButton,
+#verVersoButton {
+  color: #ffffff;
+  background: #33486d;
+}
+
+#verFrenteButton:hover:not(:disabled),
+#verVersoButton:hover:not(:disabled) {
+  background: #42598a;
+}
+
+/* Celular deitado: imagem de um lado, texto do outro */
+@media (max-height: 520px) and (min-width: 560px) and (orientation: landscape) {
+  .question-box.no-verso {
+    max-width: 780px;
+  }
+
+  #cardAnswerBox:not(.hidden) {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+  }
+
+  #versoImagem {
+    height: auto;
+    border-right: 4px solid #ffc928;
+    border-bottom: 0;
+  }
+}
+
+/* =========================================================
+   ERRO SEM REVELAR A RESPOSTA, REVISÃO E AVATARES
+========================================================= */
+
+#cardVolta {
+  margin-top: 12px;
+  padding: 10px 12px;
+  color: #ffffff;
+  font-size: calc(15px * var(--fonte, 1));
+  line-height: 1.5;
+  background: #101a30;
+  border-left: 4px solid #ffc928;
+  border-radius: 8px;
+}
+
+#cardVolta:empty {
+  display: none;
+}
+
+#revisaoButton {
+  display: block;
+  margin: 0 auto 14px;
+  color: #ffffff;
+  background: #0d63b8;
+}
+
+#revisaoButton.hidden {
+  display: none;
+}
+
+#revisaoButton:hover:not(:disabled) {
+  background: #1475d3;
+}
+
+.revisao-box {
+  max-width: 760px;
+}
+
+#revisaoLista {
+  text-align: left;
+}
+
+#revisaoLista ul {
+  list-style: none;
+}
+
+.rev-area {
+  margin: 22px 0 10px;
+  color: #ffc928;
+  font-size: calc(19px * var(--fonte, 1));
+}
+
+.rev-item {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: #101a30;
+  border-radius: 12px;
+}
+
+.rev-pergunta {
+  font-size: calc(17px * var(--fonte, 1));
+  font-weight: 800;
+}
+
+.rev-erro {
+  margin-top: 6px;
+  color: #ffc9b5;
+}
+
+.rev-botao {
+  margin-top: 12px;
+  padding: 10px 18px;
+}
+
+.rev-resposta {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #3d5279;
+}
+
+.rev-certa {
+  color: #7fe3cb;
+  font-size: calc(19px * var(--fonte, 1));
+  font-weight: 800;
+}
+
+.rev-origem {
+  margin-top: 6px;
+  color: #b7c2d5;
+  font-size: calc(13px * var(--fonte, 1));
+}
+
+.player-row {
+  flex-wrap: wrap;
+}
+
+.player-row .name-input {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.piece-select {
+  width: 86px;
+}
+
+.emoji-input {
+  width: 84px;
+  padding: 10px 6px;
+  color: #ffffff;
+  font-size: calc(18px * var(--fonte, 1));
+  text-align: center;
+  background: #101a30;
+  border: 2px solid #e9b949;
+  border-radius: 8px;
+}
+
+/* =========================================================
+   MESA: O TABULEIRO OCUPA A TELA INTEIRA
+   Deitado 14x8, em pé 8x14, quadrado 11x11 (jogo.js, GRADES).
+   --cel é o menor lado da casa, medido pelo jogo.js.
+========================================================= */
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+}
+
+#gameLayout {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  padding: max(4px, env(safe-area-inset-top)) max(4px, env(safe-area-inset-right))
+    max(4px, env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-left));
+  background: #0b1428;
+}
+
+#boardArea {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#painel:empty {
+  display: none;
+}
+
+#board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: 3px;
+  width: 100%;
+  height: 100%;
+  /* em monitor ultrawide, as casas não ficam esticadas demais */
+  max-width: 235vh;
+  padding: 4px;
+  background: #0c1428;
+  border: 2px solid #e9b949;
+  border-radius: 14px;
+  transition: transform 0.42s ease-in-out, transform-origin 0.26s linear;
+}
+
+.deitado #board {
+  aspect-ratio: auto;
+}
+
+#board.camera {
+  transform: perspective(1100px) rotateX(24deg) scale(1.6);
+  will-change: transform;
+}
+
+/* ---------- casas ---------- */
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--theme, #293750) 34%, #14213d);
+  border: 1px solid color-mix(in srgb, var(--theme, #293750) 60%, #14213d);
+  border-radius: calc(var(--cel) * 0.12);
+}
+
+/* Faixa colorida do lado de dentro, como nas cartas de propriedade */
+.cell::before {
+  content: "";
+  position: absolute;
+  background: var(--theme, #293750);
+}
+
+.side-b::before {
+  inset: 0 0 auto;
+  height: calc(var(--cel) * 0.13);
+}
+
+.side-t::before {
+  inset: auto 0 0;
+  height: calc(var(--cel) * 0.13);
+}
+
+.side-l::before {
+  inset: 0 0 0 auto;
+  width: calc(var(--cel) * 0.13);
+}
+
+.side-r::before {
+  inset: 0 auto 0 0;
+  width: calc(var(--cel) * 0.13);
+}
+
+.side-b,
+.side-t,
+.side-l,
+.side-r {
+  box-shadow: none;
+}
+
+.corner-br {
+  border-bottom-right-radius: 12px;
+}
+
+.corner-bl {
+  border-bottom-left-radius: 12px;
+}
+
+.corner-tl {
+  border-top-left-radius: 12px;
+}
+
+.corner-tr {
+  border-top-right-radius: 12px;
+}
+
+.cell-icon {
+  font-size: calc(var(--cel) * 0.46);
+  line-height: 1.1;
+}
+
+.cell-number {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  color: #ffffff;
+  font-size: clamp(9px, calc(var(--cel) * 0.2), 20px);
+  line-height: 1.2;
+  text-shadow: 0 0 3px #000, 0 0 3px #000;
+}
+
+.side-b .cell-number {
+  top: calc(var(--cel) * 0.13);
+}
+
+.side-r .cell-number {
+  right: 3px;
+  left: auto;
+}
+
+.cell-nivel {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  color: #ffffff;
+  font-size: clamp(7px, calc(var(--cel) * 0.17), 16px);
+  letter-spacing: -1px;
+  text-shadow: 0 0 3px #000, 0 0 3px #000;
+}
+
+.side-t .cell-nivel {
+  bottom: calc(var(--cel) * 0.14);
+}
+
+.side-b .cell-nivel {
+  top: auto;
+  bottom: 1px;
+}
+
+.cell-nome {
+  display: none;
+}
+
+.casas-grandes .cell-nome {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: #ffffff;
+  font-size: clamp(10px, calc(var(--cel-l) * 0.125), 19px);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.casas-grandes .cell-icon {
+  font-size: calc(var(--cel) * 0.38);
+}
+
+.start-cell {
+  background: linear-gradient(135deg, #ffe08a, #e9b949);
+}
+
+.start-cell .cell-icon {
+  font-size: calc(var(--cel) * 0.34);
+  white-space: nowrap;
+}
+
+.start-cell .cell-nome {
+  color: #101a30;
+}
+
+.cell.casa-atual {
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #ffffff, 0 0 14px 3px rgba(255, 255, 255, 0.55);
+  z-index: 2;
+}
+
+.cell.ocupada .cell-icon,
+.cell.ocupada .cell-nome {
+  opacity: 0.25;
+}
+
+/* ---------- peças ---------- */
+
+#pecas {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.token {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--peca);
+  height: var(--peca);
+  font-size: calc(var(--peca) * 0.58);
+  line-height: 1;
+  background: radial-gradient(circle at 35% 25%, #3a5286, #101a30 70%);
+  border: calc(var(--peca) * 0.09) solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 calc(var(--peca) * 0.09) 0 rgba(0, 0, 0, 0.55);
+  transition: transform 0.24s ease-out, width 0.2s, height 0.2s;
+}
+
+.token.vez {
+  z-index: 2;
+  outline: 2px solid #ffffff;
+}
+
+/* ---------- centro ---------- */
+
+.board-center {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 1.4vmin, 16px);
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(4px, 1.4vmin, 18px);
+  overflow: hidden;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(22, 140, 255, 0.16), transparent 62%),
+    #0f1a33;
+  border-radius: 12px;
+}
+
+#barraJogo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.center-title {
+  flex: 1 1 auto;
+  font-size: clamp(15px, 3vmin, 34px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.center-title span {
+  color: #e9b949;
+}
+
+.deitado .center-title {
+  text-align: left;
+}
+
+.header-buttons {
+  display: flex;
+  flex: 0 1 auto;
+  gap: 5px;
+  margin: 0 auto;
+}
+
+.header-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(44px, 7vmin, 60px);
+  height: clamp(44px, 7vmin, 60px);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: #101a30;
+  font-size: clamp(19px, 3.2vmin, 28px);
+  border-radius: 12px;
+}
+
+.header-buttons button.hidden {
+  display: none;
+}
+
+/* Câmera desligada: apagada e riscada, não só com outra cor */
+#cameraButton[aria-pressed="false"] {
+  background: linear-gradient(to top right, transparent 47%, #ffffff 47% 53%, transparent 53%), #33486d;
+}
+
+#controles {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: clamp(4px, 1.6vmin, 20px);
+  width: 100%;
+  min-width: 0;
+}
+
+#status,
+#acoes {
+  width: 100%;
+  min-width: 0;
+}
+
+#turnText {
+  font-size: calc(clamp(15px, 3.5vmin, 36px) * var(--fonte, 1));
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+#messageText {
+  margin-top: 2px;
+  color: #ffc928;
+  font-size: calc(clamp(13px, 2.8vmin, 28px) * var(--fonte, 1));
+  line-height: 1.3;
+}
+
+#acoes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+#acoes > button {
+  margin: 0;
+}
+
+#diceZone {
+  --die: clamp(48px, 19vmin, 200px);
+
+  width: 100%;
+}
+
+#diceScene {
+  flex-shrink: 0;
+  width: var(--die);
+  height: var(--die);
+  perspective: 500px;
+}
+
+#virtualDice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 2.4vmin, 26px);
+}
+
+#rollButton {
+  min-width: min(100%, 190px);
+  min-height: clamp(48px, 8vmin, 76px);
+  margin: 0;
+  font-size: calc(clamp(16px, 3.2vmin, 32px) * var(--fonte, 1));
+}
+
+#placarMini {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(clamp(118px, 30vmin, 360px) * var(--fonte, 1))), 1fr));
+  gap: 5px;
+  width: 100%;
+}
+
+#placarMini:empty {
+  display: none;
+}
+
+#placarMini .score-row {
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 4px 7px;
+  font-size: calc(clamp(12px, 2.7vmin, 26px) * var(--fonte, 1));
+}
+
+/* Deitado: ação de um lado, placar do outro */
+.deitado:not(.empilhado) .jogando #controles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(4px, 1.4vmin, 18px) clamp(10px, 3vmin, 40px);
+}
+
+.deitado:not(.empilhado) .jogando #status {
+  grid-column: 1 / 3;
+}
+
+.deitado:not(.empilhado) .jogando #placarMini {
+  align-self: center;
+}
+
+.deitado:not(.empilhado) #acoes {
+  flex-flow: row wrap;
+  justify-content: center;
+}
+
+.em-pe #placarMini {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#placarMini .score-name {
+  text-align: left;
+}
+
+#placarMini .score-piece {
+  width: calc(clamp(22px, 4.6vmin, 44px) * var(--fonte, 1));
+  height: calc(clamp(22px, 4.6vmin, 44px) * var(--fonte, 1));
+  font-size: calc(clamp(12px, 2.6vmin, 25px) * var(--fonte, 1));
+}
+
+/* Celular deitado: nada de título, e a vez divide a linha com os botões */
+@media (max-height: 480px) and (orientation: landscape) {
+  .deitado:not(.empilhado) .board-center {
+    position: relative;
+  }
+
+  .deitado:not(.empilhado) .jogando #barraJogo {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    z-index: 1;
+  }
+
+  .jogando .center-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .deitado:not(.empilhado) .jogando #status {
+    display: flow-root;
+    text-align: left;
+  }
+
+  /* reserva o canto dos botões; o texto contorna */
+  .deitado:not(.empilhado) .jogando #status::before {
+    content: "";
+    float: right;
+    width: 248px;
+    height: 44px;
+  }
+
+  .deitado #virtualDice {
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .deitado #diceZone {
+    --die: clamp(48px, 17vh, 66px);
+  }
+
+  .deitado #rollButton {
+    flex: 1;
+    min-width: 0;
+    max-width: 260px;
+    padding: 10px 8px;
+  }
+
+  .deitado:not(.empilhado) .jogando #controles {
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1fr);
+  }
+
+  .deitado #placarMini .score-row {
+    padding: 2px 6px;
+  }
+}
+
+/* Celular em pé e baixo: dado ao lado do botão */
+@media (max-height: 740px) and (orientation: portrait) {
+  .em-pe #virtualDice {
+    flex-direction: row;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .em-pe #diceZone {
+    --die: 54px;
+  }
+
+  .em-pe #rollButton {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 6px;
+  }
+
+  .em-pe #placarMini .score-row {
+    padding: 1px 6px;
+  }
+}
+
+/* ---------- empilhado: letra ampliada ou zoom alto ---------- */
+
+body.empilhado {
+  overflow-y: auto;
+}
+
+.empilhado #gameLayout {
+  position: static;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 100%;
+}
+
+.empilhado #boardArea {
+  flex: none;
+  width: 100%;
+}
+
+.empilhado #board {
+  width: min(100%, 760px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.empilhado .board-center {
+  justify-content: center;
+}
+
+.empilhado #barraJogo {
+  flex-direction: column;
+}
+
+.empilhado .header-buttons {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.empilhado .center-title {
+  letter-spacing: 0 !important;
+  white-space: normal;
+}
+
+.empilhado #painel {
+  width: 100%;
+  max-width: 760px;
+}
+
+.empilhado #controles {
+  gap: 14px;
+  padding: 16px;
+  text-align: center;
+  background: #1b2a4a;
+  border: 2px solid #e9b949;
+  border-radius: 16px;
+}
+
+/* ---------- placar, casas e regras: gaveta lateral ---------- */
+
+#sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  width: min(360px, 88%);
+  height: 100%;
+  padding: 16px max(16px, env(safe-area-inset-right)) 16px 16px;
+  overflow-y: auto;
+  visibility: hidden; /* fechada, sai também da navegação por Tab */
+  background: #101a30;
+  border-left: 2px solid #e9b949;
+  transform: translateX(100%);
+  transition: transform 0.3s, visibility 0.3s;
+}
+
+#sidebar.open {
+  visibility: visible;
+  transform: none;
+}
+
+#closeMenuButton {
+  margin: 0 0 14px;
+}
+
+#sidebarBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  display: none;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+#sidebarBackdrop.show {
+  display: block;
+}
+
+/* =========================================================
+   JANELAS COM A TELA DEITADA
+========================================================= */
+
+.setup-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 0 14px;
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .janela {
+    padding-block: 8px;
+  }
+
+  #setupCard .card-box {
+    max-width: 760px;
+    padding: 14px 20px;
+  }
+
+  #setupCard h2 {
+    margin-bottom: 6px;
+  }
+
+  #nameInputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 0 16px;
+    margin-top: 0;
+  }
+
+  /* Pergunta de um lado, alternativas do outro */
+  .question-box:not(.no-verso) {
+    max-width: 920px;
+    padding: 12px 16px;
+  }
+
+  #cardFrente:not(.hidden) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-auto-rows: min-content;
+    align-content: center;
+    gap: 6px 18px;
+  }
+
+  #cardFrente > * {
+    grid-column: 1;
+    margin-block: 0;
+  }
+
+  #cardFrente > #cardOptions {
+    grid-row: 1 / span 9;
+    grid-column: 2;
+    align-content: center;
+  }
+
+  /* A categoria e os pontos já aparecem no texto; só a foto fica */
+  #customCardVisual:not(:has(img)) {
+    display: none;
+  }
+
+  #customCardVisual > :not(img) {
+    display: none;
+  }
+
+  #customCardVisual img {
+    max-height: 110px;
+  }
+}
+
+/* Quadrado e em pé: dado menor, para o placar de 6 jogadores caber */
+body:not(.deitado):not(.empilhado) #diceZone {
+  --die: clamp(48px, 13vmin, 150px);
+}
+
+body:not(.deitado):not(.em-pe):not(.empilhado) #virtualDice {
+  flex-direction: row;
+  justify-content: center;
+}
+
+@media (max-height: 520px) and (min-width: 560px) and (orientation: landscape) {
+  .verso-texto {
+    align-self: center;
+    padding: 8px 14px;
+  }
+
+  .verso-texto #cardAnswer {
+    margin: 2px 0 4px;
+  }
+
+  .verso-texto #cardVolta {
+    margin-top: 6px;
+    padding: 5px 10px;
+    font-size: calc(13.5px * var(--fonte, 1));
+    line-height: 1.35;
+  }
+
+  .verso-texto .leitura {
+    margin: 6px 0;
+  }
+
+  .verso-texto .verso-botoes button {
+    margin-top: 0;
+  }
+}
+
+@media (max-height: 960px) and (min-width: 600px) {
+  .em-pe:not(.empilhado) #virtualDice {
+    flex-direction: row;
+    justify-content: center;
+  }
 }

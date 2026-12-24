@@ -1,163 +1,85 @@
-// ==========================================
-// DESAFIO DO SABER
-// JAVASCRIPT DA TELA INICIAL
-// ==========================================
-
-
-// ELEMENTOS PRINCIPAIS
-const playButton = document.getElementById("playButton");
-
-const modeCards = document.querySelectorAll(".mode-card");
-
+"use strict";
 
 // ==========================================
-// MODALIDADES DO JOGO
+// DESAFIO DO SABER - TELA INICIAL
+// Os cartões de modalidade são links comuns: jogo.html?modo=...
+// Aqui só preenchemos o perfil e o ranking, com o histórico
+// que o jogo.js salva neste navegador.
 // ==========================================
 
-const modalidades = {
-    fundamental: {
-        nome: "Ensino Fundamental",
-        descricao: "Perguntas do 1º ao 9º ano."
-    },
+const CHAVE_HISTORICO = "desafio-do-saber:historico:v1";
+const RANKING_CURTO = 3;
 
-    medio: {
-        nome: "Ensino Médio",
-        descricao: "Conhecimentos escolares."
-    },
-
-    concursos: {
-        nome: "Concursos",
-        descricao: "Desafios por área profissional."
-    },
-
-    faculdade: {
-        nome: "Faculdade",
-        descricao: "Conhecimentos universitários."
-    },
-
-    entretenimento: {
-        nome: "Entretenimento",
-        descricao: "Filmes, séries, músicas e games."
-    },
-
-    gerais: {
-        nome: "Assuntos Gerais",
-        descricao: "Curiosidades e conhecimentos do mundo."
-    },
-
-    atualidades: {
-        nome: "Atualidades",
-        descricao: "Notícias e acontecimentos."
-    },
-
-    aleatorio: {
-        nome: "Aleatório Total",
-        descricao: "Perguntas de todas as categorias."
-    }
-};
-
-
-// ==========================================
-// FUNÇÃO DE NOTIFICAÇÃO
-// ==========================================
-
-function mostrarMensagem(titulo, mensagem) {
-
-    const notificacao = document.createElement("div");
-
-    notificacao.className = "game-notification";
-
-    notificacao.innerHTML = `
-        <div class="notification-content">
-            <strong>${titulo}</strong>
-            <p>${mensagem}</p>
-            <button class="notification-close">ENTENDI</button>
-        </div>
-    `;
-
-    document.body.appendChild(notificacao);
-
-    const fechar = notificacao.querySelector(".notification-close");
-
-    fechar.addEventListener("click", () => {
-        notificacao.remove();
-    });
-
+function lerHistorico() {
+  try {
+    return JSON.parse(localStorage.getItem(CHAVE_HISTORICO)) || {};
+  } catch (erro) {
+    return {};
+  }
 }
 
+const historico = lerHistorico();
 
-// ==========================================
-// BOTÃO JOGAR AGORA
-// ==========================================
+function preencherPerfil() {
+  const partidas = historico.partidas || 0;
+  const respondidas = historico.respondidas || 0;
+  const acertos = historico.acertos || 0;
 
-playButton.addEventListener("click", () => {
+  document.getElementById("statPartidas").textContent = partidas;
+  document.getElementById("statAcertos").textContent = acertos;
 
-    document.querySelector(".modes").scrollIntoView({
-        behavior: "smooth"
-    });
+  if (respondidas > 0) {
+    document.getElementById("statTaxa").textContent =
+      Math.round((acertos / respondidas) * 100) + "%";
+    document.getElementById("perfilTexto").textContent =
+      respondidas + (respondidas === 1 ? " pergunta respondida" : " perguntas respondidas");
+  }
+}
 
+function preencherRanking(completo) {
+  const lista = document.getElementById("rankingLista");
+  const botao = document.getElementById("rankingMais");
+  const jogadores = (Array.isArray(historico.jogadores) ? historico.jogadores : [])
+    .slice()
+    .sort((a, b) => b.vitorias - a.vitorias || b.pontos - a.pontos);
+
+  const medalhas = ["🥇", "🥈", "🥉"];
+
+  lista.innerHTML = "";
+
+  if (jogadores.length === 0) {
+    const vazio = document.createElement("div");
+
+    vazio.className = "ranking-item";
+    vazio.textContent = "Termine uma partida para o ranking começar.";
+    lista.appendChild(vazio);
+    return;
+  }
+
+  jogadores.slice(0, completo ? jogadores.length : RANKING_CURTO).forEach(function (j, i) {
+    const item = document.createElement("div");
+    const posicao = document.createElement("span");
+    const nome = document.createElement("strong");
+    const dados = document.createElement("span");
+
+    item.className = "ranking-item";
+    posicao.textContent = medalhas[i] || i + 1 + "º";
+    nome.className = "ranking-nome";
+    nome.textContent = j.nome;
+    dados.className = "ranking-dados";
+    dados.textContent =
+      j.vitorias + (j.vitorias === 1 ? " vitória" : " vitórias") + " • " + j.pontos + " pts";
+
+    item.append(posicao, nome, dados);
+    lista.appendChild(item);
+  });
+
+  botao.hidden = completo || jogadores.length <= RANKING_CURTO;
+}
+
+document.getElementById("rankingMais").addEventListener("click", function () {
+  preencherRanking(true);
 });
 
-
-// ==========================================
-// SELEÇÃO DAS MODALIDADES
-// ==========================================
-
-modeCards.forEach((card) => {
-
-    card.addEventListener("click", (event) => {
-
-        event.preventDefault();
-
-        let modalidadeSelecionada = null;
-
-        for (const classe of card.classList) {
-
-            if (modalidades[classe]) {
-                modalidadeSelecionada = modalidades[classe];
-                break;
-
-            }
-
-        }
-
-        if (!modalidadeSelecionada) return;
-
-        // Guarda a modalidade escolhida.
-        localStorage.setItem(
-            "modalidadeSelecionada",
-            JSON.stringify(modalidadeSelecionada)
-        );
-
-        // Avisa que a próxima tela será desenvolvida.
-        mostrarMensagem(
-            modalidadeSelecionada.nome,
-            "Modalidade selecionada! A próxima etapa será configurar sua partida."
-        );
-
-    });
-
-});
-
-
-// ==========================================
-// BOAS-VINDAS
-// ==========================================
-
-console.log("Desafio do Saber iniciado!");
-
-console.log("Conhecimento que diverte!");
-
-
-// ==========================================
-// PREPARAÇÃO PARA FUTURAS FUNCIONALIDADES
-// ==========================================
-
-// Futuramente:
-// - Criar salas multiplayer.
-// - Entrar em salas por código.
-// - Sistema de apostas.
-// - Sistema de perguntas.
-// - Sistema de ranking.
-// - Perfil dos jogadores.
-// - Histórico de partidas.
+preencherPerfil();
+preencherRanking(false);

@@ -23,9 +23,12 @@
     <!-- style.css: base do site | cartoes.css: só desta página -->
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="cartoes.css" />
+    <link rel="stylesheet" href="acessibilidade.css" />
+    <script src="acessibilidade.js"></script>
   </head>
 
   <body class="cards-page">
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
     <header class="cards-header">
       <a
         class="cards-brand"
@@ -35,12 +38,13 @@
         DESAFIO <span>DO SABER</span>
       </a>
       <nav class="cards-header-actions" aria-label="Navegação da página">
+        <button type="button" class="cards-header-link" data-a11y-abrir>♿ ACESSIBILIDADE</button>
         <a class="cards-header-link" href="index.html">INÍCIO</a>
         <a class="cards-header-link" href="jogo.html">VOLTAR AO JOGO</a>
       </nav>
     </header>
 
-    <main class="cards-container">
+    <main class="cards-container" id="conteudo" tabindex="-1">
       <section class="cards-intro" aria-labelledby="pageTitle">
         <p class="cards-eyebrow">ESTUDE E PERSONALIZE DO SEU JEITO</p>
         <h1 id="pageTitle">Cartões personalizados</h1>
@@ -243,6 +247,22 @@
                   <option value="D">Alternativa D</option>
                 </select>
               </div>
+
+              <details class="field field-spaced notas-erro">
+                <summary>Por que cada alternativa está errada? (opcional)</summary>
+                <p>
+                  Quem errar verá só o texto da alternativa que marcou. Não conte a
+                  resposta certa aqui. Deixe em branco a alternativa correta.
+                </p>
+                <label for="noteA">Se marcarem a alternativa A</label>
+                <textarea id="noteA" name="noteA" maxlength="300" rows="2"></textarea>
+                <label for="noteB">Se marcarem a alternativa B</label>
+                <textarea id="noteB" name="noteB" maxlength="300" rows="2"></textarea>
+                <label for="noteC">Se marcarem a alternativa C</label>
+                <textarea id="noteC" name="noteC" maxlength="300" rows="2"></textarea>
+                <label for="noteD">Se marcarem a alternativa D</label>
+                <textarea id="noteD" name="noteD" maxlength="300" rows="2"></textarea>
+              </details>
 
               <div class="field field-spaced">
                 <label for="explanation">Explicação da resposta *</label>

@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#101a30" />
     <meta
       name="description"
-      content="Desafio do Saber: teste seus conhecimentos, aposte seus pontos e conquiste a vitória!"
+      content="Desafio do Saber: teste seus conhecimentos, gire a roleta e conquiste a vitória!"
     />
 
     <link rel="icon" type="image/png" href="assets/favicon.png" />
@@ -21,11 +21,15 @@
     />
 
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="acessibilidade.css" />
+    <script src="acessibilidade.js"></script>
 
     <title>Desafio do Saber - Conhecimento que diverte!</title>
   </head>
 
   <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
     <!-- CABEÇALHO -->
     <header class="header">
       <a href="index.html" class="logo">
@@ -37,11 +41,13 @@
 
         <a href="cartoes.html" class="nav-link"><span aria-hidden="true">🃏</span> Meus cartões</a>
 
+        <button type="button" class="nav-link botao-nav" data-a11y-abrir><span aria-hidden="true">♿</span> Acessibilidade</button>
+
         <a href="#perfil" class="profile-button"><span aria-hidden="true">👤</span> Meu Perfil</a>
       </nav>
     </header>
 
-    <main>
+    <main id="conteudo" tabindex="-1">
       <!-- APRESENTAÇÃO PRINCIPAL -->
       <section class="hero">
         <div class="hero-content">
@@ -55,9 +61,11 @@
           </h1>
 
           <p class="description">
-            Responda perguntas, aposte seus pontos, desafie seus amigos e
+            Responda perguntas, gire a roleta, desafie seus amigos e
             conquiste o tabuleiro.
           </p>
+
+          <div class="leitura inicio" data-ler=".hero h1, .hero .description, .modes h2, .mode-card h3, .mode-card p"></div>
 
           <!-- Links (e não botões) porque servem para navegar entre páginas -->
           <a href="jogo.html" id="playButton" class="play-button">
@@ -75,9 +83,10 @@
         </div>
 
         <div class="hero-decoration">
-          <!-- Troque pela logo ilustrada do jogo quando ela estiver pronta -->
           <img
-            src="assets/favicon.png"
+            src="assets/logo-jogo.webp"
+            width="920"
+            height="614"
             alt="Desafio do Saber"
             class="hero-logo"
           />
@@ -164,25 +173,25 @@
             <div class="avatar" aria-hidden="true">👨‍🎓</div>
 
             <div>
-              <h3>Jogador</h3>
-              <p>Prepare-se para novos desafios!</p>
+              <h3>Neste aparelho</h3>
+              <p id="perfilTexto">Prepare-se para novos desafios!</p>
             </div>
           </div>
 
           <div class="stats">
             <div class="stat-item">
-              <strong>0</strong>
-              <span>Vitórias</span>
-            </div>
-
-            <div class="stat-item">
-              <strong>0</strong>
+              <strong id="statPartidas">0</strong>
               <span>Partidas</span>
             </div>
 
             <div class="stat-item">
-              <strong>0</strong>
-              <span>Pontos</span>
+              <strong id="statAcertos">0</strong>
+              <span>Acertos</span>
+            </div>
+
+            <div class="stat-item">
+              <strong id="statTaxa">–</strong>
+              <span>Aproveitamento</span>
             </div>
           </div>
         </div>
@@ -193,24 +202,12 @@
 
           <h2><span aria-hidden="true">🏆</span> Ranking</h2>
 
-          <div class="ranking-list">
-            <div class="ranking-item">
-              <span aria-hidden="true">🥇</span>
-              <strong>Aguardando jogadores</strong>
-            </div>
+          <!-- Preenchido pelo script.js com o histórico salvo no navegador -->
+          <div class="ranking-list" id="rankingLista"></div>
 
-            <div class="ranking-item">
-              <span aria-hidden="true">🥈</span>
-              <span>Em breve</span>
-            </div>
-
-            <div class="ranking-item">
-              <span aria-hidden="true">🥉</span>
-              <span>Em breve</span>
-            </div>
-          </div>
-
-          <a href="#" class="ranking-link">Ver classificação completa →</a>
+          <button type="button" class="ranking-link" id="rankingMais" hidden>
+            Ver classificação completa
+          </button>
         </div>
       </section>
     </main>

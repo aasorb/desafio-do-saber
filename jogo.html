@@ -2,7 +2,10 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
 
     <meta name="theme-color" content="#101a30" />
@@ -11,301 +14,307 @@
       content="Desafio do Saber: teste seus conhecimentos, acumule pontos e conquiste a vitória!"
     />
 
-    <title>Desafio do Saber</title>
+    <title>Jogar - Desafio do Saber</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="jogo.css" />
+    <link rel="stylesheet" href="acessibilidade.css" />
+
+    <!-- No <head> para aplicar as preferências antes de a página aparecer -->
+    <script src="acessibilidade.js"></script>
   </head>
 
   <body>
-    <!-- CABEÇALHO -->
-    <header>
-      <h2>🎓 Desafio <span>do Saber</span></h2>
-
-      <div class="header-buttons">
-        <button id="backHomeButton" type="button">
-          🏠 Voltar ao início
-        </button>
-
-        <button
-          id="menuButton"
-          type="button"
-          aria-label="Abrir menu"
-        >
-          ☰ Menu
-        </button>
-      </div>
-    </header>
+    <a class="pular" href="#boardArea">Pular para o jogo</a>
 
     <!-- ESTRUTURA PRINCIPAL -->
     <main id="gameLayout">
 
-      <!-- MENU LATERAL -->
-      <aside id="sidebar">
-        <button id="closeMenuButton" type="button">
-          ✕ Fechar
-        </button>
+      <!-- PLACAR, CASAS E REGRAS -->
+      <aside id="sidebar" aria-label="Placar e regras">
+        <button id="closeMenuButton" type="button">✕ Fechar</button>
+        <button id="restartButton" type="button" class="link-button hidden">Reiniciar partida</button>
 
         <section class="side-panel">
-          <h3>🏆 PLACAR</h3>
+          <h2><span aria-hidden="true">🏆</span> PLACAR</h2>
           <div id="scoreboard"></div>
         </section>
 
         <section class="side-panel">
-          <h3>📋 CATEGORIAS</h3>
+          <h2><span aria-hidden="true">📋</span> CASAS</h2>
 
-          <p class="side-note">
-            Cada casa representa uma categoria de conhecimento.
-          </p>
+          <p class="side-note">Modalidade: <strong id="modoTexto"></strong></p>
 
           <div id="legend"></div>
         </section>
 
         <section class="side-panel">
-          <h3>📌 REGRAS</h3>
+          <h2><span aria-hidden="true">📌</span> REGRAS</h2>
 
-          <p class="side-note" id="finalRuleNote">
-            Responda às perguntas e acumule pontos para vencer!
-          </p>
+          <div class="leitura" data-ler="#sidebar .regra"></div>
+
+          <p class="side-note regra" id="finalRuleNote"></p>
+          <p class="side-note regra">Acertou: ganha os pontos e vê a explicação completa. Errou: volta para a casa onde estava e vê por que a alternativa marcada está errada.</p>
+          <p class="side-note regra">Antes da pergunta, você pode apostar 10, 20 ou 30 pontos. Acertou, ganha a aposta. Errou, perde.</p>
+          <p class="side-note regra">Nas casas 5, 15, 25 e 35, gire a roleta. Pode sair pergunta normal, desafio difícil, mais 10, mais 20 ou menos 10 pontos.</p>
+          <p class="side-note regra">Pergunta errada volta para o monte e pode cair para qualquer jogador. As que ninguém acertar ficam para a revisão no fim.</p>
+          <p class="side-note regra">Os pontos são de brincadeira e não valem dinheiro.</p>
         </section>
       </aside>
 
       <div id="sidebarBackdrop"></div>
 
-      <!-- ÁREA DO TABULEIRO -->
-      <section id="boardArea">
-
+      <!-- TABULEIRO -->
+      <section id="boardArea" aria-label="Tabuleiro" tabindex="-1">
         <div id="board">
 
-          <!-- CENTRO DO TABULEIRO -->
-          <div class="board-center">
+          <div class="board-center" id="centro">
+            <!-- Os botões ficam aqui para o tabuleiro ocupar a tela inteira -->
+            <div id="barraJogo">
+              <h1 class="center-title">DESAFIO <span>DO SABER</span></h1>
 
-            <strong class="center-title">
-              DESAFIO <span>DO SABER</span>
-            </strong>
-
-            <div class="deck">
-              🃏 CARTAS DE PERGUNTAS
+              <div class="header-buttons">
+                <button id="backHomeButton" type="button" aria-label="Voltar ao início" title="Início">🏠</button>
+                <button type="button" data-a11y-abrir aria-label="Acessibilidade e aparência" title="Acessibilidade">♿</button>
+                <button id="cameraButton" type="button" aria-label="Câmera acompanha a peça" title="Câmera acompanha a peça" aria-pressed="true">🎥</button>
+                <button id="telaCheiaButton" type="button" aria-label="Tela cheia" title="Tela cheia" class="hidden">⛶</button>
+                <button id="menuButton" type="button" aria-label="Placar, casas e regras" title="Placar e regras">☰</button>
+              </div>
             </div>
 
-            <div id="deckIcons"></div>
+            <!-- Se não couber no centro (letra ampliada), o jogo.js move para #painel -->
+            <div id="controles">
+              <div id="status">
+                <p id="turnText">Aguardando jogadores...</p>
+                <p id="messageText">Prepare-se para jogar!</p>
+              </div>
 
-            <p id="turnText">
-              Aguardando jogadores...
-            </p>
+              <div id="acoes">
 
-            <p id="messageText">
-              Prepare-se para jogar!
-            </p>
+              <button id="openSetupButton" type="button">🎮 Nova partida</button>
+              <button id="resumeButton" type="button" class="hidden">▶️ Continuar partida salva</button>
 
-            <!-- INICIAR PARTIDA -->
-            <button id="openSetupButton" type="button">
-              🎮 Iniciar nova partida
-            </button>
+              <button id="ultimaRevisaoButton" type="button" class="link-button hidden">📚 Revisão da última partida</button>
 
-            <!-- DADO -->
-            <div id="diceZone">
-
-              <div id="diceScene">
-                <div id="cube">
-
-                  <div class="face face-1">
-                    <i class="pip"></i>
-                  </div>
-
-                  <div class="face face-2">
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                  </div>
-
-                  <div class="face face-3">
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                  </div>
-
-                  <div class="face face-4">
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                  </div>
-
-                  <div class="face face-5">
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                  </div>
-
-                  <div class="face face-6">
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                    <i class="pip"></i>
-                  </div>
-
+              <!-- DADO (faces criadas pelo jogo.js) -->
+              <div id="diceZone" class="hidden">
+                <div id="virtualDice">
+                  <div id="diceScene" aria-hidden="true"><div id="cube"></div></div>
+                  <button id="rollButton" type="button">🎲 Jogar dado</button>
                 </div>
+
+                <form id="manualForm" novalidate>
+                  <div id="manualDice" class="dice-mode hidden">
+                    <label for="manualInput">Número que saiu no dado:</label>
+                    <input type="number" id="manualInput" min="1" max="6" inputmode="numeric" placeholder="1 a 6" />
+                    <button id="manualButton" type="submit">Confirmar</button>
+                  </div>
+                </form>
               </div>
-
-              <button id="rollButton" type="button">
-                🎲 Jogar dado
-              </button>
-
-              <div class="dice-mode">
-
-                <label for="manualInput">
-                  Número manual:
-                </label>
-
-                <input
-                  type="number"
-                  id="manualInput"
-                  min="1"
-                  max="6"
-                  placeholder="1 a 6"
-                />
-
-                <button id="manualButton" type="button">
-                  Confirmar
-                </button>
 
               </div>
 
-              <div id="virtualDice"></div>
-              <div id="manualDice"></div>
-
+              <div id="placarMini"></div>
             </div>
           </div>
 
           <!-- CASAS GERADAS PELO JAVASCRIPT -->
-
+          <div id="pecas" aria-hidden="true"></div>
         </div>
-
-        <!-- CARTA DE PERGUNTA -->
-        <section
-          id="questionCard"
-          class="hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="cardQuestion"
-        >
-          <div class="question-box">
-
-            <p id="cardPlayer"></p>
-            <p id="cardTheme"></p>
-
-            <h2 id="cardQuestion"></h2>
-
-            <div id="cardOptions"></div>
-
-            <div id="cardAnswerBox" class="hidden">
-
-              <p id="cardResult"></p>
-              <p id="cardAnswer"></p>
-              <p id="cardExplanation"></p>
-
-              <button id="continueButton" type="button">
-                Continuar
-              </button>
-
-            </div>
-
-          </div>
-        </section>
-
       </section>
+
+      <section id="painel" aria-label="Controles da partida"></section>
     </main>
 
-    <!-- CONFIGURAÇÃO DOS JOGADORES -->
-    <section id="setupCard" class="hidden">
+    <!-- JANELAS: ficam direto no <body> para o fundo poder ser bloqueado -->
 
+    <!-- APOSTA -->
+    <section id="apostaCard" class="janela hidden" role="dialog" aria-modal="true" aria-labelledby="apostaJogador" tabindex="-1">
       <div class="card-box">
+        <h2 id="apostaJogador" tabindex="-1" data-foco></h2>
+        <p id="apostaInfo"></p>
+        <p id="apostaRegra">Acertou: ganha também o valor apostado. Errou: perde o valor apostado.</p>
+        <div class="leitura" data-ler="#apostaJogador, #apostaInfo, #apostaRegra, #apostaBotoes button:not(:disabled)"></div>
+        <div id="apostaBotoes"></div>
+      </div>
+    </section>
 
-        <h3>🎓 DESAFIO DO SABER</h3>
+    <!-- PERGUNTA -->
+    <section id="questionCard" class="janela hidden" role="dialog" aria-modal="true" aria-labelledby="cardQuestion" tabindex="-1">
+      <div class="question-box">
+        <!-- FRENTE: pergunta e alternativas -->
+        <div id="cardFrente">
+        <div class="card-topo">
+          <p id="cardPlayer"></p>
+          <button type="button" class="botao-a11y" data-a11y-abrir aria-label="Acessibilidade e aparência">♿</button>
+        </div>
 
-        <p>
-          Prepare-se para testar seus conhecimentos!
-        </p>
+        <p id="cardTheme"></p>
 
-        <h4>🎮 NOVA PARTIDA</h4>
+        <h2 id="cardQuestion" tabindex="-1" data-foco></h2>
 
-        <label for="playerCount">
-          Quantos jogadores participarão?
-        </label>
+        <div class="leitura" data-ler="#cardQuestion, #customCardHint:not(.hidden) p, .option-button"></div>
 
-        <select id="playerCount">
+        <div id="cardOptions" role="group" aria-labelledby="cardQuestion"></div>
 
-          <option value="2">2 jogadores</option>
-          <option value="3">3 jogadores</option>
-          <option value="4">4 jogadores</option>
-          <option value="5">5 jogadores</option>
-          <option value="6">6 jogadores</option>
+        <button id="verVersoButton" type="button" class="hidden">🔄 Ver a resposta</button>
+        </div>
 
-        </select>
+        <!-- VERSO: imagem em cima, resposta e explicação embaixo -->
+        <div id="cardAnswerBox" class="hidden">
+          <div id="versoImagem"></div>
+
+          <div class="verso-texto">
+            <p id="cardResult"></p>
+            <p id="cardEscolha"></p>
+            <h2 id="cardAnswer"></h2>
+            <p id="cardExplanation"></p>
+            <p id="cardVolta"></p>
+            <p id="cardOrigem"></p>
+
+            <div class="leitura" data-ler="#cardResult, #cardEscolha, #cardAnswer, #cardExplanation, #cardVolta"></div>
+
+            <div class="verso-botoes">
+              <button id="verFrenteButton" type="button">🔄 Ver a pergunta</button>
+              <button id="continueButton" type="button">Continuar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROLETA -->
+    <section id="roletaCard" class="janela hidden" role="dialog" aria-modal="true" aria-labelledby="roletaJogador" tabindex="-1">
+      <div class="card-box roleta-box">
+        <h2 id="roletaJogador"></h2>
+
+        <div class="roleta-palco">
+          <svg id="roletaSvg" viewBox="-200 -216 400 420" aria-hidden="true">
+            <defs>
+              <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffe9a3" />
+                <stop offset="0.5" stop-color="#e9b949" />
+                <stop offset="1" stop-color="#8f6417" />
+              </linearGradient>
+              <radialGradient id="brilho" cx="0.35" cy="0.25" r="0.8">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0.35" />
+                <stop offset="0.5" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="1" stop-color="#000000" stop-opacity="0.28" />
+              </radialGradient>
+            </defs>
+            <g id="roletaAro"><circle r="198" fill="url(#ouro)" /></g>
+            <g id="roletaDisco"></g>
+            <g id="roletaVidro"><circle r="178" fill="url(#brilho)" /></g>
+            <g id="roletaLuzes"></g>
+            <g id="roletaCentro">
+              <circle r="36" fill="url(#ouro)" />
+              <circle r="28" fill="#101a30" />
+              <text y="11" font-size="30" text-anchor="middle">🎓</text>
+            </g>
+            <g id="roletaPonteiro">
+              <path d="M-18 -214 L18 -214 L0 -162 Z" fill="#ffffff" stroke="#101a30" stroke-width="5" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+
+        <p id="roletaResultado" role="status"></p>
+        <div class="leitura" data-ler="#roletaJogador, #roletaResultado"></div>
+        <button id="roletaBotao" type="button" data-foco>🎡 Girar a roleta</button>
+      </div>
+    </section>
+
+    <!-- CONFIGURAÇÃO DOS JOGADORES -->
+    <section id="setupCard" class="janela hidden" role="dialog" aria-modal="true" aria-labelledby="setupTitulo" tabindex="-1">
+      <div class="card-box">
+        <h2 id="setupTitulo" tabindex="-1" data-foco>🎮 Nova partida</h2>
+
+        <div class="setup-campos">
+          <div>
+            <label for="modeSelect">Modalidade</label>
+            <select id="modeSelect" class="setup-select"></select>
+          </div>
+          <div>
+            <label for="diceSelect">Dado</label>
+            <select id="diceSelect" class="setup-select">
+              <option value="virtual">🎲 Virtual (o jogo sorteia)</option>
+              <option value="manual">✋ De verdade (vocês jogam e digitam)</option>
+            </select>
+          </div>
+          <div>
+            <label for="playerCount">Quantos jogadores?</label>
+            <select id="playerCount">
+              <option value="2">2 jogadores</option>
+              <option value="3">3 jogadores</option>
+              <option value="4">4 jogadores</option>
+              <option value="5">5 jogadores</option>
+              <option value="6">6 jogadores</option>
+            </select>
+          </div>
+        </div>
 
         <!-- NOMES DOS JOGADORES -->
         <div id="nameInputs"></div>
 
-        <!-- COMEÇAR -->
-        <button id="startGameButton" type="button">
-          🎲 Começar partida
-        </button>
+        <p id="setupError" role="alert"></p>
 
+        <button id="startGameButton" type="button">🎲 Começar partida</button>
+        <button id="cancelSetupButton" type="button" class="link-button" data-fechar>Cancelar</button>
       </div>
     </section>
 
     <!-- ESCOLHA DA CATEGORIA FINAL -->
-    <section id="themeChoiceCard" class="hidden">
-
+    <section id="themeChoiceCard" class="janela hidden" role="dialog" aria-modal="true" aria-labelledby="finalTitulo" tabindex="-1">
       <div class="card-box">
-
-        <h3>🎯 DESAFIO FINAL</h3>
-
+        <h2 id="finalTitulo" tabindex="-1" data-foco>🎯 Desafio final</h2>
         <p id="themeChoicePlayer"></p>
-
-        <p>
-          Escolha a categoria da pergunta final:
-        </p>
-
+        <p id="finalInstrucao">Escolha a categoria da pergunta final. Se acertar, você vence!</p>
+        <div class="leitura" data-ler="#finalTitulo, #themeChoicePlayer, #finalInstrucao, #themeChoiceButtons button"></div>
         <div id="themeChoiceButtons"></div>
-
       </div>
     </section>
 
     <!-- TELA DO VENCEDOR -->
-    <section id="winnerCard" class="hidden">
-
+    <section id="winnerCard" class="janela hidden" role="dialog" aria-modal="true" aria-labelledby="winnerName" tabindex="-1">
       <div class="card-box">
-
-        <div class="winner-trophy">
-          🏆
-        </div>
-
-        <h2>PARABÉNS!</h2>
-
-        <h3 id="winnerName"></h3>
-
-        <h3>CLASSIFICAÇÃO FINAL</h3>
-
+        <div class="winner-trophy" aria-hidden="true">🏆</div>
+        <p class="parabens">PARABÉNS!</p>
+        <h2 id="winnerName" tabindex="-1" data-foco></h2>
+        <h3>Classificação final</h3>
         <div id="winnerRanking"></div>
-
-        <button id="newGameButton" type="button">
-          🔄 Nova partida
-        </button>
-
-        <button id="winnerHomeButton" type="button">
-          🏠 Voltar ao início
-        </button>
-
+        <button id="revisaoButton" type="button" class="hidden">📚 Revisar os assuntos</button>
+        <p id="semRevisao" class="hidden">Nenhuma pergunta ficou sem resposta certa. Nada para revisar!</p>
+        <button id="newGameButton" type="button">🔄 Nova partida</button>
+        <button id="winnerHomeButton" type="button">🏠 Voltar ao início</button>
       </div>
     </section>
 
-    <!-- SCRIPTS -->
-    <script src="questions.js"></script>
-    <script src="jogo.js"></script>
+    <!-- REVISÃO DOS ASSUNTOS -->
+    <section id="revisaoCard" class="janela hidden" role="dialog" aria-modal="true" aria-labelledby="revisaoTitulo" tabindex="-1">
+      <div class="card-box revisao-box">
+        <h2 id="revisaoTitulo" tabindex="-1" data-foco>📚 Revisão dos assuntos</h2>
+        <p id="revisaoIntro">Estas são as perguntas que ninguém acertou. Tente lembrar a resposta antes de abrir.</p>
+        <div class="leitura" data-ler="#revisaoIntro, #revisaoLista .rev-area, #revisaoLista .rev-fala"></div>
+        <div id="revisaoLista"></div>
+        <button id="fecharRevisaoButton" type="button" data-fechar>Fechar revisão</button>
+      </div>
+    </section>
 
+    <!-- SCRIPTS: banco.js vem antes dos bancos; jogo.js vem por último -->
+    <script src="banco.js"></script>
+    <script src="questions.js"></script>
+    <script src="questions_ensino_fundamental.js"></script>
+    <script src="questions_ensino_medio.js"></script>
+    <script src="questions_faculdade.js"></script>
+    <script src="questions_concursos.js"></script>
+    <script src="questions_entretenimento.js"></script>
+    <script src="questions_gerais.js"></script>
+    <script src="questions_atualidades.js"></script>
+    <script src="roleta.js"></script>
+    <script src="jogo.js"></script>
   </body>
 </html>

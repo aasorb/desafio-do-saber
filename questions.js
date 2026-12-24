@@ -1,4 +1,4 @@
-const questions = [
+registrarPerguntas("geral", [
   // 01 — ARTES | FÁCIL
   {
     theme: "artes",
@@ -7,12 +7,14 @@ const questions = [
     collection: "Grandes Obras de Arte",
     cardColor: "#704c91",
     hint: "Foi um artista italiano do período renascentista.",
-    question:
-      "Qual artista italiano do Renascimento é o autor da famosa pintura Mona Lisa?",
+    question: "Qual artista italiano do Renascimento é o autor da famosa pintura Mona Lisa?",
     answer: "Leonardo da Vinci",
     wrong: ["Michelangelo Buonarroti", "Rafael Sanzio", "Sandro Botticelli"],
-    explanation:
-      "Leonardo da Vinci pintou a Mona Lisa, também conhecida como La Gioconda. A obra é famosa pelo sorriso enigmático da personagem e está exposta no Museu do Louvre, em Paris.",
+    porQueErrada: ["Michelangelo esculpiu o Davi e pintou o teto da Capela Sistina, mas não fez esse retrato.", "Rafael pintou A Escola de Atenas e várias Madonas. Esse retrato não é dele.", "Botticelli pintou O Nascimento de Vênus e A Primavera, algumas décadas antes."],
+    explanation: "Leonardo da Vinci pintou a Mona Lisa, também conhecida como La Gioconda. A obra é famosa pelo sorriso enigmático da personagem e está exposta no Museu do Louvre, em Paris.",
+    area: "Artes",
+    assunto: "Renascimento",
+    figura: "🖼️",
   },
 
   // 02 — ARTES | NORMAL
@@ -23,15 +25,17 @@ const questions = [
     collection: "Grandes Obras de Arte",
     cardColor: "#b45d39",
     hint: "A artista participou do movimento modernista brasileiro.",
-    question:
-      "Qual artista brasileira pintou Abaporu, obra que inspirou o movimento antropofágico no Modernismo brasileiro?",
+    question: "Qual artista brasileira pintou Abaporu, obra que inspirou o movimento antropofágico no Modernismo brasileiro?",
     answer: "Tarsila do Amaral",
     wrong: ["Anita Malfatti", "Djanira", "Lygia Clark"],
-    explanation:
-      "Tarsila do Amaral pintou Abaporu em 1928. A obra inspirou o Manifesto Antropófago, escrito por Oswald de Andrade, e tornou-se um dos principais símbolos do Modernismo brasileiro.",
+    porQueErrada: ["Anita Malfatti pintou A Estudante Russa e fez a famosa exposição de 1917, que abriu caminho para o Modernismo.", "Djanira ficou conhecida por cenas do trabalho e da fé popular, em uma geração seguinte.", "Lygia Clark é do Neoconcretismo. Criou os Bichos, esculturas dobráveis, por volta de 1960."],
+    explanation: "Tarsila do Amaral pintou Abaporu em 1928. A obra inspirou o Manifesto Antropófago, escrito por Oswald de Andrade, e tornou-se um dos principais símbolos do Modernismo brasileiro.",
+    area: "Artes",
+    assunto: "Modernismo",
+    figura: "🌵",
   },
 
-  // 03 — CIÊNCIAS | FÁCIL
+  // 03 — CIENCIA | FÁCIL
   {
     theme: "ciencia",
     level: 1,
@@ -39,28 +43,32 @@ const questions = [
     collection: "Universo e Ciências",
     cardColor: "#246caa",
     hint: "Seu nome começa com a letra M.",
-    question:
-      "Considerando a ordem dos planetas a partir do Sol, qual deles ocupa a primeira posição?",
+    question: "Considerando a ordem dos planetas a partir do Sol, qual deles ocupa a primeira posição?",
     answer: "Mercúrio",
     wrong: ["Vênus", "Terra", "Marte"],
-    explanation:
-      "Mercúrio é o planeta mais próximo do Sol. Por estar tão perto da estrela, apresenta temperaturas muito elevadas durante o dia e temperaturas extremamente baixas durante a noite.",
+    porQueErrada: ["Vênus é o segundo planeta a partir do Sol. É o mais quente, por causa do efeito estufa.", "A Terra é o terceiro planeta a partir do Sol.", "Marte é o quarto planeta a partir do Sol."],
+    explanation: "Mercúrio é o planeta mais próximo do Sol. Por estar tão perto da estrela, apresenta temperaturas muito elevadas durante o dia e temperaturas extremamente baixas durante a noite.",
+    area: "Ciências",
+    assunto: "Sistema Solar",
+    figura: "☀️",
   },
 
-  // 04 — CIÊNCIAS | NORMAL
+  // 04 — CIENCIA | NORMAL
   {
     theme: "ciencia",
     level: 2,
     cardTitle: "O Segredo das Plantas",
     collection: "Universo e Ciências",
     cardColor: "#31845a",
-    hint: "É o mesmo gás liberado na queima de combustíveis fósseis.",
-    question:
-      "Durante a fotossíntese, qual gás as plantas retiram da atmosfera para produzir matéria orgânica?",
+    hint: "Também é liberado na respiração e na queima de combustíveis fósseis.",
+    question: "Durante a fotossíntese, qual gás as plantas retiram da atmosfera para produzir matéria orgânica?",
     answer: "Dióxido de carbono (CO₂)",
     wrong: ["Oxigênio (O₂)", "Nitrogênio (N₂)", "Hidrogênio (H₂)"],
-    explanation:
-      "Na fotossíntese, as plantas utilizam água, dióxido de carbono e energia luminosa para produzir açúcares. Nesse processo, também liberam oxigênio para o ambiente.",
+    porQueErrada: ["O oxigênio é o gás que as plantas liberam na fotossíntese.", "O nitrogênio é importante para as plantas, mas a maioria o recebe do solo, pelas raízes, e não do ar.", "Quase não há hidrogênio livre no ar. O hidrogênio usado na fotossíntese vem da água."],
+    explanation: "Na fotossíntese, as plantas utilizam água, dióxido de carbono e energia luminosa para produzir açúcares. Nesse processo, também liberam oxigênio para o ambiente.",
+    area: "Ciências",
+    assunto: "Fotossíntese",
+    figura: "🌿",
   },
 
   // 05 — ENTRETENIMENTO | FÁCIL
@@ -70,13 +78,15 @@ const questions = [
     cardTitle: "O Mundo da Magia",
     collection: "Cinema, Livros e Séries",
     cardColor: "#633d91",
-    hint: "Sua história começa com uma carta de admissão para Hogwarts.",
-    question:
-      "Qual é o nome do jovem bruxo protagonista da série de livros escrita por J. K. Rowling?",
+    hint: "Ele tem uma cicatriz em forma de raio.",
+    question: "Qual é o nome do jovem bruxo protagonista da série de livros escrita por J. K. Rowling?",
     answer: "Harry Potter",
     wrong: ["Percy Jackson", "Frodo Bolseiro", "Newt Scamander"],
-    explanation:
-      "Harry Potter é o protagonista da série literária criada pela escritora britânica J. K. Rowling. A história acompanha sua trajetória no mundo da magia, especialmente na escola de Hogwarts.",
+    porQueErrada: ["Percy Jackson é um semideus, filho de Poseidon, criado por Rick Riordan.", "Frodo é um hobbit de O Senhor dos Anéis, de J. R. R. Tolkien.", "Newt Scamander é do mesmo universo, mas protagoniza os filmes Animais Fantásticos."],
+    explanation: "Harry Potter é o protagonista da série literária criada pela escritora britânica J. K. Rowling. A história acompanha sua trajetória no mundo da magia, especialmente na escola de Hogwarts.",
+    area: "Cinema, Livros e Séries",
+    assunto: "Literatura fantástica",
+    figura: "⚡",
   },
 
   // 06 — ENTRETENIMENTO | FÁCIL
@@ -87,12 +97,14 @@ const questions = [
     collection: "Ícones da Música",
     cardColor: "#a83e61",
     hint: "Um de seus maiores sucessos é a música Thriller.",
-    question:
-      "Qual cantor e dançarino ficou mundialmente conhecido pelo apelido de Rei do Pop?",
+    question: "Qual cantor e dançarino ficou mundialmente conhecido pelo apelido de Rei do Pop?",
     answer: "Michael Jackson",
     wrong: ["Elvis Presley", "Prince", "Freddie Mercury"],
-    explanation:
-      "Michael Jackson ficou conhecido como Rei do Pop por sua enorme influência na música, na dança e na cultura popular. Entre seus trabalhos mais famosos está o álbum Thriller, lançado em 1982.",
+    porQueErrada: ["Elvis Presley é chamado de Rei do Rock.", "Prince é o cantor de Purple Rain. Não tinha esse apelido.", "Freddie Mercury foi o vocalista da banda Queen."],
+    explanation: "Michael Jackson ficou conhecido como Rei do Pop por sua enorme influência na música, na dança e na cultura popular. Entre seus trabalhos mais famosos está o álbum Thriller, lançado em 1982.",
+    area: "Ícones da Música",
+    assunto: "Música pop",
+    figura: "🕺",
   },
 
   // 07 — ESPORTES | FÁCIL
@@ -103,12 +115,14 @@ const questions = [
     collection: "Conhecimentos Esportivos",
     cardColor: "#27844d",
     hint: "A formação tradicional inclui um goleiro.",
-    question:
-      "De acordo com as regras oficiais do futebol, quantos jogadores de cada equipe começam uma partida em campo?",
+    question: "De acordo com as regras oficiais do futebol, quantos jogadores de cada equipe começam uma partida em campo?",
     answer: "11 jogadores",
     wrong: ["9 jogadores", "10 jogadores", "12 jogadores"],
-    explanation:
-      "Cada equipe inicia uma partida de futebol com 11 jogadores em campo, incluindo obrigatoriamente um goleiro.",
+    porQueErrada: ["Nove é o número de jogadores de um time de beisebol.", "Dez é a camisa famosa dos craques, não a quantidade de jogadores que começam a partida.", "\"Camisa 12\" é um apelido da torcida, não a quantidade de jogadores em campo."],
+    explanation: "Cada equipe inicia uma partida de futebol com 11 jogadores em campo, incluindo obrigatoriamente um goleiro.",
+    area: "Esportes",
+    assunto: "Regras do futebol",
+    figura: "⚽",
   },
 
   // 08 — ESPORTES | FÁCIL
@@ -118,32 +132,37 @@ const questions = [
     cardTitle: "Desafio Olímpico",
     collection: "Conhecimentos Esportivos",
     cardColor: "#276e9b",
-    hint: "Esse intervalo corresponde a quatro anos.",
-    question:
-      "Qual é o intervalo tradicional entre duas edições dos Jogos Olímpicos de Verão?",
+    hint: "É o mesmo intervalo da Copa do Mundo.",
+    question: "Qual é o intervalo tradicional entre duas edições dos Jogos Olímpicos de Verão?",
     answer: "4 anos",
     wrong: ["2 anos", "3 anos", "5 anos"],
-    explanation:
-      "Os Jogos Olímpicos de Verão são realizados tradicionalmente a cada quatro anos. Os Jogos Olímpicos de Inverno também seguem esse intervalo, mas acontecem em anos diferentes.",
+    porQueErrada: ["Dois anos separam uma Olimpíada de Verão de uma de Inverno, não duas de Verão.", "Nenhuma edição regular dos Jogos usa intervalo de três anos. Entre Tóquio e Paris foram três só por causa do adiamento da pandemia.", "Cinco é o número de anéis do símbolo olímpico, não de anos."],
+    explanation: "Os Jogos Olímpicos de Verão são realizados tradicionalmente a cada quatro anos. Os Jogos Olímpicos de Inverno também seguem esse intervalo, mas acontecem em anos diferentes.",
+    area: "Esportes",
+    assunto: "Jogos Olímpicos",
+    figura: "🏅",
   },
 
-  // 09 — GEOGRAFIA | FÁCIL
+  // 09 — GEOHIST | FÁCIL
   {
     theme: "geohist",
     level: 1,
-    cardTitle: "Conhecendo o Brasil",
+    cardTitle: "O Mais Populoso",
     collection: "Geografia Brasileira",
     cardColor: "#267b59",
-    hint: "É uma cidade planejada e inaugurada em 1960.",
-    question:
-      "Qual cidade brasileira é a capital federal do país e sede dos três Poderes da República?",
-    answer: "Brasília",
-    wrong: ["Rio de Janeiro", "São Paulo", "Salvador"],
-    explanation:
-      "Brasília é a capital federal do Brasil desde 21 de abril de 1960. A cidade foi planejada por Lúcio Costa, e seus principais edifícios foram projetados por Oscar Niemeyer.",
+    hint: "Fica na região Sudeste.",
+    question: "Qual é o estado brasileiro com o maior número de habitantes?",
+    answer: "São Paulo",
+    wrong: ["Minas Gerais", "Rio de Janeiro", "Bahia"],
+    porQueErrada: ["Minas Gerais tem mais municípios que qualquer outro estado (853), mas não tem mais gente.", "O Rio de Janeiro é o terceiro estado em população.", "A Bahia é o estado mais populoso do Nordeste, mas não do país."],
+    explanation: "São Paulo tem mais de 44 milhões de habitantes, segundo o Censo de 2022 do IBGE. Minas Gerais aparece em segundo lugar.",
+    area: "Geografia Brasileira",
+    assunto: "População brasileira",
+    fonte: "IBGE, Censo Demográfico 2022",
+    figura: "🏙️",
   },
 
-  // 10 — HISTÓRIA | NORMAL
+  // 10 — GEOHIST | NORMAL
   {
     theme: "geohist",
     level: 2,
@@ -151,27 +170,32 @@ const questions = [
     collection: "História do Brasil",
     cardColor: "#9b7130",
     hint: "O acontecimento ficou conhecido como Grito do Ipiranga.",
-    question:
-      "Em qual ano Dom Pedro declarou a independência política do Brasil em relação a Portugal?",
+    question: "Em qual ano Dom Pedro declarou a independência política do Brasil em relação a Portugal?",
     answer: "1822",
     wrong: ["1500", "1808", "1889"],
-    explanation:
-      "A independência do Brasil foi proclamada por Dom Pedro em 7 de setembro de 1822, às margens do riacho Ipiranga, em São Paulo. O processo marcou o rompimento político com Portugal.",
+    porQueErrada: ["Em 1500, a esquadra de Cabral chegou ao território que hoje é o Brasil.", "Em 1808, a família real portuguesa chegou ao Brasil, fugindo de Napoleão.", "Em 1889, foi proclamada a República."],
+    explanation: "A independência do Brasil foi proclamada por Dom Pedro em 7 de setembro de 1822, às margens do riacho Ipiranga, em São Paulo. O processo marcou o rompimento político com Portugal.",
+    area: "História do Brasil",
+    assunto: "Independência do Brasil",
+    figura: "🐎",
   },
+
   // 11 — ARTES | FÁCIL
   {
     theme: "artes",
     level: 1,
-    cardTitle: "O Pai da Escultura",
+    cardTitle: "O Gigante de Mármore",
     collection: "Grandes Obras de Arte",
     cardColor: "#704c91",
     hint: "Uma de suas esculturas mais famosas representa o rei Davi.",
-    question:
-      "Qual artista italiano esculpiu a famosa estátua de Davi, considerada uma obra-prima do Renascimento?",
+    question: "Qual artista italiano esculpiu a famosa estátua de Davi, considerada uma obra-prima do Renascimento?",
     answer: "Michelangelo",
     wrong: ["Leonardo da Vinci", "Donatello", "Rafael Sanzio"],
-    explanation:
-      "Michelangelo foi um dos maiores artistas do Renascimento. Sua escultura Davi, feita em mármore, representa o personagem bíblico antes de enfrentar Golias.",
+    porQueErrada: ["Leonardo pintou a Mona Lisa e A Última Ceia. Não fez essa escultura.", "Donatello também fez um Davi, mas em bronze e várias décadas antes.", "Rafael ficou famoso como pintor, com obras como A Escola de Atenas."],
+    explanation: "Michelangelo foi um dos maiores artistas do Renascimento. Sua escultura Davi, feita em mármore, representa o personagem bíblico antes de enfrentar Golias.",
+    area: "Artes",
+    assunto: "Renascimento",
+    figura: "🗿",
   },
 
   // 12 — ARTES | NORMAL
@@ -182,12 +206,14 @@ const questions = [
     collection: "Grandes Obras de Arte",
     cardColor: "#a34c40",
     hint: "A obra apresenta uma figura com as mãos no rosto e uma expressão de angústia.",
-    question:
-      "Quem pintou a famosa obra O Grito, uma das imagens mais conhecidas do Expressionismo?",
+    question: "Quem pintou a famosa obra O Grito, uma das imagens mais conhecidas do Expressionismo?",
     answer: "Edvard Munch",
     wrong: ["Vincent van Gogh", "Pablo Picasso", "Claude Monet"],
-    explanation:
-      "Edvard Munch pintou O Grito em 1893. A obra é associada ao Expressionismo e representa sentimentos de angústia, medo e desespero.",
+    porQueErrada: ["Van Gogh pintou A Noite Estrelada e Os Girassóis. É do Pós-Impressionismo.", "Picasso pintou Guernica e é ligado ao Cubismo.", "Monet é do Impressionismo e pintou a série das Ninfeias."],
+    explanation: "Edvard Munch pintou O Grito em 1893. A obra é associada ao Expressionismo e representa sentimentos de angústia, medo e desespero.",
+    area: "Artes",
+    assunto: "Expressionismo",
+    figura: "😱",
   },
 
   // 13 — ARTES | DIFÍCIL
@@ -198,60 +224,68 @@ const questions = [
     collection: "Movimentos Artísticos",
     cardColor: "#704c91",
     hint: "Um de seus quadros mais conhecidos retrata uma cidade espanhola bombardeada.",
-    question:
-      "Qual artista espanhol é considerado um dos principais criadores do Cubismo?",
+    question: "Qual artista espanhol é considerado um dos principais criadores do Cubismo?",
     answer: "Pablo Picasso",
     wrong: ["Salvador Dalí", "Diego Velázquez", "Francisco Goya"],
-    explanation:
-      "Pablo Picasso, ao lado de Georges Braque, foi um dos principais responsáveis pelo desenvolvimento do Cubismo, movimento que revolucionou a representação visual no século XX.",
+    porQueErrada: ["Dalí é do Surrealismo. Pintou os relógios derretidos de A Persistência da Memória.", "Velázquez viveu no século XVII e pintou As Meninas.", "Goya viveu entre os séculos XVIII e XIX, bem antes do Cubismo. Pintou O Três de Maio."],
+    explanation: "Pablo Picasso, ao lado de Georges Braque, foi um dos principais responsáveis pelo desenvolvimento do Cubismo, movimento que revolucionou a representação visual no século XX.",
+    area: "Artes",
+    assunto: "Cubismo",
+    figura: "🎨",
   },
 
-  // 14 — CIÊNCIAS | FÁCIL
+  // 14 — CIENCIA | FÁCIL
   {
     theme: "ciencia",
     level: 1,
-    cardTitle: "O Corpo Humano",
+    cardTitle: "Debaixo da Terra",
     collection: "Universo e Ciências",
-    cardColor: "#246caa",
-    hint: "Esse órgão funciona como uma bomba.",
-    question:
-      "Qual órgão do corpo humano é responsável por bombear o sangue para todo o organismo?",
-    answer: "Coração",
-    wrong: ["Pulmão", "Fígado", "Estômago"],
-    explanation:
-      "O coração é um órgão muscular que bombeia o sangue pelo sistema circulatório, permitindo que oxigênio e nutrientes cheguem aos tecidos.",
+    cardColor: "#31845a",
+    hint: "Também ajuda a fixar a planta no chão.",
+    question: "Qual parte da planta costuma absorver água e sais minerais do solo?",
+    answer: "Raiz",
+    wrong: ["Folha", "Flor", "Fruto"],
+    porQueErrada: ["A folha faz a maior parte da fotossíntese e das trocas de gases.", "A flor cuida da reprodução da planta.", "O fruto protege as sementes e ajuda a espalhá-las."],
+    explanation: "A raiz absorve água e sais minerais, que sobem pelo caule até as folhas, onde ocorre a maior parte da fotossíntese.",
+    area: "Ciências",
+    assunto: "Partes da planta",
+    figura: "🌱",
   },
 
-  // 15 — CIÊNCIAS | NORMAL
+  // 15 — CIENCIA | FÁCIL
   {
     theme: "ciencia",
-    level: 2,
+    level: 1,
     cardTitle: "A Força Invisível",
     collection: "Física para Todos",
     cardColor: "#246caa",
     hint: "É a força que mantém os planetas em órbita ao redor do Sol.",
-    question:
-      "Qual é o nome da força de atração entre corpos que possuem massa?",
+    question: "Qual é o nome da força de atração entre corpos que possuem massa?",
     answer: "Gravidade",
     wrong: ["Magnetismo", "Atrito", "Eletricidade"],
-    explanation:
-      "A gravidade é a interação de atração entre corpos com massa. Ela mantém os planetas em órbita e faz os objetos caírem em direção à superfície da Terra.",
+    porQueErrada: ["O magnetismo age entre ímãs, certos metais e cargas em movimento. Não depende da massa.", "O atrito é a resistência entre superfícies em contato. Ele freia o movimento, não atrai.", "A eletricidade está ligada às cargas elétricas, não à massa."],
+    explanation: "A gravidade é a interação de atração entre corpos com massa. Ela mantém os planetas em órbita e faz os objetos caírem em direção à superfície da Terra.",
+    area: "Ciências",
+    assunto: "Gravitação",
+    figura: "🍎",
   },
 
-  // 16 — CIÊNCIAS | DIFÍCIL
+  // 16 — CIENCIA | DIFÍCIL
   {
     theme: "ciencia",
     level: 3,
-    cardTitle: "O Código da Vida",
-    collection: "Biologia Avançada",
+    cardTitle: "A Identidade do Elemento",
+    collection: "Química do Cotidiano",
     cardColor: "#31845a",
-    hint: "Sua estrutura é frequentemente representada como uma escada torcida.",
-    question:
-      "Qual molécula armazena a maior parte das informações genéticas dos seres vivos?",
-    answer: "DNA",
-    wrong: ["ATP", "Glicose", "Hemoglobina"],
-    explanation:
-      "O DNA, ácido desoxirribonucleico, armazena as informações genéticas que orientam o desenvolvimento, o funcionamento e a reprodução dos organismos.",
+    hint: "Ela fica no núcleo do átomo.",
+    question: "O número atômico de um elemento químico corresponde à quantidade de qual partícula?",
+    answer: "Prótons",
+    wrong: ["Nêutrons", "Elétrons", "Fótons"],
+    porQueErrada: ["Os nêutrons ficam no núcleo, mas a quantidade varia entre átomos do mesmo elemento: são os isótopos.", "A quantidade de elétrons muda quando o átomo vira íon, então não serve para identificar o elemento.", "Fótons são partículas de luz. Não fazem parte do átomo."],
+    explanation: "O número atômico é a quantidade de prótons no núcleo. Os elétrons só coincidem com esse número quando o átomo está neutro; em íons, a quantidade muda.",
+    area: "Ciências",
+    assunto: "Estrutura do átomo",
+    figura: "⚛️",
   },
 
   // 17 — ENTRETENIMENTO | FÁCIL
@@ -262,12 +296,14 @@ const questions = [
     collection: "Cinema e Animação",
     cardColor: "#633d91",
     hint: "O personagem principal é um cowboy que usa chapéu.",
-    question:
-      "Qual é o nome do cowboy protagonista da franquia de animação Toy Story?",
+    question: "Qual é o nome do cowboy protagonista da franquia de animação Toy Story?",
     answer: "Woody",
     wrong: ["Buzz Lightyear", "Relâmpago McQueen", "Shrek"],
-    explanation:
-      "Woody é o cowboy de brinquedo que protagoniza Toy Story, franquia produzida pela Pixar. O primeiro filme foi lançado em 1995.",
+    porQueErrada: ["Buzz Lightyear é o patrulheiro espacial, amigo do cowboy.", "Relâmpago McQueen é o carro de corrida do filme Carros.", "Shrek é um ogro, de um filme da DreamWorks."],
+    explanation: "Woody é o cowboy de brinquedo que protagoniza Toy Story, franquia produzida pela Pixar. O primeiro filme foi lançado em 1995.",
+    area: "Cinema e Animação",
+    assunto: "Animação",
+    figura: "🤠",
   },
 
   // 18 — ENTRETENIMENTO | NORMAL
@@ -278,12 +314,14 @@ const questions = [
     collection: "Séries de Sucesso",
     cardColor: "#633d91",
     hint: "A família Targaryen possui uma ligação muito forte com essas criaturas.",
-    question:
-      "Qual é o nome da série de televisão baseada nos livros As Crônicas de Gelo e Fogo, de George R. R. Martin?",
+    question: "Qual é o nome da série de televisão baseada nos livros As Crônicas de Gelo e Fogo, de George R. R. Martin?",
     answer: "Game of Thrones",
     wrong: ["The Witcher", "Vikings", "The Last Kingdom"],
-    explanation:
-      "Game of Thrones é uma série de fantasia produzida pela HBO, baseada na obra literária de George R. R. Martin. A história acompanha disputas pelo poder em Westeros.",
+    porQueErrada: ["The Witcher vem dos livros do polonês Andrzej Sapkowski.", "Vikings é inspirada nas lendas de Ragnar Lothbrok.", "The Last Kingdom vem dos livros de Bernard Cornwell."],
+    explanation: "Game of Thrones é uma série de fantasia produzida pela HBO, baseada na obra literária de George R. R. Martin. A história acompanha disputas pelo poder em Westeros.",
+    area: "Séries de Sucesso",
+    assunto: "Séries de fantasia",
+    figura: "🐉",
   },
 
   // 19 — ENTRETENIMENTO | FÁCIL
@@ -294,18 +332,20 @@ const questions = [
     collection: "Personagens Inesquecíveis",
     cardColor: "#a83e61",
     hint: "Ele é um famoso camundongo que usa luvas brancas.",
-    question:
-      "Qual personagem criado por Walt Disney é conhecido por suas grandes orelhas redondas e suas calças vermelhas?",
+    question: "Qual personagem criado por Walt Disney é conhecido por suas grandes orelhas redondas e suas calças vermelhas?",
     answer: "Mickey Mouse",
     wrong: ["Pato Donald", "Pateta", "Pernalonga"],
-    explanation:
-      "Mickey Mouse é um dos personagens mais famosos da Disney. Sua estreia oficial aconteceu no curta-metragem Steamboat Willie, em 1928.",
+    porQueErrada: ["Pato Donald é um pato com roupa de marinheiro, e sem calças.", "Pateta é um cachorro alto e atrapalhado, de chapéu.", "Pernalonga é um coelho e pertence à Warner, não à Disney."],
+    explanation: "Mickey Mouse é um dos personagens mais famosos da Disney. Sua estreia oficial aconteceu no curta-metragem Steamboat Willie, em 1928.",
+    area: "Personagens Inesquecíveis",
+    assunto: "Animação clássica",
+    figura: "🐭",
   },
 
-  // 20 — ENTRETENIMENTO | DIFÍCIL
+  // 20 — ENTRETENIMENTO | NORMAL
   {
     theme: "entretenimento",
-    level: 3,
+    level: 2,
     cardTitle: "A Jornada de Tolkien",
     collection: "Literatura e Fantasia",
     cardColor: "#633d91",
@@ -313,11 +353,14 @@ const questions = [
     question: "Quem escreveu a trilogia literária O Senhor dos Anéis?",
     answer: "J. R. R. Tolkien",
     wrong: ["C. S. Lewis", "George R. R. Martin", "J. K. Rowling"],
-    explanation:
-      "J. R. R. Tolkien foi um escritor britânico que criou a Terra-média e escreveu O Senhor dos Anéis, uma das obras mais influentes da literatura fantástica.",
+    porQueErrada: ["C. S. Lewis escreveu As Crônicas de Nárnia.", "George R. R. Martin escreveu As Crônicas de Gelo e Fogo.", "J. K. Rowling escreveu a série Harry Potter."],
+    explanation: "J. R. R. Tolkien foi um escritor britânico que criou a Terra-média e escreveu O Senhor dos Anéis, uma das obras mais influentes da literatura fantástica.",
+    area: "Literatura e Fantasia",
+    assunto: "Literatura fantástica",
+    figura: "💍",
   },
 
-    // 21 — ESPORTES | FÁCIL
+  // 21 — ESPORTES | FÁCIL
   {
     theme: "esportes",
     level: 1,
@@ -328,13 +371,17 @@ const questions = [
     question: "Qual jogador brasileiro ficou mundialmente conhecido como Rei do Futebol?",
     answer: "Pelé",
     wrong: ["Romário", "Ronaldo Fenômeno", "Ronaldinho Gaúcho"],
-    explanation: "Pelé é considerado um dos maiores jogadores da história do futebol. Ele conquistou as Copas do Mundo de 1958, 1962 e 1970 pela Seleção Brasileira."
+    porQueErrada: ["Romário foi o craque do título mundial de 1994 e era chamado de Baixinho.", "Ronaldo foi o artilheiro da Copa de 2002. O apelido dele é Fenômeno.", "Ronaldinho Gaúcho foi eleito o melhor do mundo em 2004 e 2005. Era chamado de Bruxo."],
+    explanation: "Pelé é considerado um dos maiores jogadores da história do futebol. Ele conquistou as Copas do Mundo de 1958, 1962 e 1970 pela Seleção Brasileira.",
+    area: "Esportes",
+    assunto: "Lendas do futebol",
+    figura: "👑",
   },
 
-  // 22 — ESPORTES | NORMAL
+  // 22 — ESPORTES | FÁCIL
   {
     theme: "esportes",
-    level: 2,
+    level: 1,
     cardTitle: "O Esporte da Raquete",
     collection: "Conhecimentos Esportivos",
     cardColor: "#276e9b",
@@ -342,21 +389,29 @@ const questions = [
     question: "Em qual esporte são disputados torneios famosos como Wimbledon e Roland Garros?",
     answer: "Tênis",
     wrong: ["Badminton", "Squash", "Tênis de mesa"],
-    explanation: "Wimbledon e Roland Garros são dois dos quatro torneios do Grand Slam, as principais competições do tênis profissional."
+    porQueErrada: ["O badminton é jogado com peteca, e não tem esses torneios.", "O squash é jogado em sala fechada, rebatendo a bola na parede.", "Nesse esporte se usa uma mesa e uma bolinha leve. Os torneios citados são em quadra."],
+    explanation: "Wimbledon e Roland Garros são dois dos quatro torneios do Grand Slam, as principais competições do tênis profissional.",
+    area: "Esportes",
+    assunto: "Tênis",
+    figura: "🎾",
   },
 
-  // 23 — ESPORTES | DIFÍCIL
+  // 23 — ESPORTES | NORMAL
   {
     theme: "esportes",
-    level: 3,
+    level: 2,
     cardTitle: "A Estratégia do Tabuleiro",
     collection: "Esportes e Modalidades",
     cardColor: "#27844d",
-    hint: "O objetivo é colocar o rei adversário em uma posição sem saída.",
-    question: "No xadrez, como é chamado o movimento que coloca o rei adversário sob ameaça direta e sem possibilidade legal de escapar?",
+    hint: "É o que encerra a partida com vitória.",
+    question: "No xadrez, como se chama a situação em que o rei está sob ataque e não tem nenhuma jogada legal para escapar?",
     answer: "Xeque-mate",
-    wrong: ["Roque", "En passant", "Promoção"],
-    explanation: "Xeque-mate acontece quando o rei está ameaçado e não existe nenhuma jogada legal capaz de eliminar a ameaça. Nesse momento, a partida termina."
+    wrong: ["Roque", "Afogamento", "En passant"],
+    porQueErrada: ["O roque é uma jogada de proteção: move o rei e a torre no mesmo lance.", "No afogamento, o rei não está sob ataque, mas o jogador não tem lance legal. A partida termina empatada.", "En passant é uma captura especial entre peões."],
+    explanation: "No xeque-mate, o rei está atacado e não há jogada legal que o salve: a partida acaba. No afogamento, o rei não está atacado, mas o jogador não tem jogada legal, e o resultado é empate.",
+    area: "Esportes",
+    assunto: "Xadrez",
+    figura: "♟️",
   },
 
   // 24 — ESPORTES | NORMAL
@@ -370,27 +425,35 @@ const questions = [
     question: "Qual é a distância oficial da prova de maratona no atletismo?",
     answer: "42,195 quilômetros",
     wrong: ["40 quilômetros", "41 quilômetros", "45 quilômetros"],
-    explanation: "A maratona possui oficialmente 42,195 quilômetros. Essa distância foi padronizada no início do século XX."
+    porQueErrada: ["As primeiras maratonas, no fim do século XIX, tinham cerca de 40 km. A medida oficial veio depois.", "Nenhuma prova oficial de maratona usa 41 km.", "São quase 3 km além da distância oficial."],
+    explanation: "A maratona possui oficialmente 42,195 quilômetros. Essa distância foi padronizada no início do século XX.",
+    area: "Esportes",
+    assunto: "Atletismo",
+    figura: "🏃",
   },
 
-  // 25 — GEOGRAFIA | FÁCIL
+  // 25 — GEOHIST | FÁCIL
   {
     theme: "geohist",
     level: 1,
     cardTitle: "O Gigante da América do Sul",
     collection: "Geografia Mundial",
     cardColor: "#267b59",
-    hint: "É o maior país do continente sul-americano.",
+    hint: "É o único país do continente que tem o português como língua oficial.",
     question: "Qual é o maior país da América do Sul em extensão territorial?",
     answer: "Brasil",
     wrong: ["Argentina", "Peru", "Colômbia"],
-    explanation: "O Brasil é o maior país da América do Sul e possui uma extensa área territorial, ocupando aproximadamente metade do continente."
+    porQueErrada: ["A Argentina é o segundo maior país da América do Sul.", "O Peru é o terceiro maior país da América do Sul.", "A Colômbia é o quarto maior país da América do Sul."],
+    explanation: "O Brasil é o maior país da América do Sul e possui uma extensa área territorial, ocupando aproximadamente metade do continente.",
+    area: "Geografia Mundial",
+    assunto: "América do Sul",
+    figura: "🌎",
   },
 
-  // 26 — GEOGRAFIA | NORMAL
+  // 26 — GEOHIST | FÁCIL
   {
     theme: "geohist",
-    level: 2,
+    level: 1,
     cardTitle: "A Cidade Luz",
     collection: "Geografia Mundial",
     cardColor: "#267b59",
@@ -398,66 +461,86 @@ const questions = [
     question: "Qual é a capital da França?",
     answer: "Paris",
     wrong: ["Roma", "Madri", "Lisboa"],
-    explanation: "Paris é a capital da França e um dos principais centros mundiais de cultura, turismo, moda, arte e história."
+    porQueErrada: ["Roma é a capital da Itália.", "Madri é a capital da Espanha.", "Lisboa é a capital de Portugal."],
+    explanation: "Paris é a capital da França e um dos principais centros mundiais de cultura, turismo, moda, arte e história.",
+    area: "Geografia Mundial",
+    assunto: "Capitais do mundo",
+    figura: "🗼",
   },
 
-  // 27 — GEOGRAFIA | DIFÍCIL
-  {
-    theme: "geohist",
-    level: 3,
-    cardTitle: "O Gigante Gelado",
-    collection: "Geografia Mundial",
-    cardColor: "#267b59",
-    hint: "É um continente sem população permanente nativa.",
-    question: "Qual é o continente mais frio da Terra?",
-    answer: "Antártida",
-    wrong: ["Europa", "Ásia", "América do Norte"],
-    explanation: "A Antártida é o continente mais frio do planeta. Grande parte de sua superfície é coberta por gelo e suas condições climáticas são extremamente rigorosas."
-  },
-
-  // 28 — HISTÓRIA | FÁCIL
+  // 27 — GEOHIST | FÁCIL
   {
     theme: "geohist",
     level: 1,
-    cardTitle: "O Descobrimento do Brasil",
-    collection: "História do Brasil",
-    cardColor: "#9b7130",
-    hint: "O acontecimento ocorreu no século XVI.",
-    question: "Em qual ano a expedição portuguesa comandada por Pedro Álvares Cabral chegou ao território que hoje conhecemos como Brasil?",
-    answer: "1500",
-    wrong: ["1492", "1530", "1600"],
-    explanation: "A expedição de Pedro Álvares Cabral chegou ao território brasileiro em abril de 1500, acontecimento tradicionalmente associado ao início da colonização portuguesa."
+    cardTitle: "O Gigante Gelado",
+    collection: "Geografia Mundial",
+    cardColor: "#267b59",
+    hint: "Não tem população nativa nem países.",
+    question: "Qual é o continente mais frio da Terra?",
+    answer: "Antártida",
+    wrong: ["Europa", "Ásia", "América do Norte"],
+    porQueErrada: ["A Europa tem invernos frios, mas correntes marítimas quentes amenizam boa parte dela.", "A Ásia tem a gelada Sibéria, mas também desertos quentes e florestas tropicais.", "A América do Norte tem áreas polares no Canadá e no Alasca, mas também regiões quentes."],
+    explanation: "A Antártida é o continente mais frio do planeta. Grande parte de sua superfície é coberta por gelo e suas condições climáticas são extremamente rigorosas.",
+    area: "Geografia Mundial",
+    assunto: "Continentes",
+    figura: "🐧",
   },
 
-  // 29 — HISTÓRIA | NORMAL
+  // 28 — GEOHIST | FÁCIL
+  {
+    theme: "geohist",
+    level: 1,
+    cardTitle: "A Primeira Capital",
+    collection: "História do Brasil",
+    cardColor: "#9b7130",
+    hint: "Fica no Nordeste e foi fundada em 1549.",
+    question: "Qual cidade foi a primeira capital do Brasil?",
+    answer: "Salvador",
+    wrong: ["Rio de Janeiro", "Olinda", "São Vicente"],
+    porQueErrada: ["O Rio de Janeiro foi capital depois, de 1763 a 1960.", "Olinda foi a sede da capitania de Pernambuco, não da colônia inteira.", "São Vicente foi a primeira vila do Brasil, fundada em 1532, mas não a capital."],
+    explanation: "Salvador foi fundada por Tomé de Sousa em 1549 e foi a sede do governo colonial até 1763, quando a capital passou para o Rio de Janeiro.",
+    area: "História do Brasil",
+    assunto: "Brasil Colônia",
+    figura: "⛵",
+  },
+
+  // 29 — GEOHIST | NORMAL
   {
     theme: "geohist",
     level: 2,
-    cardTitle: "O Fim da Monarquia",
+    cardTitle: "Cinquenta Anos em Cinco",
     collection: "História do Brasil",
     cardColor: "#9b7130",
-    hint: "O acontecimento levou à formação da República brasileira.",
-    question: "Em qual ano foi proclamada a República no Brasil?",
-    answer: "1889",
-    wrong: ["1822", "1888", "1930"],
-    explanation: "A República foi proclamada no Brasil em 15 de novembro de 1889, por meio de um movimento liderado pelo marechal Deodoro da Fonseca."
+    hint: "Era mineiro e ficou conhecido por uma sigla de duas letras.",
+    question: "Qual presidente construiu Brasília e governou com o lema \"50 anos em 5\"?",
+    answer: "Juscelino Kubitschek",
+    wrong: ["Getúlio Vargas", "Jânio Quadros", "João Goulart"],
+    porQueErrada: ["Getúlio Vargas criou a CLT e a Petrobras. Governou antes dessa obra.", "Jânio Quadros governou em 1961 e renunciou poucos meses depois. Seu símbolo era a vassoura.", "João Goulart assumiu em 1961 e foi deposto pelo golpe de 1964."],
+    explanation: "Juscelino Kubitschek, o JK, governou de 1956 a 1961. Seu Plano de Metas apostava em energia, transporte e indústria.",
+    area: "História do Brasil",
+    assunto: "Era JK",
+    figura: "🏛️",
   },
 
-  // 30 — HISTÓRIA | DIFÍCIL
+  // 30 — GEOHIST | DIFÍCIL
   {
     theme: "geohist",
     level: 3,
-    cardTitle: "A Revolução Francesa",
+    cardTitle: "O Mundo Dividido",
     collection: "História Mundial",
     cardColor: "#9b7130",
-    hint: "O movimento começou no final do século XVIII.",
-    question: "Em qual ano começou a Revolução Francesa, marcada pela queda da Bastilha?",
-    answer: "1789",
-    wrong: ["1776", "1804", "1815"],
-    explanation: "A Revolução Francesa começou em 1789. O movimento transformou profundamente a França e influenciou ideias políticas como liberdade, igualdade e cidadania."
+    hint: "Leva o nome da cidade espanhola onde foi assinado.",
+    question: "Qual tratado de 1494 dividiu entre Portugal e Espanha as terras descobertas e por descobrir?",
+    answer: "Tratado de Tordesilhas",
+    wrong: ["Tratado de Madri", "Tratado de Utrecht", "Tratado de Methuen"],
+    porQueErrada: ["O Tratado de Madri é de 1750 e redefiniu fronteiras na América do Sul.", "O Tratado de Utrecht é de 1713 e encerrou a Guerra de Sucessão Espanhola.", "O Tratado de Methuen, de 1703, tratava do comércio de tecidos e vinhos entre Portugal e Inglaterra."],
+    explanation: "O Tratado de Tordesilhas fixou uma linha a 370 léguas a oeste de Cabo Verde. O Tratado de Madri, de 1750, redefiniu as fronteiras na América do Sul.",
+    area: "História Mundial",
+    assunto: "Grandes Navegações",
+    figura: "🗺️",
   },
 
-    // 31 — CIÊNCIAS | FÁCIL
+  // 31 — CIENCIA | FÁCIL
   {
     theme: "ciencia",
     level: 1,
@@ -468,24 +551,32 @@ const questions = [
     question: "Qual planeta do Sistema Solar é conhecido como Planeta Azul?",
     answer: "Terra",
     wrong: ["Netuno", "Urano", "Vênus"],
-    explanation: "A Terra é conhecida como Planeta Azul porque aproximadamente 71% de sua superfície é coberta por água, principalmente pelos oceanos."
+    porQueErrada: ["Netuno é mesmo azul, por causa do metano, mas não é ele que tem esse apelido.", "Urano é azul-esverdeado, por causa do metano. O apelido não é dele.", "Vênus é chamado de Estrela-d'Alva e tem nuvens amareladas."],
+    explanation: "A Terra é conhecida como Planeta Azul porque aproximadamente 71% de sua superfície é coberta por água, principalmente pelos oceanos.",
+    area: "Ciências",
+    assunto: "Sistema Solar",
+    figura: "🌍",
   },
 
-  // 32 — CIÊNCIAS | NORMAL
+  // 32 — CIENCIA | NORMAL
   {
     theme: "ciencia",
     level: 2,
     cardTitle: "A Transformação da Água",
     collection: "Química do Cotidiano",
     cardColor: "#246caa",
-    hint: "É o processo que acontece quando a água líquida vira vapor.",
+    hint: "Evaporação e ebulição são duas formas desse processo.",
     question: "Como é chamado o processo de transformação da água do estado líquido para o estado gasoso?",
     answer: "Vaporização",
     wrong: ["Solidificação", "Condensação", "Fusão"],
-    explanation: "Vaporização é a passagem do estado líquido para o gasoso. Ela pode acontecer por evaporação, ebulição ou calefação."
+    porQueErrada: ["Solidificação é a passagem do líquido para o sólido, como a água virando gelo.", "Condensação é a passagem do gasoso para o líquido, como as gotas em um copo gelado.", "Fusão é a passagem do sólido para o líquido, como o gelo derretendo."],
+    explanation: "Vaporização é a passagem do estado líquido para o gasoso. Ela pode acontecer por evaporação, ebulição ou calefação.",
+    area: "Ciências",
+    assunto: "Mudanças de estado físico",
+    figura: "♨️",
   },
 
-  // 33 — CIÊNCIAS | DIFÍCIL
+  // 33 — CIENCIA | DIFÍCIL
   {
     theme: "ciencia",
     level: 3,
@@ -496,27 +587,35 @@ const questions = [
     question: "Qual molécula é considerada a principal moeda energética utilizada pelas células?",
     answer: "ATP",
     wrong: ["DNA", "RNA", "Glicogênio"],
-    explanation: "O ATP, adenosina trifosfato, armazena e fornece energia para diversas atividades celulares, como transporte de substâncias e contração muscular."
+    porQueErrada: ["O DNA guarda a informação genética. Não é usado como energia.", "O RNA participa da produção de proteínas.", "O glicogênio é uma reserva de glicose no fígado e nos músculos. A célula precisa transformá-lo antes de usar."],
+    explanation: "O ATP, adenosina trifosfato, armazena e fornece energia para diversas atividades celulares, como transporte de substâncias e contração muscular.",
+    area: "Ciências",
+    assunto: "Energia celular",
+    figura: "🔋",
   },
 
-  // 34 — ENTRETENIMENTO | NORMAL
+  // 34 — ENTRETENIMENTO | FÁCIL
   {
     theme: "entretenimento",
-    level: 2,
+    level: 1,
     cardTitle: "O Universo Marvel",
     collection: "Cinema e Super-Heróis",
     cardColor: "#a83e61",
-    hint: "Seu nome verdadeiro é Tony Stark.",
-    question: "Qual super-herói da Marvel é conhecido como Homem de Ferro?",
+    hint: "Ele comanda uma empresa de tecnologia que leva o sobrenome da família.",
+    question: "Na Marvel, quem é o inventor bilionário por trás da armadura do Homem de Ferro?",
     answer: "Tony Stark",
     wrong: ["Steve Rogers", "Bruce Banner", "Peter Parker"],
-    explanation: "Tony Stark é um inventor e empresário que utiliza uma armadura tecnológica para atuar como Homem de Ferro no universo Marvel."
+    porQueErrada: ["Steve Rogers é o Capitão América.", "Bruce Banner é o cientista que vira o Hulk.", "Peter Parker é o Homem-Aranha."],
+    explanation: "Tony Stark é um inventor e empresário que utiliza uma armadura tecnológica para atuar como Homem de Ferro no universo Marvel.",
+    area: "Cinema e Super-Heróis",
+    assunto: "Super-heróis",
+    figura: "🦾",
   },
 
-  // 35 — ENTRETENIMENTO | DIFÍCIL
+  // 35 — ENTRETENIMENTO | NORMAL
   {
     theme: "entretenimento",
-    level: 3,
+    level: 2,
     cardTitle: "O Mestre do Suspense",
     collection: "Cinema Mundial",
     cardColor: "#633d91",
@@ -524,27 +623,35 @@ const questions = [
     question: "Qual diretor de cinema ficou conhecido como o Mestre do Suspense?",
     answer: "Alfred Hitchcock",
     wrong: ["Stanley Kubrick", "Steven Spielberg", "Francis Ford Coppola"],
-    explanation: "Alfred Hitchcock foi um cineasta britânico conhecido por sua habilidade em criar tensão e suspense. Entre seus filmes mais famosos estão Psicose e Janela Indiscreta."
+    porQueErrada: ["Stanley Kubrick dirigiu O Iluminado e 2001: Uma Odisseia no Espaço, mas não tinha esse apelido.", "Steven Spielberg dirigiu Tubarão, E.T. e Jurassic Park.", "Francis Ford Coppola dirigiu O Poderoso Chefão."],
+    explanation: "Alfred Hitchcock foi um cineasta britânico conhecido por sua habilidade em criar tensão e suspense. Entre seus filmes mais famosos estão Psicose e Janela Indiscreta.",
+    area: "Cinema Mundial",
+    assunto: "Cinema de suspense",
+    figura: "🎬",
   },
 
   // 36 — ESPORTES | FÁCIL
   {
     theme: "esportes",
     level: 1,
-    cardTitle: "A Rede e a Bola",
+    cardTitle: "Bola ao Cesto",
     collection: "Conhecimentos Esportivos",
     cardColor: "#27844d",
-    hint: "É um esporte praticado em quadra dividida por uma rede.",
-    question: "Quantos jogadores de cada equipe ficam em quadra durante uma partida oficial de voleibol?",
-    answer: "6 jogadores",
-    wrong: ["5 jogadores", "7 jogadores", "8 jogadores"],
-    explanation: "No voleibol de quadra, cada equipe possui seis jogadores em quadra. O objetivo é fazer a bola tocar o chão da quadra adversária."
+    hint: "É um a menos que no vôlei de quadra.",
+    question: "Quantos jogadores de cada equipe ficam em quadra em uma partida oficial de basquete?",
+    answer: "5",
+    wrong: ["4", "6", "7"],
+    porQueErrada: ["Quatro é o número de períodos do jogo, não de jogadores.", "Seis é o número de jogadores do vôlei de quadra.", "Sete é o número de jogadores do handebol."],
+    explanation: "No basquete tradicional são cinco jogadores por equipe. Na versão 3x3, que é olímpica desde Tóquio 2020, são três.",
+    area: "Esportes",
+    assunto: "Regras do basquete",
+    figura: "🏀",
   },
 
-  // 37 — ESPORTES | NORMAL
+  // 37 — ESPORTES | FÁCIL
   {
     theme: "esportes",
-    level: 2,
+    level: 1,
     cardTitle: "O Esporte das Piscinas",
     collection: "Conhecimentos Esportivos",
     cardColor: "#276e9b",
@@ -552,24 +659,32 @@ const questions = [
     question: "Qual modalidade esportiva possui estilos como livre, costas, peito e borboleta?",
     answer: "Natação",
     wrong: ["Remo", "Polo aquático", "Saltos ornamentais"],
-    explanation: "A natação competitiva possui diferentes estilos, incluindo livre, costas, peito e borboleta, disputados em provas de várias distâncias."
+    porQueErrada: ["No remo, as equipes disputam corridas em barcos.", "O polo aquático é um jogo com bola e gols, dentro da piscina.", "Nos saltos ornamentais, o atleta pula de trampolim ou plataforma e recebe notas."],
+    explanation: "A natação competitiva possui diferentes estilos, incluindo livre, costas, peito e borboleta, disputados em provas de várias distâncias.",
+    area: "Esportes",
+    assunto: "Estilos de natação",
+    figura: "🏊",
   },
 
-  // 38 — GEOGRAFIA | FÁCIL
+  // 38 — GEOHIST | FÁCIL
   {
     theme: "geohist",
     level: 1,
-    cardTitle: "O Maior Oceano",
+    cardTitle: "Mar de Areia",
     collection: "Geografia Mundial",
     cardColor: "#267b59",
-    hint: "Ele fica entre a Ásia, a Oceania e as Américas.",
-    question: "Qual é o maior oceano do planeta Terra?",
-    answer: "Oceano Pacífico",
-    wrong: ["Oceano Atlântico", "Oceano Índico", "Oceano Ártico"],
-    explanation: "O Oceano Pacífico é o maior e mais profundo oceano da Terra, ocupando uma enorme área entre a Ásia, a Oceania e as Américas."
+    hint: "Ocupa boa parte do norte da África.",
+    question: "Qual é o maior deserto quente do mundo?",
+    answer: "Saara",
+    wrong: ["Atacama", "Kalahari", "Gobi"],
+    porQueErrada: ["O Atacama, no Chile, é um dos lugares mais secos do mundo, mas é bem menor.", "O Kalahari fica no sul da África e é bem menor.", "O Gobi fica entre a China e a Mongólia e é um deserto frio."],
+    explanation: "O Saara tem cerca de 9 milhões de km². Os desertos polares da Antártida e do Ártico são maiores, mas são frios.",
+    area: "Geografia Mundial",
+    assunto: "Desertos",
+    figura: "🐪",
   },
 
-  // 39 — HISTÓRIA | NORMAL
+  // 39 — GEOHIST | NORMAL
   {
     theme: "geohist",
     level: 2,
@@ -580,22 +695,28 @@ const questions = [
     question: "Qual lei brasileira, assinada em 1888, declarou oficialmente o fim da escravidão no país?",
     answer: "Lei Áurea",
     wrong: ["Lei do Ventre Livre", "Lei Eusébio de Queirós", "Lei dos Sexagenários"],
-    explanation: "A Lei Áurea foi assinada em 13 de maio de 1888 pela princesa Isabel e declarou extinta a escravidão no Brasil."
+    porQueErrada: ["A Lei do Ventre Livre, de 1871, tratava dos filhos de mulheres escravizadas.", "A Lei Eusébio de Queirós, de 1850, proibiu o tráfico de africanos escravizados.", "A Lei dos Sexagenários, de 1885, tratava de pessoas com 60 anos ou mais."],
+    explanation: "A Lei Áurea foi assinada em 13 de maio de 1888 pela princesa Isabel e declarou extinta a escravidão no Brasil.",
+    area: "História do Brasil",
+    assunto: "Abolição",
+    figura: "📜",
   },
 
-  // 40 — HISTÓRIA | DIFÍCIL
+  // 40 — GEOHIST | NORMAL
   {
     theme: "geohist",
-    level: 3,
-    cardTitle: "A Segunda Guerra Mundial",
+    level: 2,
+    cardTitle: "Depois da Guerra",
     collection: "História Mundial",
     cardColor: "#9b7130",
-    hint: "O conflito terminou em 1945.",
-    question: "Qual organização internacional foi criada em 1945, após a Segunda Guerra Mundial, com o objetivo de promover a paz e a cooperação entre os países?",
-    answer: "Organização das Nações Unidas (ONU)",
-    wrong: ["Organização Mundial do Comércio (OMC)", "Organização do Tratado do Atlântico Norte (OTAN)", "União Europeia (UE)"],
-    explanation: "A Organização das Nações Unidas foi fundada em 1945, após a Segunda Guerra Mundial, para promover a paz, a segurança internacional e a cooperação entre as nações."
+    hint: "Sua sede fica em Nova York.",
+    question: "Qual organização foi criada em 1945 para promover a paz e a cooperação entre os países?",
+    answer: "ONU",
+    wrong: ["OMC", "OTAN", "União Europeia"],
+    porQueErrada: ["A OMC cuida das regras do comércio mundial e surgiu em 1995.", "A OTAN é uma aliança militar criada em 1949.", "A União Europeia reúne só países da Europa e ganhou esse nome nos anos 1990."],
+    explanation: "A Organização das Nações Unidas foi fundada em 1945, após a Segunda Guerra Mundial, para promover a paz, a segurança internacional e a cooperação entre as nações.",
+    area: "História Mundial",
+    assunto: "Organismos internacionais",
+    figura: "🕊️",
   },
-
-  
-];
+]);
